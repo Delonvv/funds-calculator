@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-11-28T17:48:33.366Z",
+  "updatedAt": "2026-11-29T18:15:51.497Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
+    {
+      "id": "primary-05c7c274-f56f-46cb-bd96-830f22fe1504",
+      "sourceId": "05c7c274-f56f-46cb-bd96-830f22fe1504",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "ДелоПортс Доп. выпуск 2",
+      "title": "ДелоПортс Доп. выпуск 2",
+      "issueName": "ДелоПортс 001P-05 Доп 2",
+      "coupon": "Фиксированный купон 17,05%",
+      "currency": "RUB",
+      "deadline": "До 1 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JXVG0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
     {
       "id": "primary-98a8a631-bbe9-4244-a37d-d28894d30c6c",
       "sourceId": "98a8a631-bbe9-4244-a37d-d28894d30c6c",
@@ -19,26 +39,6 @@
       "currency": "RUB",
       "deadline": "До 30 ноября",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-ef3e2627-dde6-4ff6-888e-8cfa310f6f1c",
-      "sourceId": "ef3e2627-dde6-4ff6-888e-8cfa310f6f1c",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Россети",
-      "title": "Облигации Россети",
-      "issueName": "Россети 001Р-28R",
-      "coupon": "Плавающий купон 15,35%",
-      "currency": "RUB",
-      "deadline": "До 30 ноября",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -83,26 +83,6 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-05c7c274-f56f-46cb-bd96-830f22fe1504",
-      "sourceId": "05c7c274-f56f-46cb-bd96-830f22fe1504",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "ДелоПортс Доп. выпуск 2",
-      "title": "ДелоПортс Доп. выпуск 2",
-      "issueName": "ДелоПортс 001P-05 Доп 2",
-      "coupon": "Фиксированный купон 17,05%",
-      "currency": "RUB",
-      "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JXVG0x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
       "id": "primary-50d053e7-3a40-423a-811f-e969846b57c5",
       "sourceId": "50d053e7-3a40-423a-811f-e969846b57c5",
       "section": "primary",
@@ -119,6 +99,66 @@
       "currency": "RUB",
       "deadline": "До 1 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JXVG0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-ef3e2627-dde6-4ff6-888e-8cfa310f6f1c",
+      "sourceId": "ef3e2627-dde6-4ff6-888e-8cfa310f6f1c",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Россети",
+      "title": "Облигации Россети",
+      "issueName": "Россети 001Р-28R",
+      "coupon": "Плавающий купон 15,35%",
+      "currency": "RUB",
+      "deadline": "До 30 ноября",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "Россети Урал",
+      "title": "Облигации Россети Урал",
+      "issueName": "Россети Урал 001Р-01",
+      "coupon": "Плавающий купон до 15,65%",
+      "currency": "RUB",
+      "deadline": "До 8 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-a8767774-d16b-46b2-99e7-ed29fd7c8079",
+      "sourceId": "a8767774-d16b-46b2-99e7-ed29fd7c8079",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "ЦФА Coldy",
+      "title": "ЦФА Coldy",
+      "issueName": "COLDY 2",
+      "coupon": "Процентная ставка 24%",
+      "currency": "RUB",
+      "deadline": "До 1 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/coldyx160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -160,46 +200,6 @@
       "deadline": "До 30 ноября",
       "image": "https://invest-brands.cdn-tinkoff.ru/hmao4x160.png",
       "isQual": true,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-a8767774-d16b-46b2-99e7-ed29fd7c8079",
-      "sourceId": "a8767774-d16b-46b2-99e7-ed29fd7c8079",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "ЦФА Coldy",
-      "title": "ЦФА Coldy",
-      "issueName": "COLDY 2",
-      "coupon": "Процентная ставка 24%",
-      "currency": "RUB",
-      "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/coldyx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Россети Урал",
-      "title": "Облигации Россети Урал",
-      "issueName": "Россети Урал 001Р-01",
-      "coupon": "Плавающий купон до 15,65%",
-      "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
-      "isQual": false,
       "missingChecks": 0
     }
   ]
