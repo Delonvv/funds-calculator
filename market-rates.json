@@ -1,9 +1,9 @@
 {
-  "updatedAt": "2026-11-29T18:15:22.499Z",
+  "updatedAt": "2026-11-30T10:20:16.193Z",
   "rusfar": {
     "code": "RUSFAR",
-    "value": 13.95,
-    "valueDate": "2026-11-27",
+    "value": 14.08,
+    "valueDate": "2026-11-30",
     "source": "https://iss.moex.com/iss/engines/stock/markets/index/securities/RUSFAR.json"
   }
 }
