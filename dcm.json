@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-11-30T22:53:45.547Z",
+  "updatedAt": "2026-12-02T07:13:19.071Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-05c7c274-f56f-46cb-bd96-830f22fe1504",
-      "sourceId": "05c7c274-f56f-46cb-bd96-830f22fe1504",
+      "id": "primary-9f751ab3-8f5e-4bd3-9a1a-7a020fe696ed",
+      "sourceId": "9f751ab3-8f5e-4bd3-9a1a-7a020fe696ed",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -12,19 +12,19 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "ДелоПортс Доп. выпуск 2",
-      "title": "ДелоПортс Доп. выпуск 2",
-      "issueName": "ДелоПортс 001P-05 Доп 2",
-      "coupon": "Фиксированный купон 17,05%",
+      "issuer": "Смарт-Процент на 7 дней",
+      "title": "Смарт-Процент на 7 дней",
+      "issueName": "До 08 декабря",
+      "coupon": "Фиксированная доходность 13% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JXVG0x160.png",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     },
     {
-      "id": "primary-50d053e7-3a40-423a-811f-e969846b57c5",
-      "sourceId": "50d053e7-3a40-423a-811f-e969846b57c5",
+      "id": "primary-63c71327-a186-44f7-a468-8a31709b9334",
+      "sourceId": "63c71327-a186-44f7-a468-8a31709b9334",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -32,53 +32,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "ДелоПортс Доп. выпуск 1",
-      "title": "ДелоПортс Доп. выпуск 1",
-      "issueName": "ДелоПортс 001P-06 Доп 1",
-      "coupon": "Плавающий купон 17,3%",
+      "issuer": "Смарт-Процент на 2 месяца",
+      "title": "Смарт-Процент на 2 месяца",
+      "issueName": "До 01 февраля",
+      "coupon": "Фиксированная доходность 13,4% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JXVG0x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-4b94d4a0-1f1f-45e9-8c7b-a2fbe888a59b",
-      "sourceId": "4b94d4a0-1f1f-45e9-8c7b-a2fbe888a59b",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Арктикгаз",
-      "title": "Облигации Арктикгаз",
-      "issueName": "Арктикгаз 001P-01",
-      "coupon": "Плавающий купон до 15,6%",
-      "currency": "RUB",
-      "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/Arcticgazx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Россети Урал",
-      "title": "Облигации Россети Урал",
-      "issueName": "Россети Урал 001Р-01",
-      "coupon": "Плавающий купон до 15,65%",
-      "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -103,8 +63,8 @@
       "missingChecks": 0
     },
     {
-      "id": "current-a8767774-d16b-46b2-99e7-ed29fd7c8079",
-      "sourceId": "a8767774-d16b-46b2-99e7-ed29fd7c8079",
+      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
       "section": "current",
       "sourceSections": [
         "current"
@@ -112,13 +72,33 @@
       "sourceShelves": [
         "Сейчас размещаются"
       ],
-      "issuer": "ЦФА Coldy",
-      "title": "ЦФА Coldy",
-      "issueName": "COLDY 2",
-      "coupon": "Процентная ставка 24%",
+      "issuer": "Россети Урал",
+      "title": "Облигации Россети Урал",
+      "issueName": "Россети Урал 001Р-01",
+      "coupon": "Плавающий купон до 15,65%",
       "currency": "RUB",
-      "deadline": "До 1 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/coldyx160.png",
+      "deadline": "До 8 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-b3aff76b-c324-4dfd-a790-1dd2bf331c0f",
+      "sourceId": "b3aff76b-c324-4dfd-a790-1dd2bf331c0f",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "ЦФА Банк Хлынов",
+      "title": "ЦФА Банк Хлынов",
+      "issueName": "Банк Хлынов 3",
+      "coupon": "Процентная ставка 15,5%",
+      "currency": "RUB",
+      "deadline": "До 4 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/hlynovx160.png",
       "isQual": false,
       "missingChecks": 0
     }
