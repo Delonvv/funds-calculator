@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "updatedAt": "2026-12-03",
-  "source": "MOEX ISS; T-Capital official statistics; Investfunds manual snapshots",
+  "source": "MOEX ISS; Investfunds dated NAV and manual unit-return snapshots; historical UK corroboration",
   "market": {
     "AKGD": {
       "price": 221.18,
@@ -186,263 +186,263 @@
   },
   "nav": {
     "TMON": {
-      "value": 328438031631.05,
+      "value": 329962565398.7,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/8628/",
+      "checkedAt": "2026-12-03"
     },
     "TBRU": {
-      "value": 8981921424.96,
+      "value": 8808229691.53,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-01",
+      "source": "https://investfunds.ru/funds/7067/",
+      "checkedAt": "2026-12-03"
     },
     "TOFZ": {
-      "value": 4265074791.8,
+      "value": 4183389232.81,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/11445/",
+      "checkedAt": "2026-12-03"
     },
     "TMOS": {
-      "value": 14816114295.33,
+      "value": 13947661015.06,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-01",
+      "source": "https://investfunds.ru/funds/6333/",
+      "checkedAt": "2026-12-03"
     },
     "TDIV": {
-      "value": 1002217004.5,
+      "value": 938770120.57,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-01",
+      "source": "https://investfunds.ru/funds/9585/",
+      "checkedAt": "2026-12-03"
     },
     "TITR": {
-      "value": 314724389.82,
+      "value": 287411986.12,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/10421/",
+      "checkedAt": "2026-12-03"
     },
     "TRND": {
-      "value": 516903473.21,
+      "value": 496019576.42,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/11925/",
+      "checkedAt": "2026-12-03"
     },
     "TGLD": {
-      "value": 167217586.64,
+      "value": 174096359.0,
       "currency": "USD",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/6329/",
+      "checkedAt": "2026-12-03"
     },
     "TRUR": {
-      "value": 17350203717.71,
+      "value": 17184393847.22,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/5945/",
+      "checkedAt": "2026-12-03"
     },
     "TLCB": {
-      "value": 11310839281.73,
+      "value": 11281038187.34,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-01",
+      "source": "https://investfunds.ru/funds/9627/",
+      "checkedAt": "2026-12-03"
     },
     "TPAY": {
-      "value": 25390981997.71,
+      "value": 24329323426.26,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/10745/",
+      "checkedAt": "2026-12-03"
     },
     "TIND": {
-      "value": 3422276804.63,
+      "value": 3419615860.5,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/13497/",
+      "checkedAt": "2026-12-03"
     },
     "TKVC": {
-      "value": 1928684013.23,
+      "value": 1935723122.27,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/10217/",
+      "checkedAt": "2026-12-03"
     },
     "TLCN": {
-      "value": 2951198370.97,
+      "value": 2959158748.85,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/8536/",
+      "checkedAt": "2026-12-03"
     },
     "TRBR": {
-      "value": 648346875.82,
+      "value": 668615971.32,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/9037/",
+      "checkedAt": "2026-12-03"
     },
     "TSAV": {
-      "value": 8491446464.97,
+      "value": 8532037224.34,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/14053/",
+      "checkedAt": "2026-12-03"
     },
     "TRRE": {
-      "value": 1148326964.14,
+      "value": 1145630804.41,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/8001/",
+      "checkedAt": "2026-12-03"
     },
     "AKMM": {
-      "asOf": "2026-11-19",
-      "value": 340332534049.73,
+      "value": 336929060376.17,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/8181/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "LQDT": {
-      "asOf": "2026-11-19",
-      "value": 906365827090.14,
+      "value": 933108317222.8,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5973/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBMM": {
-      "asOf": "2026-11-19",
-      "value": 409977567803.91,
+      "value": 413195272364.97,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/7373/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "AKGD": {
-      "asOf": "2026-11-19",
-      "value": 16205682116.62,
+      "value": 16272776343.44,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/7589/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "AKME": {
-      "asOf": "2026-11-19",
-      "value": 13956585917.97,
+      "value": 13323779415.9,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/6575/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "EQMX": {
-      "asOf": "2026-11-19",
-      "value": 13189052338.81,
+      "value": 12513301857.4,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/6073/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "GOLD": {
-      "asOf": "2026-11-19",
-      "value": 20358481360.22,
+      "value": 21206984124.16,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/6223/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBCB": {
-      "asOf": "2026-11-19",
-      "value": 8510220915.85,
+      "value": 8634729845.09,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5395/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBGB": {
-      "asOf": "2026-11-19",
-      "value": 4498412123.81,
+      "value": 4503155704.82,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5393/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBGD": {
-      "asOf": "2026-11-19",
-      "value": 7942419429.51,
+      "value": 8260130763.06,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/8293/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBMX": {
-      "asOf": "2026-11-19",
-      "value": 19354261679.05,
+      "value": 18460942786.99,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5247/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "SBRB": {
-      "asOf": "2026-11-19",
-      "value": 26914720285.91,
+      "value": 25485328082.49,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5713/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "OBLG": {
-      "asOf": "2026-11-19",
-      "value": 9942047792.87,
+      "value": 9222105089.79,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/5433/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "BOND": {
-      "asOf": "2026-11-19",
-      "value": 1687554704.18,
+      "value": 1609946107.05,
       "currency": "RUB",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/8003/",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TKVM": {
-      "value": 3086211537.64,
+      "value": 3125668800.05,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/3925/",
+      "checkedAt": "2026-12-03"
     },
     "XSECUR": {
-      "value": 5514836286.65,
+      "value": 5541104701.82,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-01",
+      "source": "https://investfunds.ru/funds/14077/",
+      "checkedAt": "2026-12-03"
     },
     "TVEN": {
-      "value": 2146769887.78,
+      "value": 2162923841.83,
       "currency": "RUB",
-      "asOf": "2026-10-30",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/11247/",
+      "checkedAt": "2026-12-03"
     },
     "TCNY": {
-      "value": 28291120.49,
+      "value": 28293479.57,
       "currency": "CNY",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/14479/",
+      "checkedAt": "2026-12-03"
     },
     "RU000A109KH9": {
-      "value": 2176689407.22,
+      "value": 2110407728.62,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/7515/",
+      "checkedAt": "2026-12-03"
     },
     "TIRA": {
-      "value": 49995832.33,
+      "value": 49835506.97,
       "currency": "RUB",
-      "asOf": "2026-11-19",
-      "source": "https://t-capital-funds.ru/statistics/",
-      "checkedAt": "2026-11-23"
+      "asOf": "2026-12-02",
+      "source": "https://investfunds.ru/funds/14523/",
+      "checkedAt": "2026-12-03"
     }
   },
   "history": {
@@ -514,15 +514,15 @@
     },
     "TGLD": {
       "returns": {
-        "m1": -10.7,
-        "m6": -16.96,
-        "y1": -11.25
+        "m1": -9.52,
+        "m6": -21.0,
+        "y1": -14.35
       },
       "currency": "USD",
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/6329/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TITR": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TITR",
@@ -724,27 +724,27 @@
     },
     "TRBR": {
       "returns": {
-        "m1": -2.45,
-        "m6": 7.47,
-        "y1": 2.69
+        "m1": 3.13,
+        "m6": 15.22,
+        "y1": 8.83
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/9037/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TKVM": {
       "returns": {
-        "m1": 0.59,
-        "m6": 3.68,
-        "y1": 18.71
+        "m1": 1.28,
+        "m6": 4.45,
+        "y1": 19.9
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/3925/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "XSECUR": {
       "source": "https://www.moex.com/ru/issue.aspx?code=XSECUR",
@@ -759,15 +759,15 @@
     },
     "TVEN": {
       "returns": {
-        "m1": 0.74,
-        "m6": 4.83,
-        "y1": 10.43
+        "m1": 0.75,
+        "m6": 4.87,
+        "y1": 10.42
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/11247/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "RU000A106G80": {
       "source": "https://www.moex.com/ru/issue.aspx?code=RU000A106G80",
@@ -793,51 +793,51 @@
     },
     "RU000A109KH9": {
       "returns": {
-        "m1": -0.8,
-        "m6": 0.84,
-        "y1": 6.82
+        "m1": -2.0,
+        "m6": -1.43,
+        "y1": 5.18
       },
       "currency": "RUB",
-      "asOf": "2026-11-19",
+      "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/7515/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TIND": {
       "returns": {
-        "m1": 0.22,
-        "m6": 4.41,
+        "m1": -0.08,
+        "m6": 3.22,
         "y1": null
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/13497/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TRRE": {
       "returns": {
-        "m1": -0.27,
-        "m6": 4.2,
-        "y1": 7.47
+        "m1": -0.23,
+        "m6": 2.7,
+        "y1": 6.52
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/8001/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TLCN": {
       "returns": {
-        "m1": 0.49,
-        "m6": 3.82,
-        "y1": 7.52
+        "m1": 0.27,
+        "m6": 3.13,
+        "y1": 7.23
       },
       "currency": "RUB",
-      "asOf": "2026-10-30",
+      "asOf": "2026-11-30",
       "source": "https://investfunds.ru/funds/8536/",
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
-      "checkedAt": "2026-11-23"
+      "checkedAt": "2026-12-03"
     },
     "TIRA": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TIRA",
@@ -849,6 +849,18 @@
         "y1": null
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
+    },
+    "TKVC": {
+      "returns": {
+        "m1": 0.36,
+        "m6": 2.31,
+        "y1": 4.85
+      },
+      "currency": "RUB",
+      "asOf": "2026-11-30",
+      "source": "https://investfunds.ru/funds/10217/",
+      "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
+      "checkedAt": "2026-12-03"
     }
   },
   "tickers": [
@@ -894,16 +906,23 @@
   "lastRun": "2026-12-03T11:17:48.870Z",
   "failedTickers": [],
   "manualReview": {
-    "checkedAt": "2026-11-23",
-    "automaticRun": "https://github.com/Delonvv/funds-calculator/actions/runs/45127998541",
-    "resolvedWarnings": [
-      "SBGD: fetch failed",
-      "TLCN: fetch failed"
-    ],
-    "recovery": {
-      "SBGD": "Повторные запросы MOEX успешны; котировка и история восстановлены.",
-      "TLCN": "MOEX успешно вернул пустые списки котировок и свечей; биржевая цена не выдумана. СЧА — УК, история стоимости пая — Investfunds."
-    },
-    "navSourceNote": "22 фонда каталога: индексированная официальная статистика Т-Капитала; прямой HTTP 503. 14 фондов сравнения: Investfunds. Даты оценки указаны отдельно от даты сверки."
+    "checkedAt": "2026-12-03",
+    "automaticRun": "https://github.com/Delonvv/funds-calculator/actions/runs/47094442374",
+    "automaticWarnings": [],
+    "navSourceNote": "Investfunds: датированные снимки 37 фондов; исторические значения 23 фондов сопоставлены с индексированной официальной статистикой Т-Капитала. Прямой HTTP к УК — 503. Дата оценки отдельна от даты сверки.",
+    "navCount": 37,
+    "manualHistoryCount": 9,
+    "previousWarningResolutions": {
+      "checkedAt": "2026-11-23",
+      "automaticRun": "https://github.com/Delonvv/funds-calculator/actions/runs/45127998541",
+      "warnings": [
+        "SBGD: fetch failed",
+        "TLCN: fetch failed"
+      ],
+      "recovery": {
+        "SBGD": "Повторные запросы MOEX успешны; котировка и история восстановлены.",
+        "TLCN": "MOEX успешно вернул пустые списки котировок и свечей; биржевая цена не выдумана. СЧА — УК, история стоимости пая — Investfunds."
+      }
+    }
   }
 }
