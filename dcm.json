@@ -1,7 +1,27 @@
 {
-  "updatedAt": "2026-12-03T11:40:59.160Z",
+  "updatedAt": "2026-12-03T12:00:46.992Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
+    {
+      "id": "primary-f51242cc-f666-4fe0-a88a-6777da6f9037",
+      "sourceId": "f51242cc-f666-4fe0-a88a-6777da6f9037",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 7 дней",
+      "title": "Смарт-Процент на 7 дней",
+      "issueName": "До 10 декабря",
+      "coupon": "Фиксированная доходность 13% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 3 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
     {
       "id": "primary-49aa98e4-7bec-498d-b190-1567f3df55e2",
       "sourceId": "49aa98e4-7bec-498d-b190-1567f3df55e2",
@@ -43,26 +63,6 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-f51242cc-f666-4fe0-a88a-6777da6f9037",
-      "sourceId": "f51242cc-f666-4fe0-a88a-6777da6f9037",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 10 декабря",
-      "coupon": "Фиксированная доходность 13% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 3 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
       "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
       "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
       "section": "primary",
@@ -83,8 +83,8 @@
       "missingChecks": 0
     },
     {
-      "id": "current-bf46568a-f91c-4a42-a826-cbd13c1cc217",
-      "sourceId": "bf46568a-f91c-4a42-a826-cbd13c1cc217",
+      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
       "section": "current",
       "sourceSections": [
         "current"
@@ -92,13 +92,13 @@
       "sourceShelves": [
         "Сейчас размещаются"
       ],
-      "issuer": "Структурный актив на Золото",
-      "title": "Структурный актив на Золото",
-      "issueName": "на участие в падении Золота",
-      "coupon": "Участие в снижении с коэффициентом 120%",
+      "issuer": "Россети Урал",
+      "title": "Облигации Россети Урал",
+      "issueName": "Россети Урал 001Р-01",
+      "coupon": "Плавающий купон до 15,65%",
       "currency": "RUB",
-      "deadline": "До 3 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "deadline": "До 8 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -123,8 +123,8 @@
       "missingChecks": 0
     },
     {
-      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "id": "current-bf46568a-f91c-4a42-a826-cbd13c1cc217",
+      "sourceId": "bf46568a-f91c-4a42-a826-cbd13c1cc217",
       "section": "current",
       "sourceSections": [
         "current"
@@ -132,13 +132,13 @@
       "sourceShelves": [
         "Сейчас размещаются"
       ],
-      "issuer": "Россети Урал",
-      "title": "Облигации Россети Урал",
-      "issueName": "Россети Урал 001Р-01",
-      "coupon": "Плавающий купон до 15,65%",
+      "issuer": "Структурный актив на Золото",
+      "title": "Структурный актив на Золото",
+      "issueName": "на участие в падении Золота",
+      "coupon": "Участие в снижении с коэффициентом 120%",
       "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "deadline": "До 3 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     }
