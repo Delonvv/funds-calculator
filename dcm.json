@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-03T12:00:46.992Z",
+  "updatedAt": "2026-12-04T18:18:57.684Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-f51242cc-f666-4fe0-a88a-6777da6f9037",
-      "sourceId": "f51242cc-f666-4fe0-a88a-6777da6f9037",
+      "id": "primary-8399953d-26b4-44dc-a189-4461dc37080a",
+      "sourceId": "8399953d-26b4-44dc-a189-4461dc37080a",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -12,39 +12,39 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 10 декабря",
+      "issuer": "Зеленые облигации РЖД",
+      "title": "Зеленые облигации РЖД",
+      "issueName": "РЖД 004Р-01R",
+      "coupon": "Плавающий купон до 15,8%",
+      "currency": "RUB",
+      "deadline": "До 8 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JQRD9x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-7bbbd2bc-e781-4716-919e-165c5e20d2ac",
+      "sourceId": "7bbbd2bc-e781-4716-919e-165c5e20d2ac",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 7 дней",
+      "title": "Смарт-Процент на 7 дней",
+      "issueName": "До 14 декабря",
       "coupon": "Фиксированная доходность 13% от Т-Банка",
       "currency": "RUB",
-      "deadline": "До 3 декабря",
+      "deadline": "До 7 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     },
     {
-      "id": "primary-49aa98e4-7bec-498d-b190-1567f3df55e2",
-      "sourceId": "49aa98e4-7bec-498d-b190-1567f3df55e2",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 1 день",
-      "title": "Смарт-Процент на 1 день",
-      "issueName": "До 04 декабря",
-      "coupon": "Фиксированная доходность 11,5% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 3 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-103fa0cd-a7b5-4c01-b62b-38c1eddcc670",
-      "sourceId": "103fa0cd-a7b5-4c01-b62b-38c1eddcc670",
+      "id": "primary-9374306a-c603-472e-b426-de7778e9bdc9",
+      "sourceId": "9374306a-c603-472e-b426-de7778e9bdc9",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -54,11 +54,31 @@
       ],
       "issuer": "Смарт-Процент на 2 месяца",
       "title": "Смарт-Процент на 2 месяца",
-      "issueName": "До 03 февраля",
+      "issueName": "До 05 февраля",
       "coupon": "Фиксированная доходность 13,4% от Т-Банка",
       "currency": "RUB",
-      "deadline": "До 3 декабря",
+      "deadline": "До 7 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-bad6a4d3-df14-446d-985b-bf7cd6a6829f",
+      "sourceId": "bad6a4d3-df14-446d-985b-bf7cd6a6829f",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Долговые ЦФА АНТТЕК",
+      "title": "Долговые ЦФА АНТТЕК",
+      "issueName": "АНТТЕК 4",
+      "coupon": "Процентная ставка 19,5% годовых",
+      "currency": "RUB",
+      "deadline": "До 11 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/antyapyx160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -83,6 +103,26 @@
       "missingChecks": 0
     },
     {
+      "id": "primary-37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "sourceId": "37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 4 месяца",
+      "title": "Смарт-Процент на 4 месяца",
+      "issueName": "До 6 апреля",
+      "coupon": "Фиксированная ставка 14,5% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 7 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
       "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
       "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
       "section": "current",
@@ -99,46 +139,6 @@
       "currency": "RUB",
       "deadline": "До 8 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-b3aff76b-c324-4dfd-a790-1dd2bf331c0f",
-      "sourceId": "b3aff76b-c324-4dfd-a790-1dd2bf331c0f",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "ЦФА Банк Хлынов",
-      "title": "ЦФА Банк Хлынов",
-      "issueName": "Банк Хлынов 3",
-      "coupon": "Процентная ставка 15,5%",
-      "currency": "RUB",
-      "deadline": "До 4 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/hlynovx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-bf46568a-f91c-4a42-a826-cbd13c1cc217",
-      "sourceId": "bf46568a-f91c-4a42-a826-cbd13c1cc217",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Структурный актив на Золото",
-      "title": "Структурный актив на Золото",
-      "issueName": "на участие в падении Золота",
-      "coupon": "Участие в снижении с коэффициентом 120%",
-      "currency": "RUB",
-      "deadline": "До 3 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     }

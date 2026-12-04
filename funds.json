@@ -1,186 +1,186 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "source": "MOEX ISS; Investfunds dated NAV and manual unit-return snapshots; historical UK corroboration",
   "market": {
     "AKGD": {
-      "price": 221.09,
+      "price": 222.5,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:57",
+      "asOf": "2026-12-04 21:18:16",
       "source": "https://www.moex.com/"
     },
     "AKME": {
-      "price": 173.78,
+      "price": 173.5,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:58",
+      "asOf": "2026-12-04 21:18:18",
       "source": "https://www.moex.com/"
     },
     "AKMM": {
-      "price": 182.79,
+      "price": 183.01,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:57",
+      "asOf": "2026-12-04 21:18:07",
       "source": "https://www.moex.com/"
     },
     "BOND": {
-      "price": 1631.8,
+      "price": 1626.6,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:01",
+      "asOf": "2026-12-04 21:18:08",
       "source": "https://www.moex.com/"
     },
     "EQMX": {
-      "price": 125.2,
+      "price": 124.9,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:18",
       "source": "https://www.moex.com/"
     },
     "GOLD": {
-      "price": 2.558,
+      "price": 2.5725,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:19",
       "source": "https://www.moex.com/"
     },
     "LQDT": {
-      "price": 2.1484,
+      "price": 2.1507,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:00",
+      "asOf": "2026-12-04 21:18:19",
       "source": "https://www.moex.com/"
     },
     "OBLG": {
-      "price": 215.9,
+      "price": 215.72,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:01",
       "source": "https://www.moex.com/"
     },
     "RU000A106G80": {
-      "price": 858,
+      "price": 852,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:23",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "SBCB": {
-      "price": 1445,
+      "price": 1449,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:59:41",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "SBGB": {
-      "price": 15.483,
+      "price": 15.4,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:23",
       "source": "https://www.moex.com/"
     },
     "SBGD": {
-      "price": 29.115,
+      "price": 29.15,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:08",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "SBMM": {
-      "price": 19.9885,
+      "price": 20.0115,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:07",
+      "asOf": "2026-12-04 21:18:23",
       "source": "https://www.moex.com/"
     },
     "SBMX": {
-      "price": 16.371,
+      "price": 16.306,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:05",
+      "asOf": "2026-12-04 21:18:25",
       "source": "https://www.moex.com/"
     },
     "SBRB": {
-      "price": 19.325,
+      "price": 19.313,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:09",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TBRU": {
-      "price": 8.57,
+      "price": 8.58,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:05:01",
       "source": "https://www.moex.com/"
     },
     "TDIV": {
-      "price": 9.77,
+      "price": 9.75,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:56:03",
+      "asOf": "2026-12-04 21:06:47",
       "source": "https://www.moex.com/"
     },
     "TGLD": {
-      "price": 12.14,
+      "price": 12.16,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:10",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TITR": {
-      "price": 4.55,
+      "price": 4.54,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:58:49",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TLCB": {
-      "price": 11.19,
+      "price": 11.17,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TMON": {
-      "price": 168.9,
+      "price": 169.14,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:03",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TMOS": {
-      "price": 5.72,
+      "price": 5.71,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:07",
       "source": "https://www.moex.com/"
     },
     "TOFZ": {
-      "price": 13.86,
+      "price": 13.81,
       "currency": "RUB",
-      "asOf": "2026-12-03 14:56:00",
+      "asOf": "2026-12-04 21:18:01",
       "source": "https://www.moex.com/"
     },
     "TPAY": {
-      "price": 100.91,
+      "price": 101.01,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:17",
+      "asOf": "2026-12-04 21:18:28",
       "source": "https://www.moex.com/"
     },
     "TRND": {
-      "price": 8.63,
+      "price": 8.6,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:03",
+      "asOf": "2026-12-04 21:18:16",
       "source": "https://www.moex.com/"
     },
     "TRUR": {
-      "price": 9.64,
+      "price": 9.65,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     },
     "TSAV": {
-      "price": 5.25,
+      "price": 5.27,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:01",
       "source": "https://www.moex.com/"
     },
     "XSECUR": {
-      "price": 10.7,
+      "price": 10.71,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 21:18:01",
       "source": "https://www.moex.com/"
     },
     "TCNY": {
-      "price": 13.09,
+      "price": 13.08,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:10",
+      "asOf": "2026-12-04 21:18:16",
       "source": "https://www.moex.com/"
     },
     "TIRA": {
-      "price": 10.01,
+      "price": 9.99,
       "currency": "RUB",
-      "asOf": "2026-12-03 15:00:01",
+      "asOf": "2026-12-04 19:36:25",
       "source": "https://www.moex.com/"
     }
   },
@@ -448,67 +448,67 @@
   "history": {
     "TMON": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TMON",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1,
-        "m6": 6.65,
-        "y1": 14.28
+        "m1": 1.14,
+        "m6": 6.75,
+        "y1": 14.45
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "AKMM": {
       "source": "https://www.moex.com/ru/issue.aspx?code=AKMM",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.07,
-        "m6": 6.98,
-        "y1": 15.02
+        "m1": 1.16,
+        "m6": 7.06,
+        "y1": 15.1
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "LQDT": {
       "source": "https://www.moex.com/ru/issue.aspx?code=LQDT",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.09,
-        "m6": 7.12,
-        "y1": 15.34
+        "m1": 1.17,
+        "m6": 7.2,
+        "y1": 15.42
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBMM": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBMM",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.1,
-        "m6": 7.21,
-        "y1": 15.48
+        "m1": 1.18,
+        "m6": 7.29,
+        "y1": 15.56
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TBRU": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TBRU",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -0.58,
-        "m6": 2.63,
-        "y1": 12.16
+        "m1": -0.81,
+        "m6": 2.39,
+        "y1": 12.03
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TDIV": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TDIV",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -4.22,
-        "m6": -6.06,
-        "y1": -1.11
+        "m1": -4.41,
+        "m6": -6.16,
+        "y1": -1.61
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -526,76 +526,76 @@
     },
     "TITR": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TITR",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -4.41,
-        "m6": -6.19,
-        "y1": -16.36
+        "m1": -4.62,
+        "m6": -5.61,
+        "y1": -17.15
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TLCB": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TLCB",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.82,
-        "m6": 13.73,
-        "y1": 14.67
+        "m1": 1.73,
+        "m6": 13.52,
+        "y1": 15.15
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TMOS": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TMOS",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -6.99,
-        "m6": -7.59,
-        "y1": -7.29
+        "m1": -7.15,
+        "m6": -7.61,
+        "y1": -7.75
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TOFZ": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TOFZ",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -0.86,
-        "m6": -3.01,
-        "y1": 3.28
+        "m1": -0.93,
+        "m6": -3.7,
+        "y1": 2.98
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TRND": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TRND",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -6.3,
-        "m6": -10.57,
-        "y1": -7.1
+        "m1": -6.62,
+        "m6": -10.6,
+        "y1": -8.22
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TRUR": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TRUR",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -2.42,
-        "m6": -3.01,
-        "y1": 0
+        "m1": -2.53,
+        "m6": -2.92,
+        "y1": -0.21
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TSAV": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TSAV",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 0.57,
+        "m1": 0.96,
         "m6": null,
         "y1": null
       },
@@ -603,122 +603,122 @@
     },
     "AKGD": {
       "source": "https://www.moex.com/ru/issue.aspx?code=AKGD",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -3.32,
-        "m6": -5.12,
-        "y1": -5.51
+        "m1": -5.35,
+        "m6": -4.97,
+        "y1": -3.67
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "AKME": {
       "source": "https://www.moex.com/ru/issue.aspx?code=AKME",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -5.92,
-        "m6": -6.35,
-        "y1": -6.2
+        "m1": -5.9,
+        "m6": -5.88,
+        "y1": -7.16
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "EQMX": {
       "source": "https://www.moex.com/ru/issue.aspx?code=EQMX",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -7.36,
-        "m6": -8.21,
-        "y1": -7.6
+        "m1": -7.54,
+        "m6": -8.05,
+        "y1": -7.75
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "GOLD": {
       "source": "https://www.moex.com/ru/issue.aspx?code=GOLD",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -3.57,
-        "m6": -4.25,
-        "y1": -1.48
+        "m1": -3,
+        "m6": -4.23,
+        "y1": 0.31
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBCB": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBCB",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.33,
-        "m6": 8.65,
-        "y1": 8.44
+        "m1": 1.61,
+        "m6": 8.7,
+        "y1": 9.81
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBGB": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBGB",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -0.03,
-        "m6": -1.61,
-        "y1": 5.79
+        "m1": -0.89,
+        "m6": -2.34,
+        "y1": 4
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBGD": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBGD",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -3.82,
-        "m6": -6.77,
-        "y1": -6.22
+        "m1": -3.7,
+        "m6": -7.18,
+        "y1": -5.43
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBMX": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBMX",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -6.87,
-        "m6": -8.36,
-        "y1": -7.21
+        "m1": -7.04,
+        "m6": -7.91,
+        "y1": -7.91
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "SBRB": {
       "source": "https://www.moex.com/ru/issue.aspx?code=SBRB",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -0.31,
-        "m6": 2.77,
-        "y1": 11.87
+        "m1": -0.37,
+        "m6": 2.53,
+        "y1": 11.53
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "OBLG": {
       "source": "https://www.moex.com/ru/issue.aspx?code=OBLG",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 0.4,
-        "m6": 4.9,
-        "y1": 15.25
+        "m1": 0.33,
+        "m6": 4.78,
+        "y1": 15.24
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "BOND": {
       "source": "https://www.moex.com/ru/issue.aspx?code=BOND",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -3.58,
-        "m6": -2.3,
-        "y1": 6.32
+        "m1": -3.9,
+        "m6": -2.74,
+        "y1": 6.08
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -748,10 +748,10 @@
     },
     "XSECUR": {
       "source": "https://www.moex.com/ru/issue.aspx?code=XSECUR",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": 1.04,
+        "m1": 1.23,
         "m6": null,
         "y1": null
       },
@@ -771,18 +771,18 @@
     },
     "RU000A106G80": {
       "source": "https://www.moex.com/ru/issue.aspx?code=RU000A106G80",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
-        "m1": -2.67,
-        "m6": 0.41,
-        "y1": -4.45
+        "m1": -3.35,
+        "m6": 2.28,
+        "y1": -5.18
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
     "TCNY": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TCNY",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
         "m1": null,
@@ -841,7 +841,7 @@
     },
     "TIRA": {
       "source": "https://www.moex.com/ru/issue.aspx?code=TIRA",
-      "asOf": "2026-12-03",
+      "asOf": "2026-12-04",
       "currency": "RUB",
       "returns": {
         "m1": null,
@@ -903,10 +903,8 @@
     "TVEN",
     "XSECUR"
   ],
-  "lastRun": "2026-12-03T12:00:22.803Z",
-  "failedTickers": [
-    "GOLD: fetch failed"
-  ],
+  "lastRun": "2026-12-04T18:18:36.849Z",
+  "failedTickers": [],
   "manualReview": {
     "checkedAt": "2026-12-03",
     "automaticRun": "https://github.com/Delonvv/funds-calculator/actions/runs/47094442374",
