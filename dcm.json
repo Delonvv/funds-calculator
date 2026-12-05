@@ -1,7 +1,47 @@
 {
-  "updatedAt": "2026-12-04T18:18:57.684Z",
+  "updatedAt": "2026-12-05T18:23:08.373Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
+    {
+      "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
+      "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Атомэнергопром доп. выпуск 1",
+      "title": "Облигации Атомэнергопром доп. выпуск 1",
+      "issueName": "Атомэнергопром 001P-15 Доп 1",
+      "coupon": "Купон 8% в USD",
+      "currency": "USD",
+      "deadline": "До 10 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A103AT8x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "sourceId": "37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 4 месяца",
+      "title": "Смарт-Процент на 4 месяца",
+      "issueName": "До 6 апреля",
+      "coupon": "Фиксированная ставка 14,5% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 7 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
     {
       "id": "primary-8399953d-26b4-44dc-a189-4461dc37080a",
       "sourceId": "8399953d-26b4-44dc-a189-4461dc37080a",
@@ -19,26 +59,6 @@
       "currency": "RUB",
       "deadline": "До 8 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JQRD9x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-7bbbd2bc-e781-4716-919e-165c5e20d2ac",
-      "sourceId": "7bbbd2bc-e781-4716-919e-165c5e20d2ac",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 14 декабря",
-      "coupon": "Фиксированная доходность 13% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 7 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -83,8 +103,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
-      "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
+      "id": "primary-7bbbd2bc-e781-4716-919e-165c5e20d2ac",
+      "sourceId": "7bbbd2bc-e781-4716-919e-165c5e20d2ac",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -92,30 +112,10 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Атомэнергопром доп. выпуск 1",
-      "title": "Облигации Атомэнергопром доп. выпуск 1",
-      "issueName": "Атомэнергопром 001P-15 Доп 1",
-      "coupon": "Купон 8% в USD",
-      "currency": "USD",
-      "deadline": "До 10 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A103AT8x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-37367cfc-9106-4f99-9ca1-fba04c33d372",
-      "sourceId": "37367cfc-9106-4f99-9ca1-fba04c33d372",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 4 месяца",
-      "title": "Смарт-Процент на 4 месяца",
-      "issueName": "До 6 апреля",
-      "coupon": "Фиксированная ставка 14,5% от Т-Банка",
+      "issuer": "Смарт-Процент на 7 дней",
+      "title": "Смарт-Процент на 7 дней",
+      "issueName": "До 14 декабря",
+      "coupon": "Фиксированная доходность 13% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 7 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
