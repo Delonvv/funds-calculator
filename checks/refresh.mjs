@@ -22,6 +22,26 @@ export async function refreshChecks(test) {
     await p.locator('#loanTerm').selectOption('months:6');
     await p.waitForFunction(()=>document.querySelector('#loanRate').value==='17.25');
   });
+  await test('browser/spk-manual-rate','СПК: ручной сценарий сохраняется при обновлении RUSFAR; возврат к актуальной ставке',async p=>{
+    await show(p,'spk');await p.waitForFunction(()=>Number(document.querySelector('#spkRusfar').value)>0);
+    assert(await p.locator('#spkRusfar').isEditable(),'RUSFAR is read-only');
+    await p.locator('#spkTerm').fill('12');await p.locator('#spkSegment').selectOption('employee');
+    await p.locator('#spkRusfar').fill('20');
+    const expected=(Math.pow(1+.20/365,365)-1)*.87*100;
+    const displayed=Number((await p.locator('#spkEffective').textContent()).replace(/[^0-9,.-]/g,'').replace(',','.'));
+    assert(Math.abs(displayed-expected)<.01,'Daily capitalization/annual return mismatch');
+    assert((await p.locator('#spkRateSource').textContent()).includes('вручную'),'Manual scenario not labelled');
+    const cfg=await json('market-rates.json');cfg.rusfar.value=13.12;
+    await replace(p,'market-rates.json',cfg);await show(p,'funds');await show(p,'spk');
+    await p.waitForFunction(()=>document.querySelector('#spkRusfarHero').textContent.includes('13,12'));
+    assert(await p.locator('#spkRusfar').inputValue()==='20','Background update overwrote manual scenario');
+    await p.locator('#spkResetRate').click();
+    assert(await p.locator('#spkRusfar').inputValue()==='13.12','Reset did not use latest rate');
+    assert(await p.locator('#spkResetRate').isHidden(),'Reset button stayed visible');
+    for(const id of ['spkEffective','spkDepositEffective'])assert(await p.locator('#'+id).evaluate(e=>parseFloat(getComputedStyle(e).fontSize))===15,'Annual return font not increased');
+    await p.locator('#spkRusfar').fill('0');
+    assert((await p.locator('#spkEffective').textContent()).includes('0%'),'Zero manual rate failed');
+  });
   await test('browser/refresh-nszh','НСЖ и Рантье обновляют ставки и памятку при повторном входе',async p=>{
     await show(p,'nszh');await p.locator('#nszhTerm option').first().waitFor({state:'attached'});
     await p.locator('#nszhTerm').selectOption('60');await show(p,'funds');
