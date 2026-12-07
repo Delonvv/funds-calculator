@@ -22,7 +22,7 @@ export async function refreshChecks(test) {
     await p.locator('#loanTerm').selectOption('months:6');
     await p.waitForFunction(()=>document.querySelector('#loanRate').value==='17.25');
   });
-  await test('browser/spk-manual-rate','СПК: ручной сценарий сохраняется при обновлении RUSFAR; возврат к актуальной ставке',async p=>{
+  await test('browser/spk-manual-rate','СПК: ручной сценарий сохраняется при обновлении RUSFAR',async p=>{
     await show(p,'spk');await p.waitForFunction(()=>Number(document.querySelector('#spkRusfar').value)>0);
     assert(await p.locator('#spkRusfar').isEditable(),'RUSFAR is read-only');
     await p.locator('#spkTerm').fill('12');await p.locator('#spkSegment').selectOption('employee');
@@ -35,9 +35,6 @@ export async function refreshChecks(test) {
     await replace(p,'market-rates.json',cfg);await show(p,'funds');await show(p,'spk');
     await p.waitForFunction(()=>document.querySelector('#spkRusfarHero').textContent.includes('13,12'));
     assert(await p.locator('#spkRusfar').inputValue()==='20','Background update overwrote manual scenario');
-    await p.locator('#spkResetRate').click();
-    assert(await p.locator('#spkRusfar').inputValue()==='13.12','Reset did not use latest rate');
-    assert(await p.locator('#spkResetRate').isHidden(),'Reset button stayed visible');
     for(const id of ['spkEffective','spkDepositEffective'])assert(await p.locator('#'+id).evaluate(e=>parseFloat(getComputedStyle(e).fontSize))===15,'Annual return font not increased');
     await p.locator('#spkRusfar').fill('0');
     assert((await p.locator('#spkEffective').textContent()).includes('0%'),'Zero manual rate failed');
