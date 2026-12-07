@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-06T18:11:03.965Z",
+  "updatedAt": "2026-12-07T11:28:36.011Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-bad6a4d3-df14-446d-985b-bf7cd6a6829f",
-      "sourceId": "bad6a4d3-df14-446d-985b-bf7cd6a6829f",
+      "id": "primary-8399953d-26b4-44dc-a189-4461dc37080a",
+      "sourceId": "8399953d-26b4-44dc-a189-4461dc37080a",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -12,13 +12,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Долговые ЦФА АНТТЕК",
-      "title": "Долговые ЦФА АНТТЕК",
-      "issueName": "АНТТЕК 4",
-      "coupon": "Процентная ставка 19,5% годовых",
+      "issuer": "Зеленые облигации РЖД",
+      "title": "Зеленые облигации РЖД",
+      "issueName": "РЖД 004Р-01R",
+      "coupon": "Плавающий купон до 15,8%",
       "currency": "RUB",
-      "deadline": "До 11 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/antyapyx160.png",
+      "deadline": "До 8 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JQRD9x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -43,26 +43,6 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-8399953d-26b4-44dc-a189-4461dc37080a",
-      "sourceId": "8399953d-26b4-44dc-a189-4461dc37080a",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Зеленые облигации РЖД",
-      "title": "Зеленые облигации РЖД",
-      "issueName": "РЖД 004Р-01R",
-      "coupon": "Плавающий купон до 15,8%",
-      "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JQRD9x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
       "id": "primary-9374306a-c603-472e-b426-de7778e9bdc9",
       "sourceId": "9374306a-c603-472e-b426-de7778e9bdc9",
       "section": "primary",
@@ -79,6 +59,46 @@
       "currency": "RUB",
       "deadline": "До 7 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "sourceId": "37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 4 месяца",
+      "title": "Смарт-Процент на 4 месяца",
+      "issueName": "До 6 апреля",
+      "coupon": "Фиксированная ставка 14,5% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 7 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-bad6a4d3-df14-446d-985b-bf7cd6a6829f",
+      "sourceId": "bad6a4d3-df14-446d-985b-bf7cd6a6829f",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Долговые ЦФА АНТТЕК",
+      "title": "Долговые ЦФА АНТТЕК",
+      "issueName": "АНТТЕК 4",
+      "coupon": "Процентная ставка 19,5% годовых",
+      "currency": "RUB",
+      "deadline": "До 11 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/antyapyx160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -103,8 +123,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-37367cfc-9106-4f99-9ca1-fba04c33d372",
-      "sourceId": "37367cfc-9106-4f99-9ca1-fba04c33d372",
+      "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
+      "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -112,13 +132,33 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 4 месяца",
-      "title": "Смарт-Процент на 4 месяца",
-      "issueName": "До 6 апреля",
-      "coupon": "Фиксированная ставка 14,5% от Т-Банка",
+      "issuer": "Сибур",
+      "title": "Облигации Сибур",
+      "issueName": "Сибур Холдинг 001P-12",
+      "coupon": "Плавающий купон до 15,5%",
       "currency": "RUB",
-      "deadline": "До 7 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "deadline": "Бонус до 50 000 ₽",
+      "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-db67755f-c5e9-49b2-b3ca-824f52e1ef53",
+      "sourceId": "db67755f-c5e9-49b2-b3ca-824f52e1ef53",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "ЦФА Тритон Трейд",
+      "title": "ЦФА Тритон Трейд",
+      "issueName": "Тритон Трейд",
+      "coupon": "Процентная ставка 22%",
+      "currency": "RUB",
+      "deadline": "До 14 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tritontradex160.png",
       "isQual": false,
       "missingChecks": 0
     },
