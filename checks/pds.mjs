@@ -72,7 +72,7 @@ export async function pdsBrowserChecks(test) {
   await test('browser/pds', 'ПДС: навигация, месячный/годовой взнос, возраст и льготы', async page => {
     const fundTickers = await page.locator('#grid>.card').evaluateAll(cards=>cards.map(card=>card.dataset.fundTicker));
     await page.locator('[data-page="pds"]').waitFor();
-    assert(await page.locator('[data-page="pds"]').evaluate(x=>x.nextElementSibling.classList.contains('smart-sales-nav')), 'PDS is not left of Smart Sales');
+    assert(await page.locator('[data-page="pds"]').evaluate(x=>x.nextElementSibling.dataset.page==='deposit'&&x.nextElementSibling.nextElementSibling.classList.contains('smart-sales-nav')), 'Expected PDS, deposit, Smart Sales order');
     await show(page);
     assert(await page.locator('.product-page.active').getAttribute('id') === 'pdsPage', 'PDS route inactive');
     assert(await page.locator('#pdsIncome').inputValue() === 'high', 'Default income is not above 150 thousand');

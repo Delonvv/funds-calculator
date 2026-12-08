@@ -1,3 +1,4 @@
+import {depositFinancialChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
 import { root } from './core.mjs';
 import { staticChecks, financialChecks } from './core.mjs';
@@ -29,6 +30,7 @@ try {
   const daily = checker('daily');
   await staticChecks(daily);
   await financialChecks(daily);
+  await depositFinancialChecks(daily);
   await tcnyUpdaterChecks(daily);
   await tiraUpdaterChecks(daily);
   await pdsFinancialChecks(daily);

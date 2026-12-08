@@ -1,3 +1,4 @@
+import {depositBrowserChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import http from 'node:http';
@@ -105,6 +106,7 @@ export async function browserChecks(check, directory) {
       await page.locator('.peers.open button').filter({ hasText: '1 месяц' }).click();
       await page.locator('#grid .compare').click();
       await page.waitForFunction(() => getComputedStyle(document.getElementById('peers-TMON')).display === 'none');
+      await page.locator('#grid .fund-conditions>summary').click();
       const fees = page.locator('#grid .exit-fees');
       await fees.locator('summary').click();
       assert(await fees.getAttribute('open') !== null, 'Fee conditions did not expand');
@@ -177,6 +179,7 @@ export async function browserChecks(check, directory) {
       await page.locator('[data-catalog-mode="favorites"]').click();
       assert(await page.evaluate(() => document.querySelector('#grid>.card') === window.auditCard), 'Favorites recreated card');
     });
+    await depositBrowserChecks(test);
     await test('browser/modal', 'Калькулятор фонда и Escape', async page => {
       await page.locator('[data-fund-ticker="TMON"] .calc').click();
       assert(await page.locator('#modalBg').evaluate(x => x.classList.contains('open')), 'Modal closed');
@@ -195,6 +198,7 @@ export async function browserChecks(check, directory) {
         await page.locator('#rate').fill('13.9'); await page.locator('#depositRate').fill('12');
         await page.locator('.calc-options>summary').click();
         await page.locator('#depositTaxEnabled').check();
+        if(await page.locator('.calc-breakdown').getAttribute('open')===null)await page.locator('.calc-breakdown>summary').click();
         const net = page.locator('#calcTableBody .calc-net-row td');
         const read = text => Number(text.replace(/[^\d,.-]/g, '').replace(',', '.'));
         close(read(await net.nth(0).innerText()), 5039, 1);

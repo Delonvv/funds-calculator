@@ -112,6 +112,11 @@ function createPlacementStrip(){
   placementStrip.addEventListener('click',e=>{if(e.target.closest('a')){e.preventDefault();close();window.showProductPage('smart-fixed-income');}});
   document.getElementById('ctPayoutToggle').onclick=e=>openPopup(popup,e.currentTarget);
 }
+function placementSummary(x){
+  const pattern=/(?:на|срок:?)[\s]+([\d.,]+[\s]+(?:лет|года?|месяц[а-я]*|дн[а-я]*))/i;
+  const coupon=x.coupon||'Купон уточняется',term=[x.coupon,x.issuer,x.title,x.issueName].filter(Boolean).join(' ').match(pattern);
+  return esc(term?coupon.replace(pattern,'').trim():coupon)+(term?' · Срок: '+esc(term[1]):'');
+}
 function renderPlacementStrip(payload){
   const rail=placementStrip.querySelector('.ct-strip-rail'),date=placementStrip.querySelector('.ct-strip-date');
   if(!payload||!Array.isArray(payload.placements)){
@@ -120,7 +125,7 @@ function renderPlacementStrip(payload){
     date.textContent='';rail.dispatchEvent(new Event('scroll'));return;
   }
   const items=window.getFixedIncomePlacements(payload.placements);
-  rail.innerHTML=items.length?items.map(x=>`<a class="ct-strip-card" href="#smart-fixed-income"><span class="ct-strip-monogram" aria-hidden="true">${esc((x.issuer||x.title||'₽').slice(0,1))}${typeof x.image==='string'&&/^https:\/\//.test(x.image)?`<img src="${esc(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span><span class="ct-strip-copy"><b>${esc(x.issuer||x.title||'Размещение')}</b><span>${esc(x.coupon||'Купон уточняется')}</span><small>${esc(x.deadline||'Срок приёма заявок уточняется')}${x.isQual===true?' · Для квалов':''}</small></span><span aria-hidden="true">→</span></a>`).join(''):'<p role="status">Сейчас нет рублёвых размещений.</p>';
+  rail.innerHTML=items.length?items.map(x=>`<a class="ct-strip-card" href="#smart-fixed-income"><span class="ct-strip-monogram" aria-hidden="true">${esc((x.issuer||x.title||'₽').slice(0,1))}${typeof x.image==='string'&&/^https:\/\//.test(x.image)?`<img src="${esc(x.image)}" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}</span><span class="ct-strip-copy"><b>${esc(x.issuer||x.title||'Размещение')}</b><span>${placementSummary(x)}</span><small>${esc(x.deadline?'Приём заявок: '+x.deadline:'Срок приёма заявок уточняется')}${x.isQual===true?' · Для квалов':''}</small></span><span aria-hidden="true">→</span></a>`).join(''):'<p role="status">Сейчас нет рублёвых размещений.</p>';
   rail.querySelectorAll('.ct-strip-monogram img').forEach(img=>{img.onerror=()=>img.remove();});
   const updated=new Date(payload.updatedAt);date.textContent=Number.isNaN(updated.valueOf())?'Дата обновления не указана':'Данные на '+updated.toLocaleString('ru-RU',{timeZone:'Europe/Moscow'})+' МСК';
   rail.scrollLeft=0;rail.dispatchEvent(new Event('scroll'));
