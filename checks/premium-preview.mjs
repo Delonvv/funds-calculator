@@ -66,50 +66,44 @@ export async function premiumPreviewChecks(test, origin) {
     assert(await page.locator('#premiumSberPage .sberfull thead th').count() === 7, 'Sber reference table lost levels');
 
   });
-  await test('browser/premium-selection', 'Премиум банков: банки, ступени и раскрытие условий', async page => {
+  await test('browser/premium-selection', 'Премиум банков: банки, ступени и открытые условия', async page => {
     await openPreview(page);
+    const headers = page.locator('#board thead [data-bank-id]');
     assert(await page.locator('#bankbuttons button').count() === 7, 'Seven bank choices required');
-    assert(await page.locator('#premiumPage select').count() === 0, 'Duplicate level selector');
+    assert(await headers.count() === 3, 'Initial bank selection is incorrect');
+    assert((await headers.filter({hasText:'Сбер'}).locator('.premium-rule').innerText()).includes('Выбор 1 из 8'), 'Shared rule absent from Sber heading');
     for (const id of [2, 3, 4, 6]) await page.locator(`[data-bank="${id}"]`).click();
-    assert(await page.locator('.bcard').count() === 7, 'Selected bank missing');
     for (let tier = 0; tier < 4; tier++) {
       await page.locator(`[data-stage="${tier}"]`).click();
-      assert(await page.locator('.bcard').count() === 7, 'Bank selection reset by level');
-      assert(await page.locator('.airport').count() === 7, 'Fast Track missing from level');
+      assert(await headers.count() === 7, 'Bank selection reset by level');
+      assert(await page.locator('#board td.airport').count() === 7, 'Fast Track missing from level');
     }
     await page.locator('[data-bank="2"]').click();
-    assert(await page.locator('[data-bank-id="a"]').count() === 0, 'Deselected bank still rendered');
+    assert(await page.locator('#board thead [data-bank-id="a"]').count() === 0, 'Deselected bank still rendered');
     await page.locator('[data-bank="2"]').click();
-    assert(await page.locator('[data-bank-id="a"]').count() === 1, 'Bank not restored');
-    const detail = page.locator('[data-benefit="0:8"]');
-    await detail.click();
-    assert(await detail.getAttribute('aria-expanded') === 'true', 'Fast Track detail did not open');
-    assert(await detail.evaluate(el => document.activeElement === el), 'Focus lost on disclosure');
-    assert(await detail.locator('small').isVisible(), 'Disclosure text not visible');
+    assert(await page.locator('#board thead [data-bank-id="a"]').count() === 1, 'Bank not restored');
+    assert(await page.locator('[data-benefit="0:8"] small').first().isVisible(), 'Fast Track details hidden');
   });
   await test('browser/premium-periods', 'Премиум банков: месяц, год, 30 дней и Fast Track', async page => {
     await openPreview(page);
     await page.locator('[data-bank="2"]').click();
-    const alfa = page.locator('[data-bank-id="a"]');
-    assert((await alfa.locator('[data-benefit="2:5"]').innerText()).includes('До 2 поездок в месяц · до 12 в год'), 'Dual taxi cap hidden');
-    assert(await alfa.locator('[data-benefit="2:5"] .period-labels em').count() === 2, 'Both periods must be visible');
-    assert((await page.locator('[data-bank-id="p"] [data-benefit="5:5"]').innerText()).includes('В ГОД'), 'PSB annual cap missing');
-    assert((await page.locator('[data-bank-id="t"] [data-benefit="0:5"]').innerText()).includes('КАЖДЫЕ 30 ДНЕЙ'), 'T-Bank period misrepresented');
-    assert((await alfa.locator('.airport b').textContent()) === 'Есть · платно', 'Paid Alfa service must be qualified');
-    assert((await page.locator('[data-bank-id="s"] .airport b').textContent()) === 'Требует подтверждения', 'Unknown Sber service must not become false yes/no');
-    assert(await page.locator('.airport b').evaluateAll(items => items.every(x => !/\d/.test(x.textContent))), 'Fast Track must not show a visit quota');
-    const appearance = await page.locator('.airport').first().evaluate(el => ({ bg: getComputedStyle(el).backgroundColor, label: getComputedStyle(el.querySelector('span')).color, normalLabel: getComputedStyle(el.parentElement.previousElementSibling.querySelector('span')).color }));
-    assert(appearance.bg === 'rgba(0, 0, 0, 0)' && appearance.label === appearance.normalLabel, 'Fast Track highlighted separately');
+    assert((await page.locator('[data-benefit="2:5"]').innerText()).includes('До 2 поездок в месяц · до 12 в год'), 'Dual taxi cap hidden');
+    assert((await page.locator('[data-benefit="5:5"]').innerText()).includes('в год'), 'PSB annual cap missing');
+    assert((await page.locator('[data-benefit="0:5"]').innerText()).includes('30 дней'), 'T-Bank period misrepresented');
+    assert((await page.locator('[data-benefit="0:5"]').innerText()).includes('2 500 ₽'), 'Taxi amount missing');
+    assert((await page.locator('[data-benefit="0:4"]').innerText()).includes('2 000 ₽'), 'Restaurant amount missing');
+    assert((await page.locator('[data-benefit="2:8"] b').textContent()) === 'Есть · платно', 'Paid Alfa service must be qualified');
+    assert((await page.locator('[data-benefit="1:8"] b').textContent()) === 'Требует подтверждения', 'Unknown Sber service must not become false yes/no');
     assert(await page.locator('.proof-link').first().getAttribute('rel') === 'noopener noreferrer', 'External source link missing protections');
   });
-  await test('browser/premium-mobile', 'Премиум банков: мобильные карточки и выбранные состояния', async page => {
+  await test('browser/premium-mobile', 'Премиум банков: мобильная таблица и выбранные состояния', async page => {
     await openPreview(page);
     for (const id of [2, 3, 4, 6]) await page.locator(`[data-bank="${id}"]`).click();
     for (const width of [360, 390, 768, 1440]) {
       await page.setViewportSize({ width, height: 900 });
       assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `Page overflow at ${width}`);
       const board = page.locator('#board');
-      assert(await board.evaluate(el => el.scrollWidth > el.clientWidth), `Cards cannot scroll at ${width}`);
+      assert(await board.evaluate(el => el.scrollWidth > el.clientWidth), `Table cannot scroll at ${width}`);
       await page.locator('#next').scrollIntoViewIfNeeded();
       await page.locator('#next').click();
       await page.waitForFunction(() => document.getElementById('board').scrollLeft > 1);

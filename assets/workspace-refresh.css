@@ -211,7 +211,7 @@
 #depositPage .deposit-compact-controls>#depositCapRow{grid-column:2;grid-row:1}
 #depositPage .deposit-compact-controls>.deposit-toggle:last-child{grid-column:1/-1}
 #depositPage .deposit-panel>.deposit-submit{width:100%;margin-top:14px}
-#depositPage #depositForm>.deposit-submit{width:auto;padding:7px 14px;background:var(--soft);color:var(--text);font-size:13px}
+#depositPage #depositForm>.deposit-submit{width:auto;padding:7px 14px;background:var(--soft);color:var(--white);font-size:13px}
 #depositPage .deposit-annual{display:grid;gap:3px;padding:11px 13px;border-radius:9px;background:color-mix(in srgb,var(--y) 24%,var(--panel));margin-top:9px}
 #depositPage .deposit-annual span{font-size:13px;color:var(--muted)}
 #depositPage .deposit-month-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:17px 0 7px}

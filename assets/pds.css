@@ -211,7 +211,7 @@ body:has(#pdsPage.active){background-image:none}
 @media(max-width:700px){.pds-page::before{background-position:center top,60% top;background-size:100% 100%,auto 1200px}}
 
 /* PDS and deposit share the compact desktop panel layout. */
-#pdsPage .pds-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+#pdsPage .pds-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px}
 #pdsPage :is(.pds-form,.pds-results){border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px}
 #pdsPage .pds-form>h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0 0 15px;font-size:21px}
 #pdsPage .pds-form-fields{gap:10px 12px}
