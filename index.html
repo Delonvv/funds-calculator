@@ -491,8 +491,7 @@ async function initializeFunds() {
     renderFilters();
     render();
     document.querySelector('#status').textContent='Загружаем свежие данные…';
-    loadWeeklyFundData().then(ok=>{if(ok){render();refreshFundMetrics();applyQuotes();}else if(!refreshedFundSnapshot)snapshotStatus();});
-    setTimeout(load,1500);
+    loadWeeklyFundData().then(ok=>{if(ok){render();refreshFundMetrics();applyQuotes();}else if(!refreshedFundSnapshot)snapshotStatus();}).finally(()=>setTimeout(load,1500));
     setInterval(load, 5 * 60 * 1000);
 }
 if (document.readyState === 'loading')
