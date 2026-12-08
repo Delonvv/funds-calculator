@@ -22,7 +22,7 @@ page.innerHTML=`<div class="page-scenery deposit-scenery" aria-hidden="true"><im
 <div id="depositTopupRow" hidden><label>Ежемесячное пополнение, ₽<input id="depositTopup" inputmode="decimal" value="10 000"></label><small>В начале каждого следующего месяца, со второго. В дату окончания пополнение не добавляется.</small></div>
 <details class="deposit-extra"><summary>Даты и дополнительные параметры</summary><label class="deposit-toggle"><input id="depositCalendar" type="checkbox">Считать по календарным датам</label><label>Дата открытия<input id="depositStartDate" type="date" min="1900-01-01" max="2090-12-31"></label><p>Без календарных дат: месяц = 1/12 года, день = 1/365. При включённых датах учитываются реальные дни и високосные годы.</p></details>
 <button class="deposit-submit" type="submit">Рассчитать</button><p id="depositError" role="alert" hidden></p></form>
-<section class="deposit-panel deposit-output" aria-labelledby="depositResultTitle"><div class="deposit-live" aria-live="polite" aria-atomic="true"><h2 id="depositResultTitle">Доход до налога</h2><strong id="depositProfit">—</strong><div class="deposit-annual"><b id="depositReturn">—</b><span id="depositReturnBasis"></span></div></div>
+<section class="deposit-panel deposit-output" aria-labelledby="depositResultTitle"><div class="deposit-live" aria-live="polite" aria-atomic="true"><h2 id="depositResultTitle">Доход до налога</h2><strong id="depositProfit">—</strong><div class="deposit-yield-separator"><div class="deposit-annual"><b id="depositReturn">—</b><span id="depositReturnBasis"></span></div></div></div>
 <div class="deposit-month-heading"><h3 id="depositMonthTitle">Начисления по месяцам</h3><span id="depositMonthHint" hidden>Листайте вправо</span></div>
 <div id="depositMonthList" tabindex="0" role="region" aria-labelledby="depositMonthTitle"></div>
 <button id="depositCopy" type="button" class="deposit-submit" disabled>Скопировать расчёт</button><p id="depositCopyStatus" role="status"></p>
@@ -103,10 +103,17 @@ function render(){
  const scroll=months.scrollLeft;
  months.innerHTML=result.rows.map(row=>`<div class="deposit-month"><span>${periodLabel(row)}</span><b>+${money(row.interest)}</b></div>`).join('');
  months.scrollLeft=scroll;updateMonthHint();
- copyText=[`Вклад ${money(amount)} на ${duration}. Ставка — ${rate.toLocaleString('ru-RU')}% годовых.`,
-   `Доход до налога — ${money(result.interest)}. Доходность — ${annualLabel} ${basis}.`,
-   ...(hasTopup?[`Ежемесячное пополнение со второго месяца — ${money(num(q('Topup').value))}.`]:[]),
-   ...result.rows.map(row=>periodLabel(row)+' — '+money(row.interest))].join('\n');
+ const termForms=unit==='months'?{one:'месяц',few:'месяца',many:'месяцев'}:{one:'день',few:'дня',many:'дней'};
+ const termLabel=term+' '+termForms[new Intl.PluralRules('ru-RU').select(term)];
+ const topupLabel=hasTopup&&result.invested>amount
+   ? ` с пополнением на ${money(num(q('Topup').value))} в месяц со второго месяца` : '';
+ copyText=[
+   'Вклад',
+   `Ожидаемый доход при размещении ${money(amount)} на ${termLabel}${topupLabel}.`,
+   `Ставка — ${rate.toLocaleString('ru-RU')}% годовых.`,
+   `Доход до налога — ${money(result.interest)}.`,
+   `Доходность — ${annualLabel} ${basis}.`
+ ].join('\n');
  q('Copy').disabled=false;
  q('End').hidden=!result.endDate;q('End').textContent=result.endDate?'Дата окончания: '+result.endDate.split('-').reverse().join('.'):'';
  q('BalanceHeading').textContent=result.cap==='none'?'Всего с выплатами':'На вкладе';q('ScheduleNote').textContent=result.cap==='none'?'Проценты выплачиваются отдельно, без реинвестирования.':'Капитализация: проценты остаются на вкладе.';

@@ -226,3 +226,17 @@
 #depositPage #depositTopupHeading[hidden]{display:none}
 @media(max-width:850px){#depositPage .deposit-compact{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){#depositPage .deposit-main-grid .deposit-quick{grid-column:1/-1}#depositPage .deposit-main-grid .deposit-term-fields{grid-column:1/-1}#depositPage .deposit-month{flex-basis:calc((100% - 8px)/2)}}
+
+#depositPage .deposit-compact .deposit-live > #depositProfit {
+  color: #167052;
+  font-size: clamp(36px, 4vw, 48px);
+  line-height: 1.12;
+}
+:root[data-theme=dark] #depositPage .deposit-compact .deposit-live > #depositProfit { color: #6edcb2; }
+#depositPage .deposit-yield-separator {
+  border-top: 1px solid var(--line);
+  padding-top: 16px;
+  margin-top: 18px;
+}
+#depositPage .deposit-yield-separator .deposit-annual { margin-top: 0; }
+#depositPage .deposit-annual #depositReturn { font-size: 19px; line-height: 1.3; }
