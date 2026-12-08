@@ -1,27 +1,7 @@
 {
-  "updatedAt": "2026-12-08T09:48:47.597Z",
+  "updatedAt": "2026-12-08T21:33:26.569Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
-    {
-      "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
-      "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Сибур",
-      "title": "Облигации Сибур",
-      "issueName": "СИБУР Холдинг 001P-12",
-      "coupon": "Плавающий купон до 15,5% на 2 года",
-      "currency": "RUB",
-      "deadline": "До 11 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
     {
       "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
       "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
@@ -43,8 +23,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-8399953d-26b4-44dc-a189-4461dc37080a",
-      "sourceId": "8399953d-26b4-44dc-a189-4461dc37080a",
+      "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
+      "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -52,13 +32,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Зеленые облигации РЖД",
-      "title": "Зеленые облигации РЖД",
-      "issueName": "РЖД 004Р-01R",
-      "coupon": "Плавающий купон до 15,8%",
+      "issuer": "Сибур",
+      "title": "Облигации Сибур",
+      "issueName": "СИБУР Холдинг 001P-12",
+      "coupon": "Плавающий купон до 15,5% на 2 года",
       "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JQRD9x160.png",
+      "deadline": "До 11 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -83,6 +63,26 @@
       "missingChecks": 0
     },
     {
+      "id": "primary-5145940f-62c7-42aa-bea3-514393a3461b",
+      "sourceId": "5145940f-62c7-42aa-bea3-514393a3461b",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Ипотечный поток 2.0",
+      "title": "Облигации Ипотечный поток 2.0",
+      "issueName": "Ипотечный поток 2.0",
+      "coupon": "Фиксированный купон до 16,25%",
+      "currency": "RUB",
+      "deadline": "До 15 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/TIPOTEKAx160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
       "id": "primary-bad6a4d3-df14-446d-985b-bf7cd6a6829f",
       "sourceId": "bad6a4d3-df14-446d-985b-bf7cd6a6829f",
       "section": "primary",
@@ -103,62 +103,22 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-00924feb-3c17-4e6d-845e-ca50142da45f",
-      "sourceId": "00924feb-3c17-4e6d-845e-ca50142da45f",
-      "section": "primary",
+      "id": "current-db67755f-c5e9-49b2-b3ca-824f52e1ef53",
+      "sourceId": "db67755f-c5e9-49b2-b3ca-824f52e1ef53",
+      "section": "current",
       "sourceSections": [
-        "primary"
+        "current"
       ],
       "sourceShelves": [
-        "Первичные размещения от Т-Банка"
+        "Сейчас размещаются"
       ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 15 декабря",
-      "coupon": "Фиксированная доходность 13% от Т-Банка",
+      "issuer": "ЦФА Тритон Трейд",
+      "title": "ЦФА Тритон Трейд",
+      "issueName": "Тритон Трейд",
+      "coupon": "Процентная ставка 22%",
       "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-f6276c97-0b00-4b48-a469-47c28d8518d0",
-      "sourceId": "f6276c97-0b00-4b48-a469-47c28d8518d0",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 3 месяца",
-      "title": "Смарт-Процент на 3 месяца",
-      "issueName": "До 09 марта",
-      "coupon": "Фиксированная доходность 13,7% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-7f64394a-724b-42d8-9b57-884d9a5b82bf",
-      "sourceId": "7f64394a-724b-42d8-9b57-884d9a5b82bf",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 1 день",
-      "title": "Смарт-Процент на 1 день",
-      "issueName": "До 09 декабря",
-      "coupon": "Фиксированная доходность 11,5%",
-      "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "deadline": "До 14 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tritontradex160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -177,28 +137,8 @@
       "issueName": "Россети Урал 001Р-01",
       "coupon": "Плавающий купон до 15,65%",
       "currency": "RUB",
-      "deadline": "До 8 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-db67755f-c5e9-49b2-b3ca-824f52e1ef53",
-      "sourceId": "db67755f-c5e9-49b2-b3ca-824f52e1ef53",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "ЦФА Тритон Трейд",
-      "title": "ЦФА Тритон Трейд",
-      "issueName": "Тритон Трейд",
-      "coupon": "Процентная ставка 22%",
-      "currency": "RUB",
       "deadline": "До 14 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tritontradex160.png",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
       "isQual": false,
       "missingChecks": 0
     }
