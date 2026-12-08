@@ -184,9 +184,9 @@ if (nav && menu && !document.getElementById('pdsPage')) {
     layout.after(details);
     const status=document.createElement('div');status.className='pds-compact-status';
     const tax=document.createElement('p');tax.id='pdsTaxStatus';tax.setAttribute('role','status');
-    status.append(q('Status'),tax,q('LumpSumShortcut'));layout.after(status);
+    status.append(tax,q('LumpSumShortcut'));layout.after(status);
     q('Payments').querySelector('.pds-detail-body').prepend(q('EligibilityNote'));
-    results.append(q('ScenarioTotals'),page.querySelector('.pds-scenario'));
+    results.append(q('ScenarioTotals'),page.querySelector('.pds-scenario'),q('Status'));
     const toggle=q('ScenarioDetailsToggle');toggle.innerHTML='Показать расчёт и условия <span aria-hidden="true">⌄</span>';toggle.setAttribute('aria-controls','pdsDetails');toggle.classList.add('pds-details-trigger');results.append(toggle);
     const foot=document.createElement('div');foot.className='pds-compact-footer';
     const memo=document.createElement('button');memo.type='button';memo.className='pds-memo-shortcut';memo.textContent='Памятка менеджеру ↗';memo.setAttribute('aria-controls','pdsMemo');memo.onclick=()=>{details.open=true;q('Memo').open=true;q('Memo').querySelector('summary').focus({preventScroll:true});q('Memo').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});};
