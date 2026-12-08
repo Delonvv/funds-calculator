@@ -115,12 +115,12 @@
 .deposit-calendar thead{background:var(--soft)}
 .deposit-link{border:0;background:transparent;color:var(--white);text-decoration:underline;cursor:pointer;padding:12px 0;font:inherit}
 .deposit-panel [hidden]{display:none!important}
-@media(min-width:1440px){header .bar.wrap{width:min(1500px,calc(100% - 48px));gap:22px}header .brand{font-size:20px;white-space:nowrap}header .product-nav{gap:14px;flex:1;justify-content:flex-start}header .product-tab,header .smart-sales-toggle{font-size:12px;padding-inline:0}header .header-actions{gap:12px}header .live{font-size:10px}}
+@media(min-width:1440px){header .bar.wrap{width:min(1500px,calc(100% - 48px));gap:22px}header .brand{font-size:20px;white-space:nowrap}header .product-nav{gap:14px;flex:1;justify-content:flex-start}header .product-tab{padding-inline:0}header .header-actions{gap:12px}header .live{font-size:10px}}
 @media(max-width:1000px){:root #modalBg .calc-workspace{grid-template-columns:minmax(0,1fr);gap:14px}:root #modalBg .calc-workspace>.form{display:block}:root #modalBg .calc-main-fields{grid-template-columns:1fr 1fr}.deposit-layout{gap:14px}.deposit-panel{padding:18px}}
 @media(max-width:760px){.deposit-layout{grid-template-columns:minmax(0,1fr)}.deposit-heading>p{margin-bottom:20px}:root #fundsPage .hero .lead{font-size:13px}:root #fundsPage .card .top{min-height:76px}:root #fundsPage .card .desc{min-height:0;margin-bottom:14px}:root #fundsPage .card .fund-yield{min-height:0}:root #fundsPage .fund-hours{min-height:0}:root #modalBg .modal-head{padding:16px}:root #modalBg .modal-head h2{font-size:21px}:root #modalBg .calc-workspace{padding:12px}:root #modalBg .calc-workspace>.form,:root #modalBg .calc-result-panel{padding:14px}:root #modalBg .calc-main-fields{grid-template-columns:1fr}:root #modalBg .calc-overview tbody tr:first-child td{font-size:18px}:root #modalBg .calc-overview th,:root #modalBg .calc-overview td{padding:11px 6px;font-size:12px}:root #modalBg .calc-details .metrics{grid-template-columns:1fr}.deposit-calendar{padding-inline:10px}.deposit-calendar th,.deposit-calendar td{font-size:11px;padding:8px 4px}.deposit-live>strong{font-size:31px}}
 @media(prefers-reduced-motion:reduce){.deposit-panel *,#modalBg .calc-workspace *{scroll-behavior:auto!important;transition:none!important}}
 /* One compact header row on desktop; keep the existing scrollable mobile nav. */
-@media(min-width:1440px){:root header .bar.wrap{width:min(1500px,calc(100% - 48px))!important;flex-wrap:nowrap;min-height:72px;gap:20px}:root header .product-nav{margin:0;gap:15px;flex:1;justify-content:flex-start}:root header .header-actions{flex-wrap:nowrap;flex-shrink:0}:root header .product-tab{font-size:13px}}
+@media(min-width:1440px){:root header .bar.wrap{width:min(1500px,calc(100% - 48px))!important;flex-wrap:nowrap;min-height:72px;gap:20px}:root header .product-nav{margin:0;gap:15px;flex:1;justify-content:flex-start}:root header .header-actions{flex-wrap:nowrap;flex-shrink:0}}
 :root #fundsPage .hero{padding-top:8px}
 :root #fundsPage .catalog-caption{margin-top:20px}
 :root #fundsPage .card .top{min-height:76px}
@@ -240,3 +240,6 @@
 }
 #depositPage .deposit-yield-separator .deposit-annual { margin-top: 0; }
 #depositPage .deposit-annual #depositReturn { font-size: 19px; line-height: 1.3; }
+
+/* Shared section labels remain readable at every header breakpoint. */
+:root header .product-nav :is(.product-tab,.smart-sales-trigger){font-size:1rem}
