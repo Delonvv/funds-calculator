@@ -1,5 +1,32 @@
 import {assert,json} from './core.mjs';
 export async function startupChecks(test){
+ for(const theme of ['brand','dark'])await test('browser/early-paint-'+theme,'Первый экран виден до вспомогательных CSS и скриптов: '+theme,async page=>{
+  await page.evaluate(value=>localStorage.setItem('funds-theme-v2',value),theme);
+  const paths=new Set(['/assets/pds.css','/assets/strategy-2026.css','/premium/styles.css','/scripts/page-data-refresh.js','/scripts/fund-reference-20261014.js']);
+  let release;const gate=new Promise(resolve=>{release=resolve;});
+  await page.route('**/*',async route=>{if(paths.has(new URL(route.request().url()).pathname)){await gate;await route.continue();}else await route.fallback();});
+  try{
+   await page.reload({waitUntil:'commit'});
+   await page.locator('#fundsPage h1').waitFor({state:'visible',timeout:4000});
+   await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0,null,{timeout:4000});
+   const expected=theme==='dark'?'rgb(45, 50, 56)':'rgb(245, 238, 229)';
+   assert(await page.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor)===expected,'Wrong initial canvas color');
+   await page.locator('#themeToggle').click();
+   release();await page.locator('#grid>.card').first().waitFor();
+   await page.waitForFunction(value=>document.documentElement.dataset.theme===value,theme==='brand'?'dark':'brand');
+   await page.waitForFunction(()=>['pdsStyles','strategyStyles','premiumStyles'].every(id=>document.getElementById(id).media==='all'));
+  }finally{release();}
+ });
+ for(const [route,id,file,selector] of [['pds','pdsStyles','assets/pds.css','#pdsPage'],['smart-strategy','strategyStyles','assets/strategy-2026.css','#smart-strategyPage'],['premium','premiumStyles','premium/styles.css','#premiumPage']])await test('browser/critical-style-'+route,'Прямая ссылка загружает стили своего раздела до его отображения: '+route,async page=>{
+  let release;const gate=new Promise(resolve=>{release=resolve;});await page.route('**/'+file+'?*',async request=>{await gate;await request.continue();});
+  try{
+   const url=new URL(page.url());url.hash=route;url.searchParams.set('criticalStyle',route);await page.goto(url.href,{waitUntil:'commit'});
+   await page.waitForFunction(value=>document.getElementById(value)?.media==='all',id,{timeout:4000});
+   assert(await page.locator('html').getAttribute('data-entry-route')!==null,'Default funds content can flash on a direct route');
+   release();await page.locator(selector).waitFor({state:'visible'});await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-entry-route'));
+  }finally{release();}
+ });
+
  await test('browser/nonblocking-catalog','Каталог доступен до ответа JSON; фоновое обновление сохраняет поиск и избранное',async page=>{
   const fresh=await json('funds.json');fresh.market.TMON.price=177.77;fresh.nav.TMON.value=123456789;
   let quoteRequests=0;

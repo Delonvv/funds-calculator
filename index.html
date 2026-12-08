@@ -9,14 +9,25 @@
 <meta name="description" content="Независимый каталог фондов и калькуляторы для сравнения финансовых инструментов.">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Сравнение фондов и калькулятор доходности</title>
-  <script>(function(){var theme='brand';try{var saved=localStorage.getItem('funds-theme-v2');theme=['brand','dark'].includes(saved)?saved:'brand';if(saved!==theme)localStorage.setItem('funds-theme-v2',theme)}catch(e){}document.documentElement.dataset.theme=theme})()</script>
+  <!-- Match the selected theme before external styles arrive. -->
+  <style id="startup-canvas">:root{background:var(--bg,#f5eee5);color-scheme:light}:root[data-theme=dark]{background:var(--bg,#2d3238);color-scheme:dark}body{margin:0}:root[data-entry-route] #fundsPage{display:none}</style>
+  <link rel="preload" href="assets/t-sans-regular.otf" as="font" type="font/otf" crossorigin>
+  <script>(function(){var theme='brand';try{var saved=localStorage.getItem('funds-theme-v2');theme=['brand','dark'].includes(saved)?saved:'brand';if(saved!==theme)localStorage.setItem('funds-theme-v2',theme)}catch(e){}document.documentElement.dataset.theme=theme;if(location.hash&&location.hash!=='#funds')document.documentElement.setAttribute('data-entry-route','')})()</script>
+  <script>
+  // Replay an early activation once the visible controls have their handlers.
+  (function(){var pending=null,ready=false;document.addEventListener('click',function(event){if(!event.isTrusted)return;if(ready){pending=null;return;}var target=event.target.closest('button,a[onclick]');if(!target)return;event.preventDefault();event.stopImmediatePropagation();pending=target;},true);document.addEventListener('DOMContentLoaded',function(){ready=true;setTimeout(function(){document.documentElement.removeAttribute('data-entry-route');if(pending&&pending.isConnected)pending.click();pending=null;},0);},{once:true});})();
+  </script>
   <link rel="stylesheet" href="assets/site.css?v=20261111-placement-pairs">
   <link rel="stylesheet" href="assets/workspace-refresh.css?v=20261208-nav-type">
-  <link rel="stylesheet" href="assets/pds.css?v=20261208-compact-panels">
+  <link id="pdsStyles" rel="stylesheet" href="assets/pds.css?v=20261208-compact-panels" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/page-data-refresh.css?v=20261113">
-  <script src="scripts/page-data-refresh.js?v=20261113"></script>
-  <link rel="stylesheet" href="assets/strategy-2026.css?v=20261104-scenario-memos">
-  <link rel="stylesheet" href="premium/styles.css?v=20261208-matrix">
+
+  <link id="strategyStyles" rel="stylesheet" href="assets/strategy-2026.css?v=20261104-scenario-memos" media="print" onload="this.media='all'">
+  <link id="premiumStyles" rel="stylesheet" href="premium/styles.css?v=20261208-matrix" media="print" onload="this.media='all'">
+  <script>
+  // Only the directly opened section needs these styles before its first paint.
+  (function(){var route=location.hash.slice(1),id=route==='pds'?'pdsStyles':route==='smart-strategy'?'strategyStyles':route.indexOf('premium')===0?'premiumStyles':null;if(id)document.getElementById(id).media='all';})();
+  </script>
   <script src="premium/data.js?v=20261023-shared-layout" defer></script>
   <script src="premium/app.js?v=20261208-matrix" defer></script>
 <!-- Yandex.Metrika counter -->
@@ -28,8 +39,6 @@
   ym(113436965,'init',{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});
 </script>
 <!-- /Yandex.Metrika counter -->
-
-<script src="scripts/fund-reference-20261014.js?v=20261112-tcny"></script>
 
 <link rel="stylesheet" href="assets/graphite-theme.css?v=20261208">
 <script src="scripts/lazy-symbols.js?v=20261208" defer></script>
@@ -97,6 +106,9 @@
 </details>    <div class="calc-footnote"><span id="calcTaxNote"></span><span>Пересчёт автоматически</span></div>
     <details class="calc-details"><summary>Подробности расчёта</summary><div class="result"><span class="result-label">Фонд · итог до НДФЛ</span><strong class="result-total" id="beforeTax"></strong><span class="profit" id="profit"></span><div class="metrics" id="metrics"></div><div id="depositResult" class="depositResult" aria-live="polite"></div><div id="incomeDifference" class="incomeDifference" aria-live="polite"></div><p id="modelNote" class="calculationNote"></p><p class="tax-note">НДФЛ рассчитан автоматически: 13% с прибыли до 2,4 млн ₽ и 15% с превышения. Другая налоговая база, зачёт убытков и льготы не учитываются. Комиссия фонда не вычитается повторно, если она уже отражена в выбранной доходности.</p></div></details></section>
     </div></section></div>
+  <!-- Paint the static interface before waiting for catalogue dependencies. -->
+<script src="scripts/page-data-refresh.js?v=20261113"></script>
+<script src="scripts/fund-reference-20261014.js?v=20261112-tcny"></script>
   <script>
 
 function incomeTax(base) {
