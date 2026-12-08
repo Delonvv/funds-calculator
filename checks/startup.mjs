@@ -11,7 +11,9 @@ export async function startupChecks(test){
    await page.waitForFunction(()=>performance.getEntriesByName('first-contentful-paint').length>0,null,{timeout:4000});
    const expected=theme==='dark'?'rgb(45, 50, 56)':'rgb(245, 238, 229)';
    assert(await page.locator('html').evaluate(e=>getComputedStyle(e).backgroundColor)===expected,'Wrong initial canvas color');
+   await page.locator('#themeToggle').click();
    release();await page.locator('#grid>.card').first().waitFor();
+   await page.waitForFunction(value=>document.documentElement.dataset.theme===value,theme==='brand'?'dark':'brand');
    await page.waitForFunction(()=>['pdsStyles','strategyStyles','premiumStyles'].every(id=>document.getElementById(id).media==='all'));
   }finally{release();}
  });
