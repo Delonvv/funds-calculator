@@ -209,3 +209,12 @@ body:has(#pdsPage.active){background-image:none}
 .pds-page::before{content:'';position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:100vw;height:calc(100% + 30px);z-index:-1;pointer-events:none;background:linear-gradient(180deg,var(--pds-canvas) 0,transparent 180px,transparent 65%,var(--pds-canvas) 100%),url('products-calm-background-20261014.webp') center top no-repeat;background-size:100% 100%,auto 1050px}
 :root[data-theme=dark] .pds-page::before{background-image:linear-gradient(180deg,var(--pds-canvas),#191c22df 180px,#191c22eb 65%,var(--pds-canvas)),url('products-calm-background-20261014.webp')}
 @media(max-width:700px){.pds-page::before{background-position:center top,60% top;background-size:100% 100%,auto 1200px}}
+
+/* PDS and deposit share the compact desktop panel layout. */
+#pdsPage .pds-layout{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:18px}
+#pdsPage :is(.pds-form,.pds-results){border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px}
+#pdsPage .pds-form>h2{position:static;width:auto;height:auto;overflow:visible;clip-path:none;white-space:normal;margin:0 0 15px;font-size:21px}
+#pdsPage .pds-form-fields{gap:10px 12px}
+#pdsPage .pds-results{justify-content:flex-start;gap:14px}
+#pdsPage .pds-results .pds-status{margin:0;min-width:0}
+@media(max-width:850px){#pdsPage .pds-layout{grid-template-columns:minmax(0,1fr)}}

@@ -194,3 +194,35 @@
 @media(max-width:900px){#depositPage .deposit-compact{grid-template-columns:minmax(0,1fr)}#depositPage .deposit-compact>.deposit-output{border-left:0;border-top:1px solid var(--line)}#depositPage .deposit-detail-tabs{grid-template-columns:1fr}#depositPage .deposit-detail-tabs>details+details{border-left:0;border-top:1px solid var(--line)}#depositPage .deposit-compact-controls{gap:12px}#depositPage .deposit-compact .deposit-live>strong{font-size:31px}}
 @media(max-width:600px){#depositPage .deposit-compact-controls{display:flex;flex-wrap:wrap}#depositPage .deposit-main-grid{grid-template-columns:minmax(0,1fr)}#depositPage .deposit-main-grid .deposit-amount-field{width:min(220px,100%)}#depositPage>.deposit-calendar{padding:16px 12px}#depositPage .deposit-calendar th,#depositPage .deposit-calendar td{padding:6px}#depositPage .deposit-form-footer{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){#depositPage .deposit-toggle input,#depositPage .deposit-toggle input:after{transition:none}}
+
+/* Deposit workspace matches the approved two-panel layout. */
+#depositPage .deposit-heading{margin-bottom:20px}
+#depositPage .deposit-scenery{opacity:1;height:100%;top:0}
+#depositPage .deposit-compact{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:18px;border:0;border-radius:0;background:none;overflow:visible}
+#depositPage .deposit-compact>.deposit-panel{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:22px;min-width:0}
+#depositPage .deposit-main-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:12px}
+#depositPage .deposit-main-grid :is(.deposit-rate-field,.deposit-rate-field input,.deposit-amount-field){width:100%}
+#depositPage .deposit-main-grid .deposit-term-fields{grid-template-columns:minmax(50px,.75fr) minmax(74px,1fr);gap:6px}
+#depositPage .deposit-main-grid .deposit-quick{margin:0;gap:4px;align-self:end}
+#depositPage .deposit-main-grid .deposit-quick button{padding:7px;white-space:nowrap}
+#depositPage .deposit-compact-controls{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:8px;align-items:center}
+#depositPage .deposit-compact-controls>label{margin:0}
+#depositPage #depositCapRow[hidden]{display:none}
+#depositPage .deposit-compact-controls>#depositCapRow{grid-column:2;grid-row:1}
+#depositPage .deposit-compact-controls>.deposit-toggle:last-child{grid-column:1/-1}
+#depositPage .deposit-panel>.deposit-submit{width:100%;margin-top:14px}
+#depositPage #depositForm>.deposit-submit{width:auto;padding:7px 14px;background:var(--soft);color:var(--text);font-size:13px}
+#depositPage .deposit-annual{display:grid;gap:3px;padding:11px 13px;border-radius:9px;background:color-mix(in srgb,var(--y) 24%,var(--panel));margin-top:9px}
+#depositPage .deposit-annual span{font-size:13px;color:var(--muted)}
+#depositPage .deposit-month-heading{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:17px 0 7px}
+#depositPage .deposit-month-heading h3{margin:0;font-size:15px}
+#depositPage #depositMonthHint{font-size:12px;color:var(--muted);white-space:nowrap}
+#depositPage #depositMonthList{display:flex;gap:8px;overflow-x:auto;padding-bottom:7px;scrollbar-width:thin}
+#depositPage .deposit-month{flex:0 0 calc((100% - 16px)/3);min-width:0;padding:9px;background:var(--soft);border-radius:8px;display:grid;gap:4px;overflow-wrap:anywhere}
+#depositPage .deposit-month span{font-size:12px;color:var(--muted)}
+#depositPage #depositCopyStatus{margin:0;font-size:12px}
+#depositPage #depositCopyStatus:not(:empty){margin-top:6px}
+#depositPage #depositScheduleTitle{cursor:pointer;font-weight:650}
+#depositPage #depositTopupHeading[hidden]{display:none}
+@media(max-width:850px){#depositPage .deposit-compact{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:420px){#depositPage .deposit-main-grid .deposit-quick{grid-column:1/-1}#depositPage .deposit-main-grid .deposit-term-fields{grid-column:1/-1}#depositPage .deposit-month{flex-basis:calc((100% - 8px)/2)}}
