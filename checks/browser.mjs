@@ -1,3 +1,4 @@
+import {startupChecks} from './startup.mjs';
 import {depositBrowserChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -179,6 +180,7 @@ export async function browserChecks(check, directory) {
       await page.locator('[data-catalog-mode="favorites"]').click();
       assert(await page.evaluate(() => document.querySelector('#grid>.card') === window.auditCard), 'Favorites recreated card');
     });
+    await startupChecks(test);
     await depositBrowserChecks(test);
     await test('browser/modal', 'Калькулятор фонда и Escape', async page => {
       await page.locator('[data-fund-ticker="TMON"] .calc').click();
@@ -269,8 +271,12 @@ export async function browserChecks(check, directory) {
         await page.locator('#search').fill(query);
         const logos = page.locator('#grid>.card .top img');
         assert(await logos.count() === await page.locator('#grid>.card').count(), 'Fund logos missing');
-        await logos.first().evaluate(img => img.decode());
-        assert(await logos.evaluateAll(images => images.every(img => img.complete && img.naturalWidth > 0)), 'Broken fund logo');
+        // Off-screen artwork is intentionally lazy; verify each logo when visible.
+        for(const logo of await logos.all()){
+          await logo.scrollIntoViewIfNeeded();
+          await logo.evaluate(img=>img.decode());
+          assert(await logo.evaluate(img=>img.complete&&img.naturalWidth>0),'Broken fund logo');
+        }
       }
       for (const [name, selector] of [['funds', '.funds-scenery img']]) {
         await show(page, name);
