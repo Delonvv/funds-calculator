@@ -1,3 +1,4 @@
+import {startupChecks} from './startup.mjs';
 import {depositBrowserChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
@@ -179,6 +180,7 @@ export async function browserChecks(check, directory) {
       await page.locator('[data-catalog-mode="favorites"]').click();
       assert(await page.evaluate(() => document.querySelector('#grid>.card') === window.auditCard), 'Favorites recreated card');
     });
+    await startupChecks(test);
     await depositBrowserChecks(test);
     await test('browser/modal', 'Калькулятор фонда и Escape', async page => {
       await page.locator('[data-fund-ticker="TMON"] .calc').click();
