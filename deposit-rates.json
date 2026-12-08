@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "currency": "RUB",
+  "basis": "nominal-annual-percent",
+  "provenance": "user-provided-tariff-table",
+  "receivedAt": "2026-12-08",
+  "effectiveFrom": null,
+  "referenceUrl": "https://www.tbank.ru/savings/deposit/kalkulyator-vkladov/",
+  "rows": [
+    {"fromMonths": 1, "toMonths": 1, "nonReplenishable": 12, "replenishable": null},
+    {"fromMonths": 2, "toMonths": 3, "nonReplenishable": 12.3, "replenishable": 9},
+    {"fromMonths": 4, "toMonths": 4, "nonReplenishable": 12, "replenishable": 9},
+    {"fromMonths": 5, "toMonths": 6, "nonReplenishable": 12, "replenishable": 9},
+    {"fromMonths": 7, "toMonths": 12, "nonReplenishable": 11.5, "replenishable": 8},
+    {"fromMonths": 13, "toMonths": 24, "nonReplenishable": 11.5, "replenishable": 7}
+  ]
+}

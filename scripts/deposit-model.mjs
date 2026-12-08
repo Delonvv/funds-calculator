@@ -1,4 +1,4 @@
-// Standalone deposit scenario. Rates are entered by the employee, not bank offers.
+// Deposit scenario: nominal rate is supplied by the UI and remains editable.
 const dayMs=86400000;
 export function addDepositMonths(date,months){const day=date.getUTCDate(),d=new Date(Date.UTC(date.getUTCFullYear(),date.getUTCMonth()+months,1));d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));return d;}
 function parseDate(value){if(!/^\d{4}-\d{2}-\d{2}$/.test(value||''))throw RangeError('Укажите дату начала');const d=new Date(value+'T00:00:00Z');if(!Number.isFinite(+d)||d.toISOString().slice(0,10)!==value)throw RangeError('Проверьте дату начала');return d;}

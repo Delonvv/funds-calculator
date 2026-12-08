@@ -1,3 +1,4 @@
+import {depositTariffChecks} from './deposit-tariffs.mjs';
 import {depositFinancialChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
 import { root } from './core.mjs';
@@ -31,6 +32,7 @@ try {
   await staticChecks(daily);
   await financialChecks(daily);
   await depositFinancialChecks(daily);
+  await depositTariffChecks(daily);
   await tcnyUpdaterChecks(daily);
   await tiraUpdaterChecks(daily);
   await pdsFinancialChecks(daily);
