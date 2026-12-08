@@ -1,3 +1,4 @@
+import {depositTariffBrowserChecks} from './deposit-tariffs.mjs';
 import {startupChecks} from './startup.mjs';
 import {depositBrowserChecks} from './deposit.mjs';
 import fs from 'node:fs/promises';
@@ -182,6 +183,7 @@ export async function browserChecks(check, directory) {
     });
     await startupChecks(test);
     await depositBrowserChecks(test);
+    await depositTariffBrowserChecks(test);
     await test('browser/modal', 'Калькулятор фонда и Escape', async page => {
       await page.locator('[data-fund-ticker="TMON"] .calc').click();
       assert(await page.locator('#modalBg').evaluate(x => x.classList.contains('open')), 'Modal closed');

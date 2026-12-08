@@ -33,9 +33,10 @@ export async function depositBrowserChecks(test){
   assert(await p.locator('[data-page="pds"]').evaluate(e=>e.nextElementSibling?.dataset.page==='deposit'),'Deposit is not immediately after PDS');
   await p.locator('[data-page="deposit"]').click();assert(await p.locator('#depositPage').isVisible(),'Deposit page not opened');
   const read=async id=>Number((await p.locator('#deposit'+id).innerText()).replace(/[^\d,.-]/g,'').replace(',','.'));
+  assert(await p.locator('#depositAnnualRate').inputValue()==='11.5','Default tariff not applied');await p.locator('#depositAnnualRate').fill('14');
   close(await read('Profit'),149342,1);close(await read('Total'),1149342,1);
   await p.locator('#depositCapitalization').uncheck();close(await read('Profit'),140000,1);
-  await p.locator('#depositAmount').fill('100000');await p.locator('#depositAnnualRate').fill('12');await p.locator('[data-deposit-months="3"]').click();await p.locator('#depositTopupEnabled').check();
+  await p.locator('#depositAmount').fill('100000');await p.locator('[data-deposit-months="3"]').click();await p.locator('#depositTopupEnabled').check();await p.locator('#depositAnnualRate').fill('12');
   close(await read('Profit'),3300,1);close(await read('Invested'),120000,1);
   await p.locator('.deposit-calendar>summary').click();
   await p.locator('#depositShowAll').click();assert(await p.locator('#depositSchedule tr').count()===3,'Full schedule not expanded');

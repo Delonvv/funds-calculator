@@ -1,4 +1,6 @@
 import {projectDeposit} from './deposit-model.mjs?v=20261208';
+import {depositTariff} from './deposit-rates.mjs?v=20261208';
+import {subscribeDepositTariffs} from './deposit-tariff-store.mjs?v=20261208';
 const nav=document.querySelector('.product-nav'),tab=document.createElement('button');
 tab.type='button';tab.className='product-tab';tab.dataset.page='deposit';tab.textContent='Вклад';
 function placeTab(){const pds=nav.querySelector('[data-page="pds"]');if(pds)pds.after(tab);else nav.querySelector('.smart-sales-nav')?.before(tab);}
@@ -13,7 +15,7 @@ page.innerHTML=`<div class="page-scenery deposit-scenery" aria-hidden="true"><im
 <label>Сумма вклада, ₽<input id="depositAmount" inputmode="decimal" value="1 000 000" autocomplete="off"></label>
 <div class="deposit-term-fields"><label>Срок<input id="depositTerm" type="number" min="1" max="360" step="1" value="12" required></label><label>Период<select id="depositUnit"><option value="months">Месяцы</option><option value="days">Дни</option></select></label></div>
 <div class="deposit-quick" role="group" aria-label="Быстрый срок вклада">${[1,3,6,12].map(n=>`<button type="button" data-deposit-months="${n}" aria-pressed="${n===12}">${n} мес.</button>`).join('')}</div>
-<label>Ставка, % годовых<input id="depositAnnualRate" type="number" min="0" max="100" step="0.01" value="14" required><small>Ставку указывает сотрудник; это пример, а не предложение банка.</small></label>
+<label>Ставка, % годовых<input id="depositAnnualRate" type="number" min="0" max="100" step="0.01" value="" required aria-describedby="depositRateNote"><small id="depositRateNote" role="status">Загружаем таблицу ставок…</small></label>
 <label class="deposit-toggle"><input id="depositCapitalization" type="checkbox" role="switch" checked>Капитализация</label>
 <label id="depositCapRow">Периодичность капитализации<select id="depositCap"><option value="monthly">Ежемесячно</option><option value="daily">Ежедневно</option></select></label>
 <label class="deposit-toggle"><input id="depositTopupEnabled" type="checkbox" role="switch">Пополнение вклада</label>
@@ -32,7 +34,7 @@ layout.classList.add('deposit-compact');
 form.querySelector('h2').textContent='Параметры';
 const amountLabel=form.querySelector('#depositAmount').closest('label'),termFields=form.querySelector('.deposit-term-fields'),rateLabel=form.querySelector('#depositAnnualRate').closest('label'),capRow=form.querySelector('#depositCapRow');
 const grid=document.createElement('div');grid.className='deposit-main-grid';form.querySelector('h2').after(grid);grid.append(amountLabel,termFields,rateLabel,capRow);
-const rateNote=rateLabel.querySelector('small');rateNote.className='deposit-scenario-note';rateNote.textContent='Ставка — ваш сценарий, не предложение банка.';
+const rateNote=rateLabel.querySelector('small');rateNote.className='deposit-scenario-note';rateNote.textContent='Загружаем таблицу ставок…';
 const controls=document.createElement('div');controls.className='deposit-compact-controls';grid.after(controls);controls.append(form.querySelector('#depositCapitalization').closest('label'),form.querySelector('#depositTopupEnabled').closest('label'),form.querySelector('.deposit-quick'));
 controls.after(form.querySelector('#depositTopupRow'));
 const formFooter=document.createElement('div');formFooter.className='deposit-form-footer';form.querySelector('#depositTopupRow').after(formFooter);formFooter.append(form.querySelector('.deposit-extra'),form.querySelector('.deposit-submit'));
@@ -40,8 +42,20 @@ formFooter.after(rateNote);
 const lower=document.createElement('div');lower.className='deposit-detail-tabs';layout.append(lower);lower.append(output.querySelector('.deposit-calendar'),...output.querySelectorAll('.deposit-extra'));lower.querySelector('.deposit-calendar').open=false;
 const q=id=>page.querySelector('#deposit'+id),money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽',num=v=>{const value=String(v).replace(/[\s\u00a0]/g,'').replace(',','.');return value===''?NaN:Number(value);};
 const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());q('StartDate').value=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
-let showAll=false;
+let showAll=false,tariffConfig=null,manualRate=false,tariffLoading=true,tariffKey=null;
+function applyTariff(){
+ const key=q('Unit').value+':'+q('Term').value+':'+q('TopupEnabled').checked;if(tariffKey!==null&&key!==tariffKey)manualRate=false;tariffKey=key;
+ const match=depositTariff(tariffConfig,{term:num(q('Term').value),unit:q('Unit').value,replenishable:q('TopupEnabled').checked});
+ const date=tariffConfig?.receivedAt?.split('-').reverse().join('.');
+ const origin=date?'Таблица ставок · '+date+'. ':'';
+ if(manualRate){rateNote.textContent='Ставка введена вручную.'+(match.rate!==null?' По таблице — '+match.rate.toLocaleString('ru-RU')+'% годовых.':'');return;}
+ if(match.rate!==null){q('AnnualRate').value=match.rate;rateNote.textContent=origin+'Ставка подставлена по сроку и пополнению. Можно изменить вручную.';return;}
+ q('AnnualRate').value='';
+ const messages={missing:tariffLoading?'Загружаем таблицу ставок…':'Таблицу ставок загрузить не удалось. Укажите ставку вручную.',days:'Для срока в днях ставка в таблице не указана. Укажите её вручную.',term:'В таблице есть сроки от 1 до 24 месяцев. Для другого срока укажите ставку вручную.',unavailable:'Для пополняемого вклада на 1 месяц ставка не указана. Выберите другой срок или задайте ставку вручную для своего сценария.'};
+ rateNote.textContent=messages[match.reason];
+}
 function render(){
+ applyTariff();
  q('CapRow').hidden=!q('Capitalization').checked;q('TopupRow').hidden=!q('TopupEnabled').checked;q('StartRow').hidden=!q('Calendar').checked;q('Term').max=q('Unit').value==='days'?'10950':'360';
  for(const b of page.querySelectorAll('[data-deposit-months]'))b.setAttribute('aria-pressed',String(q('Unit').value==='months'&&q('Term').value===b.dataset.depositMonths));
  try{
@@ -52,7 +66,8 @@ function render(){
  q('BalanceHeading').textContent=result.cap==='none'?'Всего с выплатами':'На вкладе';q('ScheduleNote').textContent=result.cap==='none'?'Проценты выплачиваются отдельно, без реинвестирования.':'Капитализация: проценты остаются на вкладе.';
  q('Schedule').innerHTML=result.rows.slice(0,showAll?undefined:2).map(row=>`<tr><th scope="row">${row.date?row.date.split('-').reverse().join('.'):row.period}</th><td>${money(row.contribution)}</td><td>${money(row.interest)}</td><td>${money(row.total)}</td></tr>`).join('');q('ShowAll').hidden=result.rows.length<=2;q('ShowAll').textContent=showAll?'Свернуть календарь':'Показать все периоды ('+result.rows.length+')';q('ShowAll').setAttribute('aria-expanded',String(showAll));
  q('Method').textContent=calendar?'Календарный расчёт по реальным дням. Год — 365 или 366 дней. Капитализация и пополнения по месячным датам, привязанным к дню начала; последний неполный период учитывается отдельно.':'Условный месяц = 1/12 года; день = 1/365. Начисление каждый расчётный месяц, с учётом неполного периода; при ежедневной капитализации ставка делится на 365.';
- }catch(error){q('Error').hidden=false;q('Error').textContent=error.message;for(const id of ['Profit','Total','Invested','Return'])q(id).textContent='—';q('Schedule').replaceChildren();q('ShowAll').hidden=true;q('PrincipalBar').style.width='0%';q('IncomeBar').style.width='0%';q('PrincipalLabel').textContent='Взносы — нет расчёта';q('IncomeLabel').textContent='Проценты — нет расчёта';q('End').hidden=true;}
+ }catch(error){q('Error').hidden=!manualRate&&q('AnnualRate').value==='';q('Error').textContent=error.message;for(const id of ['Profit','Total','Invested','Return'])q(id).textContent='—';q('Schedule').replaceChildren();q('ShowAll').hidden=true;q('PrincipalBar').style.width='0%';q('IncomeBar').style.width='0%';q('PrincipalLabel').textContent='Взносы — нет расчёта';q('IncomeLabel').textContent='Проценты — нет расчёта';q('End').hidden=true;}
 }
-page.addEventListener('input',render);page.addEventListener('change',render);q('Form').addEventListener('submit',e=>{e.preventDefault();render();});q('ShowAll').onclick=()=>{showAll=!showAll;render();};page.querySelectorAll('[data-deposit-months]').forEach(b=>b.onclick=()=>{q('Term').value=b.dataset.depositMonths;q('Unit').value='months';render();});
-tab.onclick=()=>window.showProductPage('deposit');window.addEventListener('hashchange',()=>{if(location.hash==='#deposit')window.showProductPage('deposit');});render();if(location.hash==='#deposit')window.showProductPage('deposit');
+function onParameterChange(event){if(event.target===q('AnnualRate'))manualRate=true;render();}
+page.addEventListener('input',onParameterChange);page.addEventListener('change',onParameterChange);q('Form').addEventListener('submit',e=>{e.preventDefault();render();});q('ShowAll').onclick=()=>{showAll=!showAll;render();};page.querySelectorAll('[data-deposit-months]').forEach(b=>b.onclick=()=>{q('Term').value=b.dataset.depositMonths;q('Unit').value='months';render();});
+tab.onclick=()=>window.showProductPage('deposit');window.addEventListener('hashchange',()=>{if(location.hash==='#deposit')window.showProductPage('deposit');});render();subscribeDepositTariffs(state=>{tariffConfig=state.config;tariffLoading=state.loading;render();});if(location.hash==='#deposit')window.showProductPage('deposit');
