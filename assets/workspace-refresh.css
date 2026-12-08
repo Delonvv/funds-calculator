@@ -1,0 +1,136 @@
+/* Shared product language: same palette, tighter hierarchy, existing scenery. */
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+:root #fundsPage .hero{min-height:0;padding:26px 0 15px;margin-bottom:0}
+:root #fundsPage .hero-copy{width:100%;max-width:none}
+:root #fundsPage .hero h1{font-size:clamp(28px,2.7vw,38px);max-width:900px;line-height:1.16;margin:0 0 10px;letter-spacing:-.03em}
+:root #fundsPage .hero .lead{max-width:790px;font-size:15px;margin:0 0 24px;line-height:1.5}
+:root #fundsPage .search-row{max-width:860px;margin-top:0}
+:root #fundsPage .search{height:46px;font-size:14px}
+:root #fundsPage .ct-toolbar{margin:12px 0 0;gap:10px;flex-wrap:wrap}
+:root #fundsPage .catalog-caption{font-size:10px;line-height:1.5;margin:0 0 12px;color:var(--muted)}
+:root #fundsPage .ct-placements-strip{margin:6px 0 22px}
+:root #fundsPage .ct-strip-card{min-height:76px;padding:12px 16px;border-radius:14px;background:color-mix(in srgb,var(--panel) 90%,transparent)}
+:root #fundsPage .ct-strip-copy>b{font-size:15px;line-height:1.3}
+:root #fundsPage .ct-strip-copy>span{font-size:12px;line-height:1.4}
+:root #fundsPage .grid{gap:18px;align-items:start}
+:root #fundsPage .card{padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);box-shadow:none}
+:root #fundsPage .card .top{display:grid;grid-template-columns:42px minmax(0,1fr) auto;gap:10px;align-items:center;min-height:88px;margin-top:10px}
+:root #fundsPage .card .fund-icon-link{width:42px;height:42px}
+:root #fundsPage .card h2{font-size:19px;line-height:1.25;letter-spacing:-.025em}
+:root #fundsPage .card .cat{font-size:10px;line-height:1.3}
+:root #fundsPage .card .ticker{max-width:80px;font-size:11px;padding:5px 7px}
+:root #fundsPage .card .ticker.long{max-width:65px;font-size:9px}
+:root #fundsPage .card .desc{font-size:12px;line-height:1.5;min-height:72px;margin:8px 0 0}
+:root #fundsPage .card .fund-yield{min-height:116px;border-top:1px solid var(--line);padding:12px 0}
+:root #fundsPage .fund-yield>span{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+:root #fundsPage .fund-yield .yield{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:4px}
+:root #fundsPage .fund-yield strong{font-size:27px;font-weight:650;line-height:1.15;overflow-wrap:anywhere}
+:root #fundsPage .fund-yield small{font-size:11px;line-height:1.4;font-weight:400}
+:root #fundsPage .fund-hours{min-height:139px;padding:12px;border-radius:8px;background:var(--soft);border-left:3px solid color-mix(in srgb,var(--y) 35%,var(--line));margin:0 0 8px}
+:root #fundsPage .fund-hours-title{display:block;font-size:13px;font-weight:600;margin-bottom:7px}
+:root #fundsPage .fund-hours .trading-schedule{align-items:flex-start;text-align:left;font-size:12px;line-height:1.4;font-weight:500;gap:4px}
+:root #fundsPage .fund-hours .trading-schedule small{font-size:11px;font-weight:400}
+:root #fundsPage .card .row{padding:9px 0;font-size:12px;line-height:1.4;gap:10px;align-items:start}
+:root #fundsPage .card .row>b{font-size:12px;font-weight:600;max-width:62%}
+:root #fundsPage .card .access{font-size:11px;padding:3px 6px}
+:root #fundsPage .fund-conditions{border-block:1px solid var(--line);margin-top:5px;font-size:12px}
+:root #fundsPage .fund-conditions>summary{list-style:none;padding:14px 0;display:flex;justify-content:space-between;gap:8px;cursor:pointer}
+:root #fundsPage .fund-conditions>summary:after{content:'⌄'}
+:root #fundsPage .fund-conditions[open]>summary:after{content:'⌃'}
+:root #fundsPage .card .actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;margin-top:15px}
+:root #fundsPage .card .actions a,:root #fundsPage .card .actions button{font-size:12px;min-height:39px;border-radius:9px;padding:9px 10px}
+:root #fundsPage .card .compare{background:transparent;border:0;text-decoration:underline;font-weight:400;padding-inline:0}
+:root #fundsPage .card .peers{margin:14px -18px -18px}
+:root #fundsPage .card .ct-star{top:9px;right:9px;width:28px;height:28px;font-size:23px}
+:root #modalBg .compact-calculator{width:min(1120px,100%);max-width:1120px}
+:root #modalBg .modal-head{padding:22px 24px}
+:root #modalBg .modal-head h2{font-size:24px;margin:0;line-height:1.25;letter-spacing:-.02em}
+:root #modalBg .modal-head p{font-size:13px;margin:5px 0 0;color:var(--muted)}
+:root #modalBg .calc-workspace{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:22px;padding:22px;align-items:start}
+:root #modalBg .calc-workspace>.form,:root #modalBg .calc-result-panel{min-width:0;border:1px solid var(--line);padding:18px;border-radius:14px;background:var(--panel)}
+:root #modalBg .calc-workspace h2{font-size:19px;line-height:1.3;letter-spacing:-.02em;margin:0 0 18px;font-weight:600}
+:root #modalBg .calc-fund-picker,:root #modalBg .calc-cap-label{display:flex;flex-direction:column;gap:8px;font-size:12px;margin:0 0 16px}
+:root #modalBg .calc-fund-picker select,:root #modalBg .calc-cap-label select{width:100%;min-width:0;height:44px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--white)}
+:root #modalBg .calc-main-fields{grid-template-columns:minmax(0,1fr);gap:16px}
+:root #modalBg .calc-main-fields>label{min-width:0}
+:root #modalBg .calc-main-fields input{min-width:0;width:100%}
+:root #modalBg .calc-main-fields .term{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+:root #modalBg .calc-quick-terms{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+:root #modalBg .calc-quick-terms button{font-size:11px;padding:6px 9px;border-radius:20px;border:1px solid var(--line);background:var(--soft);color:var(--white);cursor:pointer}
+:root #modalBg .calc-quick-terms button[aria-pressed=true]{background:var(--white);color:var(--bg)}
+:root #modalBg .calc-cap-label{margin-top:16px}
+:root #modalBg .calc-options>summary{font-size:12px}
+:root #modalBg .calc-options>summary span{display:none}
+:root #modalBg .calc-overview{overflow:auto;border:1px solid var(--line);border-radius:12px;margin:0 0 14px}
+:root #modalBg .calc-overview table{width:100%;border-collapse:collapse;font-size:13px;table-layout:fixed}
+:root #modalBg .calc-overview th,:root #modalBg .calc-overview td{padding:13px 10px;border-bottom:1px solid var(--line);text-align:right;overflow-wrap:anywhere}
+:root #modalBg .calc-overview th:first-child{text-align:left;font-weight:400}
+:root #modalBg .calc-overview thead{background:var(--soft)}
+:root #modalBg .calc-overview tbody tr:first-child td{font-size:23px;font-weight:600;letter-spacing:-.02em}
+:root #modalBg .calc-overview td:nth-child(2){background:color-mix(in srgb,var(--y) 10%,var(--panel))}
+:root #modalBg .calc-overview tbody tr:last-child>*{border-bottom:0}
+:root #modalBg .calc-verdict{margin-bottom:16px}
+:root #modalBg .calc-verdict .differenceRow{flex-wrap:wrap;gap:8px}
+:root #modalBg .calc-breakdown{border:1px solid var(--line);border-radius:12px;padding:0 12px;margin-bottom:12px}
+:root #modalBg .calc-breakdown>summary{padding:13px 0;font-size:13px;cursor:pointer;font-weight:600}
+:root #modalBg .calc-comparison{margin:0 0 12px;overflow:auto}
+:root #modalBg .calc-table{min-width:0;font-size:11px}
+:root #modalBg .calc-table th,:root #modalBg .calc-table td{padding:10px 7px;overflow-wrap:anywhere}
+:root #modalBg .calc-footnote{font-size:10px;line-height:1.5;flex-wrap:wrap}
+:root #modalBg .calc-details .result{position:static;padding:12px;border:0}
+:root #modalBg .calc-details .metrics{grid-template-columns:1fr 1fr}
+:root #depositPage{position:relative;isolation:isolate;padding:28px 0 20px}
+:root #depositPage .deposit-scenery{opacity:.42;height:500px;top:-50px}
+.deposit-heading h1{font-size:clamp(27px,2.7vw,38px);line-height:1.2;letter-spacing:-.03em;margin:0 0 10px}
+.deposit-heading>p{margin:0 0 30px;color:var(--muted);font-size:15px}
+.deposit-layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:20px;align-items:start}
+.deposit-panel{min-width:0;padding:24px;border:1px solid var(--line);border-radius:16px;background:var(--panel);font-size:14px}
+.deposit-panel h2{margin:0 0 22px;font-size:22px;letter-spacing:-.02em;font-weight:600}
+.deposit-panel label:not(.deposit-toggle){display:flex;flex-direction:column;gap:8px;margin-bottom:18px;font-size:13px;min-width:0}
+.deposit-panel input:not([type=checkbox]),.deposit-panel select{height:48px;width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--white);padding:0 13px;font:inherit;font-size:16px}
+.deposit-panel small,.deposit-panel .deposit-note{font-size:11px;color:var(--muted);line-height:1.6}
+.deposit-term-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(100px,.55fr);gap:12px}
+.deposit-quick{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 22px}
+.deposit-quick button{padding:7px 12px;font-size:12px;border-radius:22px;border:1px solid var(--line);background:var(--panel);color:var(--white);cursor:pointer}
+.deposit-quick button[aria-pressed=true]{background:var(--white);color:var(--bg)}
+.deposit-panel .deposit-toggle{display:flex;align-items:center;gap:12px;margin:20px 0;font-size:15px;cursor:pointer}
+.deposit-toggle input{width:32px;height:21px;accent-color:var(--y);cursor:pointer}
+.deposit-extra,.deposit-calendar{border:1px solid var(--line);border-radius:10px;padding:0 14px;margin:12px 0;font-size:12px;line-height:1.6}
+.deposit-extra>summary,.deposit-calendar>summary{cursor:pointer;padding:13px 0;font-size:13px}
+.deposit-extra a{color:inherit}
+.deposit-submit{width:100%;padding:13px;border:0;border-radius:10px;background:var(--y);color:#171717;font-size:16px;cursor:pointer;margin:20px 0 10px}
+#depositError{color:var(--white);border-left:3px solid #c25343;padding:6px 10px;font-size:13px}
+.deposit-live>span{font-size:14px}.deposit-live>strong{display:block;font-size:36px;font-weight:600;letter-spacing:-.035em;margin:8px 0;line-height:1.2;overflow-wrap:anywhere}
+.deposit-live>p{color:var(--muted);font-size:13px}
+.deposit-totals{margin:28px 0 18px}
+.deposit-totals>div{display:flex;justify-content:space-between;gap:15px;line-height:1.5;margin:12px 0;font-size:15px}
+.deposit-totals dt{color:var(--muted)}.deposit-totals dd{margin:0;font-weight:600;overflow-wrap:anywhere;text-align:right}
+.deposit-bar{display:flex;height:8px;border-radius:6px;overflow:hidden;margin-top:20px;background:var(--soft)}
+.deposit-bar i:first-child{background:var(--y)}.deposit-bar i:last-child{background:#a7b776}
+.deposit-legend{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin:10px 0 18px}
+.deposit-table-scroll{overflow:auto;max-height:430px}
+.deposit-calendar table{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums}
+.deposit-calendar th,.deposit-calendar td{border-bottom:1px solid var(--line);padding:10px 6px;text-align:right;white-space:nowrap}
+.deposit-calendar th:first-child{text-align:left;font-weight:400}
+.deposit-calendar thead{background:var(--soft)}
+.deposit-link{border:0;background:transparent;color:var(--white);text-decoration:underline;cursor:pointer;padding:12px 0;font:inherit}
+.deposit-panel [hidden]{display:none!important}
+@media(min-width:1440px){header .bar.wrap{width:min(1500px,calc(100% - 48px));gap:22px}header .brand{font-size:20px;white-space:nowrap}header .product-nav{gap:14px;flex:1;justify-content:center}header .product-tab,header .smart-sales-toggle{font-size:12px;padding-inline:0}header .header-actions{gap:12px}header .live{font-size:10px}}
+@media(max-width:1000px){:root #modalBg .calc-workspace{grid-template-columns:minmax(0,1fr);gap:14px}:root #modalBg .calc-workspace>.form{display:block}:root #modalBg .calc-main-fields{grid-template-columns:1fr 1fr}.deposit-layout{gap:14px}.deposit-panel{padding:18px}}
+@media(max-width:760px){.deposit-layout{grid-template-columns:minmax(0,1fr)}.deposit-heading>p{margin-bottom:20px}:root #fundsPage .hero .lead{font-size:13px}:root #fundsPage .card .top{min-height:76px}:root #fundsPage .card .desc{min-height:0;margin-bottom:14px}:root #fundsPage .card .fund-yield{min-height:0}:root #fundsPage .fund-hours{min-height:0}:root #modalBg .modal-head{padding:16px}:root #modalBg .modal-head h2{font-size:21px}:root #modalBg .calc-workspace{padding:12px}:root #modalBg .calc-workspace>.form,:root #modalBg .calc-result-panel{padding:14px}:root #modalBg .calc-main-fields{grid-template-columns:1fr}:root #modalBg .calc-overview tbody tr:first-child td{font-size:18px}:root #modalBg .calc-overview th,:root #modalBg .calc-overview td{padding:11px 6px;font-size:12px}:root #modalBg .calc-details .metrics{grid-template-columns:1fr}.deposit-calendar{padding-inline:10px}.deposit-calendar th,.deposit-calendar td{font-size:11px;padding:8px 4px}.deposit-live>strong{font-size:31px}}
+@media(prefers-reduced-motion:reduce){.deposit-panel *,#modalBg .calc-workspace *{scroll-behavior:auto!important;transition:none!important}}
+/* One compact header row on desktop; keep the existing scrollable mobile nav. */
+@media(min-width:1440px){:root header .bar.wrap{width:min(1500px,calc(100% - 48px))!important;flex-wrap:nowrap;min-height:72px;gap:20px}:root header .product-nav{margin:0;gap:15px;flex:1;justify-content:center}:root header .header-actions{flex-wrap:nowrap;flex-shrink:0}:root header .product-tab{font-size:13px}}
+:root #fundsPage .hero{padding-top:8px}
+:root #fundsPage .catalog-caption{margin-top:20px}
+:root #fundsPage .card .top{min-height:76px}
+:root #fundsPage .card .desc{min-height:66px}
+:root #fundsPage .card .fund-yield{min-height:100px}
+:root #fundsPage .fund-hours{min-height:125px}
+:root #fundsPage .fund-icon-link{overflow:hidden}
+:root #fundsPage .fund-icon-link img{font-size:0}
+:root #depositPage{padding-top:8px}
+@media(max-width:760px){:root #fundsPage .card .top{min-height:0}:root #fundsPage .card .desc,:root #fundsPage .card .fund-yield,:root #fundsPage .fund-hours{min-height:0}}
+:root #fundsPage .card .actions .calc{background:var(--y);color:#171717;border-color:transparent}
+:root[data-theme=dark] #fundsPage .fund-yield strong{color:var(--y)!important}
+:root #fundsPage .ct-strip-rail{min-height:0}
