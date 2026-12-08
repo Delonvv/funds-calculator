@@ -38,11 +38,24 @@ export async function depositBrowserChecks(test){
   await p.locator('#depositCapitalization').uncheck();close(await read('Profit'),140000,1);
   await p.locator('#depositAmount').fill('100000');await p.locator('[data-deposit-months="3"]').click();await p.locator('#depositTopupEnabled').check();await p.locator('#depositAnnualRate').fill('12');
   close(await read('Profit'),3300,1);close(await read('Invested'),120000,1);
-  await p.locator('.deposit-calendar>summary').click();
-  await p.locator('#depositShowAll').click();assert(await p.locator('#depositSchedule tr').count()===3,'Full schedule not expanded');
+  assert(await p.locator('#depositSchedule tr').count()===3,'Full schedule not shown automatically');
+  assert(await p.locator('.deposit-calendar summary,#depositShowAll').count()===0,'Schedule still needs expansion');
   await p.locator('#depositAmount').fill('-1');assert(await p.locator('#depositError').isVisible(),'Invalid input not explained');assert(await p.locator('#depositProfit').innerText()==='—','Old result retained for invalid amount');
   await p.locator('#depositAmount').fill('100000');await p.locator('#depositTopupEnabled').uncheck();await p.locator('[data-deposit-months="1"]').click();await p.locator('.deposit-extra>summary').first().click();await p.locator('#depositCalendar').check();await p.locator('#depositStartDate').fill('2024-02-01');close(await read('Profit'),951,1);assert((await p.locator('#depositEnd').innerText()).includes('01.03.2024'),'Calendar end missing');
   await p.reload({waitUntil:'networkidle'});assert(await p.locator('#depositPage').isVisible(),'Direct deposit route not restored');
+ });
+ await test('browser/deposit-open-calendar','Вклад: разряды при вводе, курсор и все месяцы календаря без раскрытия',async p=>{
+  await p.evaluate(()=>showProductPage('deposit'));
+  assert(await p.locator('#depositSchedule tr').count()===12,'Initial 12 months not shown');
+  const amount=p.locator('#depositAmount');await amount.fill('1234567');assert(await amount.inputValue()==='1 234 567','Thousands not separated while typing');
+  await amount.evaluate(e=>e.setSelectionRange(2,2));await p.keyboard.insertText('9');assert(await amount.inputValue()==='19 234 567','Middle edit formatted incorrectly');assert(await amount.evaluate(e=>e.selectionStart)===2,'Caret moved after insertion');
+  await p.keyboard.press('Backspace');assert(await amount.inputValue()==='1 234 567','Middle deletion formatted incorrectly');
+  await amount.fill('1234567,89');assert(await amount.inputValue()==='1 234 567,89','Decimal amount corrupted');
+  await amount.fill('-1000');assert(await amount.inputValue()==='-1 000','Negative sign removed');assert(await p.locator('#depositError').isVisible(),'Negative amount silently accepted');
+  await amount.fill('1000000');await p.locator('#depositTerm').fill('36');await p.locator('#depositAnnualRate').fill('12');await p.locator('.deposit-submit').click();
+  assert(await p.locator('#depositSchedule tr').count()===36,'Long calendar truncated');assert(await p.locator('.deposit-calendar .deposit-table-scroll').evaluate(e=>e.scrollHeight<=e.clientHeight+1),'Calendar has hidden vertical rows');
+  assert(await p.locator('.deposit-calendar').evaluate(e=>e.getBoundingClientRect().top>=document.querySelector('.deposit-layout').getBoundingClientRect().bottom),'Calendar not below calculator');
+  assert((await p.locator('#depositScheduleTotals').innerText()).includes('Итого'),'Schedule total missing');
  });
  await test('browser/catalog-refresh-design','Фонды: тип виден, получение денег в раскрытии, данные и калькулятор сохранены',async p=>{
   const card=p.locator('[data-fund-ticker="TMON"]');assert(await card.locator('.fund-hours').isVisible(),'Trading hours hidden');
