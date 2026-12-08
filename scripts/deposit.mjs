@@ -26,6 +26,18 @@ page.innerHTML=`<div class="page-scenery deposit-scenery" aria-hidden="true"><im
 <details class="deposit-extra"><summary>Налог на доход по вкладам</summary><p>Результат показан до НДФЛ. Налог зависит от совокупного процентного дохода по вкладам за налоговый год, необлагаемого лимита и вашей налоговой базы. Ключевая ставка и лимит будущих лет заранее не фиксируются. Уточните фактический налог по уведомлению ФНС.</p><a href="https://www.nalog.gov.ru/" target="_blank" rel="noopener noreferrer">Информация ФНС ↗</a></details>
 <details class="deposit-extra"><summary>Как считается доход</summary><p>Начисление по фиксированной ставке, без изменения тарифа и досрочного расторжения. При капитализации проценты добавляются к сумме вклада; без неё выплачиваются каждый расчётный период и не реинвестируются. Итоговая сумма включает все взносы и проценты, в том числе выплаченные отдельно.</p><p id="depositMethod"></p><p>Это сценарный расчёт. Реальные условия, округление, календарь и дата выплаты определяются договором банка. В модели промежуточные значения не округляются до итогового отображения.</p></details>
 </section></div>`;
+// Arrange the same controls into the approved compact workspace.
+const form=page.querySelector('#depositForm'),output=page.querySelector('.deposit-output'),layout=page.querySelector('.deposit-layout');
+layout.classList.add('deposit-compact');
+form.querySelector('h2').textContent='Параметры';
+const amountLabel=form.querySelector('#depositAmount').closest('label'),termFields=form.querySelector('.deposit-term-fields'),rateLabel=form.querySelector('#depositAnnualRate').closest('label'),capRow=form.querySelector('#depositCapRow');
+const grid=document.createElement('div');grid.className='deposit-main-grid';form.querySelector('h2').after(grid);grid.append(amountLabel,termFields,rateLabel,capRow);
+const rateNote=rateLabel.querySelector('small');rateNote.className='deposit-scenario-note';rateNote.textContent='Ставка — ваш сценарий, не предложение банка.';
+const controls=document.createElement('div');controls.className='deposit-compact-controls';grid.after(controls);controls.append(form.querySelector('#depositCapitalization').closest('label'),form.querySelector('#depositTopupEnabled').closest('label'),form.querySelector('.deposit-quick'));
+controls.after(form.querySelector('#depositTopupRow'));
+const formFooter=document.createElement('div');formFooter.className='deposit-form-footer';form.querySelector('#depositTopupRow').after(formFooter);formFooter.append(form.querySelector('.deposit-extra'),form.querySelector('.deposit-submit'));
+formFooter.after(rateNote);
+const lower=document.createElement('div');lower.className='deposit-detail-tabs';layout.append(lower);lower.append(output.querySelector('.deposit-calendar'),...output.querySelectorAll('.deposit-extra'));lower.querySelector('.deposit-calendar').open=false;
 const q=id=>page.querySelector('#deposit'+id),money=n=>Math.round(n).toLocaleString('ru-RU')+' ₽',num=v=>{const value=String(v).replace(/[\s\u00a0]/g,'').replace(',','.');return value===''?NaN:Number(value);};
 const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Moscow',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());q('StartDate').value=['year','month','day'].map(k=>parts.find(p=>p.type===k).value).join('-');
 let showAll=false;
