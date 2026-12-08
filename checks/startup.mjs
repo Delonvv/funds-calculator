@@ -22,7 +22,8 @@ export async function startupChecks(test){
   try{
    const url=new URL(page.url());url.hash=route;url.searchParams.set('criticalStyle',route);await page.goto(url.href,{waitUntil:'commit'});
    await page.waitForFunction(value=>document.getElementById(value)?.media==='all',id,{timeout:4000});
-   release();await page.locator(selector).waitFor({state:'visible'});
+   assert(await page.locator('html').getAttribute('data-entry-route')!==null,'Default funds content can flash on a direct route');
+   release();await page.locator(selector).waitFor({state:'visible'});await page.waitForFunction(()=>!document.documentElement.hasAttribute('data-entry-route'));
   }finally{release();}
  });
 

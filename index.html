@@ -10,12 +10,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Сравнение фондов и калькулятор доходности</title>
   <!-- Match the selected theme before external styles arrive. -->
-  <style id="startup-canvas">:root{background:var(--bg,#f5eee5);color-scheme:light}:root[data-theme=dark]{background:var(--bg,#2d3238);color-scheme:dark}body{margin:0}</style>
+  <style id="startup-canvas">:root{background:var(--bg,#f5eee5);color-scheme:light}:root[data-theme=dark]{background:var(--bg,#2d3238);color-scheme:dark}body{margin:0}:root[data-entry-route] #fundsPage{display:none}</style>
   <link rel="preload" href="assets/t-sans-regular.otf" as="font" type="font/otf" crossorigin>
-  <script>(function(){var theme='brand';try{var saved=localStorage.getItem('funds-theme-v2');theme=['brand','dark'].includes(saved)?saved:'brand';if(saved!==theme)localStorage.setItem('funds-theme-v2',theme)}catch(e){}document.documentElement.dataset.theme=theme})()</script>
+  <script>(function(){var theme='brand';try{var saved=localStorage.getItem('funds-theme-v2');theme=['brand','dark'].includes(saved)?saved:'brand';if(saved!==theme)localStorage.setItem('funds-theme-v2',theme)}catch(e){}document.documentElement.dataset.theme=theme;if(location.hash&&location.hash!=='#funds')document.documentElement.setAttribute('data-entry-route','')})()</script>
   <script>
   // Replay an early activation once the visible controls have their handlers.
-  (function(){var pending=null,ready=false;document.addEventListener('click',function(event){if(!event.isTrusted)return;if(ready){pending=null;return;}var target=event.target.closest('button,a[onclick]');if(!target)return;event.preventDefault();event.stopImmediatePropagation();pending=target;},true);document.addEventListener('DOMContentLoaded',function(){ready=true;setTimeout(function(){if(pending&&pending.isConnected)pending.click();pending=null;},0);},{once:true});})();
+  (function(){var pending=null,ready=false;document.addEventListener('click',function(event){if(!event.isTrusted)return;if(ready){pending=null;return;}var target=event.target.closest('button,a[onclick]');if(!target)return;event.preventDefault();event.stopImmediatePropagation();pending=target;},true);document.addEventListener('DOMContentLoaded',function(){ready=true;setTimeout(function(){document.documentElement.removeAttribute('data-entry-route');if(pending&&pending.isConnected)pending.click();pending=null;},0);},{once:true});})();
   </script>
   <link rel="stylesheet" href="assets/site.css?v=20261111-placement-pairs">
   <link rel="stylesheet" href="assets/workspace-refresh.css?v=20261208-nav-type">
