@@ -18,7 +18,7 @@ export async function startupChecks(test){
  for(const [route,id,file,selector] of [['pds','pdsStyles','assets/pds.css','#pdsPage'],['smart-strategy','strategyStyles','assets/strategy-2026.css','#smart-strategyPage'],['premium','premiumStyles','premium/styles.css','#premiumPage']])await test('browser/critical-style-'+route,'Прямая ссылка загружает стили своего раздела до его отображения: '+route,async page=>{
   let release;const gate=new Promise(resolve=>{release=resolve;});await page.route('**/'+file+'?*',async request=>{await gate;await request.continue();});
   try{
-   const url=new URL(page.url());url.hash=route;await page.goto(url.href,{waitUntil:'commit'});
+   const url=new URL(page.url());url.hash=route;url.searchParams.set('criticalStyle',route);await page.goto(url.href,{waitUntil:'commit'});
    await page.waitForFunction(value=>document.getElementById(value)?.media==='all',id,{timeout:4000});
    release();await page.locator(selector).waitFor({state:'visible'});
   }finally{release();}
