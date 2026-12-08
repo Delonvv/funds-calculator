@@ -37,6 +37,7 @@ export async function depositBrowserChecks(test){
   await p.locator('#depositCapitalization').uncheck();close(await read('Profit'),140000,1);
   await p.locator('#depositAmount').fill('100000');await p.locator('#depositAnnualRate').fill('12');await p.locator('[data-deposit-months="3"]').click();await p.locator('#depositTopupEnabled').check();
   close(await read('Profit'),3300,1);close(await read('Invested'),120000,1);
+  await p.locator('.deposit-calendar>summary').click();
   await p.locator('#depositShowAll').click();assert(await p.locator('#depositSchedule tr').count()===3,'Full schedule not expanded');
   await p.locator('#depositAmount').fill('-1');assert(await p.locator('#depositError').isVisible(),'Invalid input not explained');assert(await p.locator('#depositProfit').innerText()==='—','Old result retained for invalid amount');
   await p.locator('#depositAmount').fill('100000');await p.locator('#depositTopupEnabled').uncheck();await p.locator('[data-deposit-months="1"]').click();await p.locator('.deposit-extra>summary').first().click();await p.locator('#depositCalendar').check();await p.locator('#depositStartDate').fill('2024-02-01');close(await read('Profit'),951,1);assert((await p.locator('#depositEnd').innerText()).includes('01.03.2024'),'Calendar end missing');
