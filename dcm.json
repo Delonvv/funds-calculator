@@ -1,27 +1,7 @@
 {
-  "updatedAt": "2026-12-08T21:33:26.569Z",
+  "updatedAt": "2026-12-10T00:21:41.701Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
-    {
-      "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
-      "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Атомэнергопром доп. выпуск 1",
-      "title": "Облигации Атомэнергопром доп. выпуск 1",
-      "issueName": "Атомэнергопром 001P-15 Доп 1",
-      "coupon": "Купон 8% в USD",
-      "currency": "USD",
-      "deadline": "До 10 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A103AT8x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
     {
       "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
       "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
@@ -43,8 +23,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-f365111e-9924-4dc5-b0f9-e058b9d78aef",
-      "sourceId": "f365111e-9924-4dc5-b0f9-e058b9d78aef",
+      "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
+      "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -52,13 +32,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Сибур",
-      "title": "Облигации Сибур",
-      "issueName": "СИБУР Холдинг 001P-13",
-      "coupon": "Плавающий купон до 15,6% на 3,25 года",
-      "currency": "RUB",
-      "deadline": "До 11 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
+      "issuer": "Атомэнергопром доп. выпуск 1",
+      "title": "Облигации Атомэнергопром доп. выпуск 1",
+      "issueName": "Атомэнергопром 001P-15 Доп 1",
+      "coupon": "Купон 8% в USD",
+      "currency": "USD",
+      "deadline": "До 10 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A103AT8x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -103,6 +83,26 @@
       "missingChecks": 0
     },
     {
+      "id": "primary-f365111e-9924-4dc5-b0f9-e058b9d78aef",
+      "sourceId": "f365111e-9924-4dc5-b0f9-e058b9d78aef",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Сибур",
+      "title": "Облигации Сибур",
+      "issueName": "СИБУР Холдинг 001P-13",
+      "coupon": "Плавающий купон до 15,6% на 3,25 года",
+      "currency": "RUB",
+      "deadline": "До 11 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
       "id": "current-db67755f-c5e9-49b2-b3ca-824f52e1ef53",
       "sourceId": "db67755f-c5e9-49b2-b3ca-824f52e1ef53",
       "section": "current",
@@ -139,6 +139,26 @@
       "currency": "RUB",
       "deadline": "До 14 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-2beb405a-7d7e-4d1d-8f1d-d8994b60c298",
+      "sourceId": "2beb405a-7d7e-4d1d-8f1d-d8994b60c298",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "Соврудник",
+      "title": "Облигации Соврудник",
+      "issueName": "Соврудник 001Р-01",
+      "coupon": "Плавающий купон до 16,95%",
+      "currency": "RUB",
+      "deadline": "До 15 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/sovrudnikx160.png",
       "isQual": false,
       "missingChecks": 0
     }
