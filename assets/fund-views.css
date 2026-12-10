@@ -74,8 +74,8 @@
 }
 #fundsPage .fund-workspace[data-view=list] .card>.peers.open{height:auto;opacity:1}
 @media(min-width:1000px){
-  #fundsPage .fund-workspace[data-view=list] .card>.ct-star{position:absolute;top:8px;right:auto;left:8px}
-  #fundsPage .fund-workspace[data-view=list] #grid .card>.top{padding:0 0 0 30px}
+  #fundsPage .fund-workspace[data-view=list] .card>.ct-star{position:absolute;grid-area:auto;top:8px;right:auto;left:8px}
+  #fundsPage .fund-workspace[data-view=list] #grid .card>.top{padding:0 0 0 30px;row-gap:3px}
   #fundsPage .fund-workspace[data-view=list] .card>.fund-conditions{grid-column:1/-1}
   #fundsPage .fund-workspace[data-view=list] .card>.fund-conditions>summary{width:max-content;max-width:100%}
   #fundsPage .fund-workspace[data-view=list] #grid .card>.peers{margin:0}
