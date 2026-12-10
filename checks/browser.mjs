@@ -155,6 +155,20 @@ export async function browserChecks(check, directory) {
       assert(count > 0 && count < 22, 'Category filter did not narrow results');
       await page.locator('button[data-view=list]').click();
       assert(await page.locator('.fund-list-heading').isVisible(), 'List headings are missing');
+      for (const width of [1920, 1440, 1024, 390]) {
+        await page.setViewportSize({width,height:1000});
+        assert(await page.locator('#grid').evaluate(grid => {
+          const bounds = grid.getBoundingClientRect();
+          let previousBottom = -Infinity;
+          return [...grid.children].every(card => {
+            const row = card.getBoundingClientRect();
+            const fits = Math.abs(row.width - bounds.width) <= 1 && row.top >= previousBottom - 1;
+            previousBottom = row.bottom;
+            return fits;
+          });
+        }), 'List funds must occupy separate full-width rows at '+width);
+      }
+      await page.setViewportSize({width:1440,height:1000});
       assert(await cards.count() === count, 'Switching view reset filters');
       await cards.first().locator('.calc').click();
       assert(await page.locator('#modalBg').isVisible(), 'Calculation unavailable in list');
