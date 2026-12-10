@@ -42,6 +42,7 @@
 
 <link rel="stylesheet" href="assets/graphite-theme.css?v=20261208">
 <script src="scripts/lazy-symbols.js?v=20261208" defer></script>
+<link rel="stylesheet" href="assets/fund-views.css?v=1">
 </head>
 <body>
   <noscript><p class="script-notice">Калькулятор и фильтры работают в браузере с JavaScript. Если это предпросмотр файла, скачайте HTML и откройте его в Chrome или Edge.</p></noscript>
@@ -756,7 +757,7 @@ window.setLoanPayoutMode=function(mode){if(!['monthly','maturity'].includes(mode
  window.addEventListener('hashchange',function(){var name=location.hash.slice(1);if(name==='mission')return window.showProductPage('funds');if(['funds','taccount','spk','investloan','deposit','model','premium','premium-sber'].includes(name)||name.indexOf('smart-')===0)window.showProductPage(name)});
 })();
 </script>
-<script src="scripts/nszh.js?v=20261113-page-refresh"></script><script src="scripts/nszh-rentier.js?v=20261113-page-refresh"></script><script src="scripts/catalog-tools.js?v=20261210-taccount"></script><script src="scripts/investloan-payout.js?v=20261020-release-3"></script>
+<script src="scripts/nszh.js?v=20261113-page-refresh"></script><script src="scripts/nszh-rentier.js?v=20261113-page-refresh"></script><script src="scripts/catalog-tools.js?v=20261210-taccount"></script><script src="scripts/fund-views.js?v=1"></script><script src="scripts/investloan-payout.js?v=20261020-release-3"></script>
 
 <script type="module" src="scripts/pds.mjs?v=20261208-compact-panels"></script>
 <script type="module" src="scripts/deposit-comparisons.mjs?v=20261208"></script>

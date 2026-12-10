@@ -147,6 +147,29 @@ export async function browserChecks(check, directory) {
       assert(await cards.count() > 0 && await cards.count() < total, 'Access filter ineffective');
       assert((await cards.locator('.access').allTextContents()).every(x => x === 'Только квал'), 'Wrong access in filtered results');
     });
+    await test('browser/catalog-views', 'Виды каталога сохраняют фильтры и доступ к расчёту', async page => {
+      await page.setViewportSize({width:1440,height:1000});
+      await page.locator('.fund-category-row').getByRole('button',{name:'Ликвидность',exact:true}).click();
+      const cards = page.locator('#grid>.card');
+      const count = await cards.count();
+      assert(count > 0 && count < 22, 'Category filter did not narrow results');
+      await page.locator('button[data-view=list]').click();
+      assert(await page.locator('.fund-list-heading').isVisible(), 'List headings are missing');
+      assert(await cards.count() === count, 'Switching view reset filters');
+      await cards.first().locator('.calc').click();
+      assert(await page.locator('#modalBg').isVisible(), 'Calculation unavailable in list');
+      await page.keyboard.press('Escape');
+      await page.locator('.fund-active-filters button').first().click();
+      assert(await cards.count() === 22, 'Removing a filter did not restore results');
+      await page.reload({waitUntil:'networkidle'});
+      assert(await page.locator('button[data-view=list]').getAttribute('aria-pressed') === 'true', 'List preference not retained');
+      await page.locator('button[data-view=cards]').click();
+      assert(!(await page.locator('.fund-list-heading').isVisible()), 'List headings visible in cards');
+      for (const width of [1440,768,390,360]) {
+        await page.setViewportSize({width,height:900});
+        assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Catalogue overflows at '+width);
+      }
+    });
     await test('browser/fund-favorites', 'Избранный фонд сохраняется после перезагрузки', async page => {
       await page.locator('#search').fill('TMON'); await page.locator('.ct-star').first().click();
       await page.reload({ waitUntil: 'networkidle' });

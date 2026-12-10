@@ -1,0 +1,47 @@
+#fundsPage .fund-view-switch{display:inline-flex;border:1px solid var(--muted);border-radius:11px;background:var(--panel);padding:3px;gap:3px}
+#fundsPage .fund-view-switch button{min-height:36px;font-weight:700}
+#fundsPage .fund-view-switch button[aria-pressed=true]{background:var(--white);color:var(--bg);border-color:var(--white)}
+#fundsPage #ctFilterToggle{border:1px solid #ae803c;background:color-mix(in srgb,var(--panel) 85%,var(--y));font-weight:700}
+.fund-workspace[data-view=list]{display:block}
+.fund-listings{min-width:0}
+#fundsPage .fund-workspace #grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#fundsPage .fund-workspace #grid>.card{padding:16px;min-width:0}
+#fundsPage .fund-workspace #grid .top,#fundsPage .fund-workspace #grid .desc,#fundsPage .fund-workspace #grid .fund-hours{min-height:0}
+#fundsPage .fund-workspace #grid .fund-hours{padding:8px}
+#fundsPage .fund-workspace #grid .facts>.row{padding-block:5px}
+#fundsPage .fund-workspace #grid .actions{display:flex;flex-wrap:wrap;gap:8px}
+#fundsPage .fund-workspace[data-view=list] #grid{grid-template-columns:minmax(0,1fr);gap:0}
+@media(min-width:1000px){
+  .fund-workspace[data-view=list] .fund-list-heading,#fundsPage .fund-workspace[data-view=list] #grid>.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.75fr);gap:8px 14px;align-items:start}
+  .fund-list-heading{padding:10px 16px;background:var(--soft);border-radius:10px;font-weight:700}
+  #fundsPage .fund-workspace[data-view=list] #grid>.card{border-radius:0;border-width:0 0 1px}
+  .fund-workspace[data-view=list] .card>.desc{display:none}
+  .fund-workspace[data-view=list] .card>.ct-star{position:static;grid-column:1;grid-row:2;justify-self:start}
+  .fund-workspace[data-view=list] .card>.top{grid-column:1;grid-row:1;flex-wrap:wrap}
+  .fund-workspace[data-view=list] .card>.fund-yield{grid-column:2;grid-row:1;margin:0}
+  .fund-workspace[data-view=list] .card>.fund-hours{grid-column:3;grid-row:1;margin:0}
+  .fund-workspace[data-view=list] .card>.facts{grid-column:4;grid-row:1;margin:0}
+  .fund-workspace[data-view=list] .card>.actions{grid-column:5;grid-row:1;margin:0}
+  .fund-workspace[data-view=list] .card>.fund-conditions{grid-column:2/-1;grid-row:2;margin:0}
+  .fund-workspace[data-view=list] .card>.peers{grid-column:1/-1;margin:0}
+}
+@media(max-width:580px){#fundsPage .fund-workspace #grid{grid-template-columns:minmax(0,1fr)}}
+#fundsPage .fund-category-row,#fundsPage .fund-active-filters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
+#fundsPage .fund-active-filters:empty{display:none}
+#fundsPage .fund-category-row button,#fundsPage .fund-active-filters button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);cursor:pointer;padding:5px 10px}
+#fundsPage .fund-category-row button[aria-pressed=true],#fundsPage .fund-active-filters button{background:color-mix(in srgb,var(--panel) 76%,var(--y));border-color:#ae803c}
+#fundsPage .fund-view-switch button:focus-visible,#fundsPage .fund-category-row button:focus-visible{outline:2px solid #ae803c;outline-offset:2px}
+
+#fundsPage .fund-view-switch button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);cursor:pointer;padding:7px 12px}
+.fund-workspace:not([data-view=list]) .fund-list-heading{display:none}
+@media(max-width:999px){.fund-list-heading{display:none}}
+#fundsPage .fund-workspace[data-view=cards] #grid>.card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-content:start;column-gap:12px}
+#fundsPage .fund-workspace[data-view=cards] .card>:not(.fund-yield):not(.fund-hours):not(.ct-star){grid-column:1/-1}
+#fundsPage .fund-workspace[data-view=cards] .card>.fund-yield{margin:0;padding:8px 0}
+#fundsPage .fund-workspace[data-view=cards] .card>.fund-hours{margin:0;border:0;border-left:1px solid var(--line);background:transparent;border-radius:0}
+#fundsPage .fund-workspace[data-view=cards] .card>.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;margin:6px 0}
+#fundsPage .fund-workspace[data-view=cards] .card>.facts>.row{flex-wrap:wrap;gap:4px}
+#fundsPage .fund-workspace #grid .card>.desc{margin:8px 0}
+#fundsPage .fund-workspace #grid .card>.actions{margin-top:8px}
+@media(max-width:1050px){#fundsPage .fund-workspace[data-view=cards] #grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#fundsPage .fund-workspace[data-view=cards] #grid{grid-template-columns:minmax(0,1fr)}}
