@@ -103,3 +103,11 @@ header .product-nav .smart-sales-trigger:focus-visible{
     to{background-position:0 0;opacity:0}
   }
 }
+
+#fundsPage .fund-workspace[data-view=cards] .card > .desc{
+  min-height:2lh;
+  margin-bottom:8px;
+}
+@media(max-width:650px){
+  #fundsPage .fund-workspace[data-view=cards] .card > .desc{min-height:0}
+}
