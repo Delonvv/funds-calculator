@@ -10,7 +10,9 @@
 #fundsPage .fund-workspace #grid .fund-hours{padding:8px}
 #fundsPage .fund-workspace #grid .facts>.row{padding-block:5px}
 #fundsPage .fund-workspace #grid .actions{display:flex;flex-wrap:wrap;gap:8px}
-#fundsPage .fund-workspace[data-view=list] #grid{grid-template-columns:minmax(0,1fr);gap:0}
+/* The shared catalogue grid forces responsive columns. List rows use their own flow. */
+#fundsPage .fund-workspace[data-view=list] #grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
+#fundsPage .fund-workspace[data-view=list] #grid>.card{width:100%;margin-inline:0}
 @media(min-width:1000px){
   .fund-workspace[data-view=list] .fund-list-heading,#fundsPage .fund-workspace[data-view=list] #grid>.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.75fr);gap:8px 14px;align-items:start}
   .fund-list-heading{padding:10px 16px;background:var(--soft);border-radius:10px;font-weight:700}
