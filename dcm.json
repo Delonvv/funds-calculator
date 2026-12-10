@@ -1,10 +1,10 @@
 {
-  "updatedAt": "2026-12-10T00:21:41.701Z",
+  "updatedAt": "2026-12-10T13:19:21.624Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
-      "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
+      "id": "primary-f365111e-9924-4dc5-b0f9-e058b9d78aef",
+      "sourceId": "f365111e-9924-4dc5-b0f9-e058b9d78aef",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -14,51 +14,11 @@
       ],
       "issuer": "Сибур",
       "title": "Облигации Сибур",
-      "issueName": "СИБУР Холдинг 001P-12",
-      "coupon": "Плавающий купон до 15,5% на 2 года",
+      "issueName": "СИБУР Холдинг 001P-13",
+      "coupon": "Плавающий купон до 15,6% на 3,25 года",
       "currency": "RUB",
       "deadline": "До 11 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-766a639e-554a-48b9-ae1f-1b1374abeed2",
-      "sourceId": "766a639e-554a-48b9-ae1f-1b1374abeed2",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Атомэнергопром доп. выпуск 1",
-      "title": "Облигации Атомэнергопром доп. выпуск 1",
-      "issueName": "Атомэнергопром 001P-15 Доп 1",
-      "coupon": "Купон 8% в USD",
-      "currency": "USD",
-      "deadline": "До 10 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A103AT8x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-5145940f-62c7-42aa-bea3-514393a3461b",
-      "sourceId": "5145940f-62c7-42aa-bea3-514393a3461b",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Ипотечный поток 2.0",
-      "title": "Облигации Ипотечный поток 2.0",
-      "issueName": "Ипотечный поток 2.0",
-      "coupon": "Фиксированный купон до 16,25%",
-      "currency": "RUB",
-      "deadline": "До 15 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/TIPOTEKAx160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -83,8 +43,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-f365111e-9924-4dc5-b0f9-e058b9d78aef",
-      "sourceId": "f365111e-9924-4dc5-b0f9-e058b9d78aef",
+      "id": "primary-6a5e046b-065c-4589-b3ff-2f72407fc9c8",
+      "sourceId": "6a5e046b-065c-4589-b3ff-2f72407fc9c8",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -94,11 +54,51 @@
       ],
       "issuer": "Сибур",
       "title": "Облигации Сибур",
-      "issueName": "СИБУР Холдинг 001P-13",
-      "coupon": "Плавающий купон до 15,6% на 3,25 года",
+      "issueName": "СИБУР Холдинг 001P-12",
+      "coupon": "Плавающий купон до 15,5% на 2 года",
       "currency": "RUB",
       "deadline": "До 11 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/SIBURx160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-5145940f-62c7-42aa-bea3-514393a3461b",
+      "sourceId": "5145940f-62c7-42aa-bea3-514393a3461b",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Ипотечный поток 2.0",
+      "title": "Облигации Ипотечный поток 2.0",
+      "issueName": "Ипотечный поток 2.0",
+      "coupon": "Фиксированный купон до 16,25%",
+      "currency": "RUB",
+      "deadline": "До 15 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/TIPOTEKAx160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
+      "section": "current",
+      "sourceSections": [
+        "current"
+      ],
+      "sourceShelves": [
+        "Сейчас размещаются"
+      ],
+      "issuer": "Россети Урал",
+      "title": "Облигации Россети Урал",
+      "issueName": "Россети Урал 001Р-01",
+      "coupon": "Плавающий купон 15,5%",
+      "currency": "RUB",
+      "deadline": "До 14 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -119,26 +119,6 @@
       "currency": "RUB",
       "deadline": "До 14 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tritontradex160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "current-0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "sourceId": "0ccab7cc-e1f8-41d7-b423-87564e7addc9",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Россети Урал",
-      "title": "Облигации Россети Урал",
-      "issueName": "Россети Урал 001Р-01",
-      "coupon": "Плавающий купон до 15,65%",
-      "currency": "RUB",
-      "deadline": "До 14 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A0JPVJ0x160.png",
       "isQual": false,
       "missingChecks": 0
     },
