@@ -189,6 +189,14 @@ export async function browserChecks(check, directory) {
       assert(await page.locator('button[data-view=list]').getAttribute('aria-pressed') === 'true', 'List preference not retained');
       await page.locator('button[data-view=cards]').click();
       assert(!(await page.locator('.fund-list-heading').isVisible()), 'List headings visible in cards');
+      await page.setViewportSize({width:1920,height:1000});
+      assert(await page.locator('#grid').evaluate(grid=>getComputedStyle(grid).gridTemplateColumns.split(' ').length===3), 'Wide catalogue should show three full cards per row');
+      assert(await cards.first().evaluate(card=>{
+        const yieldBox=card.querySelector('.fund-yield').getBoundingClientRect();
+        const hoursBox=card.querySelector('.fund-hours').getBoundingClientRect();
+        return hoursBox.top >= yieldBox.bottom - 1;
+      }), 'Trading hours should appear below yield in full cards');
+
       for (const width of [1440,768,390,360]) {
         await page.setViewportSize({width,height:900});
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Catalogue overflows at '+width);
