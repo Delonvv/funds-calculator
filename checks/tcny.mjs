@@ -40,7 +40,7 @@ export async function tcnyBrowserChecks(test){
     const card=page.locator('[data-fund-ticker="TCNY"]');
     assert(await page.locator('#grid>.card').count()===1,'Search does not find TCNY');
     assert((await card.textContent()).includes('До 0,399% в год'),'Wrong fee cap');
-    assert((await card.locator('[data-q="TCNY"]').textContent()).includes('₽'),'Quote is not RUB');
+    assert((await card.locator(':scope > .facts [data-q="TCNY"]').textContent()).includes('₽'),'Quote is not RUB');
     assert(!(await card.textContent()).includes('13,9%'),'Ruble money-market forecast leaked');
     assert(await card.locator('.fund-name-link').getAttribute('href')==='https://www.tbank.ru/invest/etfs/TCNY/','Wrong broker link');
     assert(await card.locator('.fund-icon-link img').evaluate(x=>x.complete&&x.naturalWidth>0),'TCNY illustration failed');

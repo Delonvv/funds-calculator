@@ -169,6 +169,16 @@ export async function browserChecks(check, directory) {
         }), 'List funds must occupy separate full-width rows at '+width);
       }
       await page.setViewportSize({width:1440,height:1000});
+      const first = cards.first();
+      assert(await first.evaluate(card => card.offsetHeight < 150), 'Closed list row is too tall');
+      assert(!(await first.locator('.fund-list-extra').first().isVisible()), 'Secondary data visible in closed row');
+      await first.locator('.fund-conditions > summary').click();
+      assert(await first.locator('.fund-list-extra').first().isVisible(), 'Price missing from expanded details');
+      await first.locator('.fund-conditions > summary').click();
+      await first.locator('.compare').click();
+      assert(await first.locator('.peers').isVisible(), 'Comparison did not open');
+      assert(await first.locator('.peers').evaluate(panel => getComputedStyle(panel).transitionDuration === '0s'), 'Comparison still animates its height');
+      await first.locator('.compare').click();
       assert(await cards.count() === count, 'Switching view reset filters');
       await cards.first().locator('.calc').click();
       assert(await page.locator('#modalBg').isVisible(), 'Calculation unavailable in list');
