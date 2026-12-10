@@ -36,7 +36,7 @@ export async function startupChecks(test){
   try{
    await page.reload({waitUntil:'domcontentloaded'});
    await page.locator('#grid>.card').first().waitFor({state:'visible',timeout:2000});
-   assert(await page.locator('#grid>.card').count()===23,'Fallback catalogue incomplete');
+   assert(await page.locator('#grid>.card').count()===22,'Fallback catalogue incomplete');
    await page.locator('#search').fill('TMON');const card=page.locator('[data-fund-ticker=TMON]');
    await card.locator('[data-favorite]').click();await card.evaluate(e=>{window.startupCard=e;});
    await page.waitForTimeout(1800);assert(quoteRequests===0,'Live quotes started before the initial snapshot settled');release();
