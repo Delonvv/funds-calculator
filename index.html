@@ -42,7 +42,7 @@
 
 <link rel="stylesheet" href="assets/graphite-theme.css?v=20261208">
 <script src="scripts/lazy-symbols.js?v=20261208" defer></script>
-<link rel="stylesheet" href="assets/fund-views.css?v=2">
+<link rel="stylesheet" href="assets/fund-views.css?v=3">
 </head>
 <body>
   <noscript><p class="script-notice">Калькулятор и фильтры работают в браузере с JavaScript. Если это предпросмотр файла, скачайте HTML и откройте его в Chrome или Edge.</p></noscript>
@@ -208,15 +208,16 @@ function comparisonHtml(x) {
 }
 function setComparisonPeriod(t, period) {
     comparisonPeriods[t] = period;
-    document.getElementById('peers-' + t).innerHTML = comparisonHtml(data.find(function(x){return x.t === t;}));
-    applyQuotes();
+    const panel = document.getElementById('peers-' + t);
+    panel.innerHTML = comparisonHtml(data.find(function(x){return x.t === t;}));
+    applyQuotes(panel);
 }
 function toggleComparison(t) {
     var panel = document.getElementById('peers-' + t);
     if (!panel.dataset.loaded) {
         panel.innerHTML = comparisonHtml(data.find(function(x){return x.t === t;}));
         panel.dataset.loaded = 'true';
-        applyQuotes();
+        applyQuotes(panel);
     }
     var open = panel.classList.toggle('open');
     panel.closest('.card').querySelector('.compare').setAttribute('aria-expanded', String(open));
@@ -347,7 +348,7 @@ function fundCardHtml(x) {
       <div class="fund-yield"><span>Ориентир доходности*</span><b class="yield"><strong>${x.e}</strong><small>${x.b}</small></b></div>
       <div class="fund-hours"><span class="fund-hours-title">◷ Время операций</span>${tradingScheduleHtml(x)}</div>
       <div class="facts"><div class="row"><span>Тип фонда</span><b>${((window.fundReference||{})[x.t]||{}).type||'Тип уточняется'}</b></div><div class="row"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row"><span>Расходы фонда</span><b>${x.feeText||(x.f===null?'Уточнить в ПДУ':x.f.toLocaleString('ru-RU')+'% в год')}</b></div><div class="row"><span>Доступность</span><b class="access ${x.k==='Только квал'?'qual':'all'}">${x.k}</b></div></div>
-      <details class="fund-conditions"><summary>СЧА, риски и другие условия</summary><div class="facts"><div class="row"><span>Получение денег</span><b>${exitBucket(x)}</b></div><div class="row"><span>Риск</span><b>${x.r}</b></div><div class="row"><span title="Стоимость чистых активов">СЧА</span><b>${navHtml(x.t)}</b></div></div>${exitFeeHtml(x)}</details>
+      <details class="fund-conditions"><summary>СЧА, риски и другие условия</summary><div class="facts"><div class="row fund-list-extra"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row fund-list-extra"><span>Доступность</span><b>${x.k}</b></div><div class="row"><span>Получение денег</span><b>${exitBucket(x)}</b></div><div class="row"><span>Риск</span><b>${x.r}</b></div><div class="row"><span title="Стоимость чистых активов">СЧА</span><b>${navHtml(x.t)}</b></div></div>${exitFeeHtml(x)}</details>
       <div class="actions"><a class="calc" href="#modalBg" onclick="openCalc('${x.t}');return false">Рассчитать доход</a><button class="compare" aria-expanded="false" onclick="toggleComparison('${x.t}')">${x.p.length?'Сравнить · '+x.p.length:'Особенности'}</button></div><div class="peers" id="peers-${x.t}"></div></article>`;
 }
 
@@ -419,7 +420,7 @@ function calculate() {
     document.querySelector('#calcExitFee').innerHTML = '<summary>Комиссия при выходе: '+feeInfo(currentFund).summary+'</summary><p>'+feeInfo(currentFund).detail+'</p><p>Эта комиссия не включена в результат расчёта. Точную сумму проверьте перед продажей. <a href="'+feeInfo(currentFund).source+'" target="_blank" rel="noreferrer">Условия ↗</a></p>';
     document.querySelector('#modelNote').textContent = 'Сценарная модель фонда — простые проценты; капитализация вклада выбирается отдельно. Месяц = 1/12 года, день = 1/365. Чистая годовая доходность также пересчитывается пропорционально сроку. При включённой комиссии расходы фонда приближённо считаются от начальной суммы за срок. Фактическая доходность фонда зависит от стоимости пая и выплат. Комиссия при выходе, спред и доступность продажи к концу срока не учтены — условия раскрыты в разделе «Налоги и комиссии».' + (currentFund.t === 'TCNY' ? ' TCNY: расчёт в рублях по введённому сценарию; прогноз курса юаня не подставляется автоматически.' : '') + (currentFund.c === 'Валютные облигации' ? ' Валютный ориентир рассчитан при неизменном курсе рубля.' : '') + (currentFund.t === 'TPAY' ? ' Для TPAY выплаты включены в общий результат без реинвестирования; фактические даты выплат и налоги могут отличаться.' : '');
 }
-function applyQuotes() { document.querySelectorAll('[data-q]').forEach(function (el) { var v = quotes[el.dataset.q]; if (v) {
+function applyQuotes(root = document) { root.querySelectorAll('[data-q]').forEach(function (el) { var v = quotes[el.dataset.q]; if (v) {
     var text = v.toLocaleString('ru-RU', { maximumFractionDigits: 3 }) + ' ₽';
     if (el.textContent !== text) el.textContent = text;
 } }); }
