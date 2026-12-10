@@ -3,8 +3,9 @@ import fs from 'node:fs/promises';
 const FILE = new URL('../funds.json', import.meta.url);
 const MARKET_FILE = new URL('../market-rates.json', import.meta.url);
 const data = JSON.parse(await fs.readFile(FILE, 'utf8'));
-const tickers = (Array.isArray(data.tickers) ? data.tickers : []).filter(t=>t!=='TSEC');
-data.tickers=tickers;for(const key of ['market','nav','history'])if(data[key])delete data[key].TSEC;
+const removedTickers = ['TSEC','TIRA'];
+const tickers = (Array.isArray(data.tickers) ? data.tickers : []).filter(t=>!removedTickers.includes(t));
+data.tickers=tickers;for(const key of ['market','nav','history'])if(data[key])for(const ticker of removedTickers)delete data[key][ticker];
 const skippedHistory = new Set(['TPAY', 'TGLD']);
 
 const iso = d => d.toISOString().slice(0, 10);
@@ -32,7 +33,7 @@ async function getJson(url) {
 
 async function updateTicker(ticker) {
   // New funds: RUB quotes on TQBR; reject observations before their trading start.
-  const firstTradeDate={TCNY:'2026-11-12',TIRA:'2026-11-23'}[ticker];
+  const firstTradeDate={TCNY:'2026-11-12'}[ticker];
   const boardPath=firstTradeDate?'/boards/TQBR':'';
   if(firstTradeDate&&data.history?.[ticker]?.asOf<firstTradeDate)delete data.history[ticker];
   const marketUrl = `https://iss.moex.com/iss/engines/stock/markets/shares${boardPath}/securities/${encodeURIComponent(ticker)}.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE,SYSTIME`;

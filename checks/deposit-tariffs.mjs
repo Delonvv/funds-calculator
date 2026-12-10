@@ -33,7 +33,7 @@ export async function depositTariffBrowserChecks(test){
   await p.locator('#depositRate').fill('15');await p.locator('#initial').fill('800000');assert(await p.locator('#depositRate').inputValue()==='15','Manual fund rate reset');
   await p.locator('[data-calc-months="6"]').click();assert(await p.locator('#depositRate').inputValue()==='12','Fund 6m tariff wrong');
   await p.keyboard.press('Escape');
-  for(const [page,prefix,term,rate] of [['taccount','tacc',2,'12.3'],['investloan','loan',12,'11.5']]){
+  for(const [page,prefix,term,rate] of [['taccount','tacc',1,'12'],['investloan','loan',12,'11.5']]){
    await p.evaluate(name=>showProductPage(name),page);await p.locator('#'+prefix+'Term').selectOption('months:'+term);assert(await p.locator('#'+prefix+'DepositRate').inputValue()===rate,page+' tariff wrong');
    await p.locator('#'+prefix+'DepositRate').fill('14.8');await p.evaluate(name=>pageDataRefresh.refresh(name),page);assert(await p.locator('#'+prefix+'DepositRate').inputValue()==='14.8',page+' manual override lost');
   }

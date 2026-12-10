@@ -304,10 +304,10 @@ export async function browserChecks(check, directory) {
       await fillAmount(page, '#taccAmount', '1000000');
       close(await number(page, '#taccProductBefore'), 1_000_000 + 1_000_000 * rates[term] / 100 * term / 12, 1);
       await show(page, 'funds');
-      await card.locator('select').selectOption('months:3');
+      await card.locator('select').selectOption(`months:${term}`);
       await card.locator('.ct-open-product').click();
-      assert(await page.locator('#taccTerm').inputValue() === 'months:3', 'Repeated selection lost');
-      close(Number(await page.locator('#taccRate').inputValue()), rates['3']);
+      assert(await page.locator('#taccTerm').inputValue() === `months:${term}`, 'Repeated selection lost');
+      close(Number(await page.locator('#taccRate').inputValue()), rates[term]);
     });
     await test('browser/product-selection-loading', 'Выбранный срок сохраняется при медленной загрузке условий', async page => {
       let release;

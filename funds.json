@@ -176,12 +176,6 @@
       "currency": "RUB",
       "asOf": "2026-12-09 23:50:43",
       "source": "https://www.moex.com/"
-    },
-    "TIRA": {
-      "price": 9.98,
-      "currency": "RUB",
-      "asOf": "2026-12-09 23:50:28",
-      "source": "https://www.moex.com/"
     }
   },
   "nav": {
@@ -435,13 +429,6 @@
       "currency": "RUB",
       "asOf": "2026-12-02",
       "source": "https://investfunds.ru/funds/7515/",
-      "checkedAt": "2026-12-03"
-    },
-    "TIRA": {
-      "value": 49835506.97,
-      "currency": "RUB",
-      "asOf": "2026-12-02",
-      "source": "https://investfunds.ru/funds/14523/",
       "checkedAt": "2026-12-03"
     }
   },
@@ -839,17 +826,6 @@
       "basis": "Прирост расчётной стоимости пая; выплаты не добавлены",
       "checkedAt": "2026-12-03"
     },
-    "TIRA": {
-      "source": "https://www.moex.com/ru/issue.aspx?code=TIRA",
-      "asOf": "2026-12-09",
-      "currency": "RUB",
-      "returns": {
-        "m1": null,
-        "m6": null,
-        "y1": null
-      },
-      "basis": "Изменение биржевой цены; выплаты не добавлены"
-    },
     "TKVC": {
       "returns": {
         "m1": 0.36,
@@ -885,7 +861,6 @@
     "TDIV",
     "TGLD",
     "TIND",
-    "TIRA",
     "TITR",
     "TKVC",
     "TKVM",

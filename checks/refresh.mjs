@@ -6,13 +6,13 @@ export async function refreshChecks(test) {
   const replace=async(p,file,value)=>p.route('**/'+file+'?refresh=*',r=>r.fulfill({contentType:file.endsWith('.js')?'text/javascript':'application/json',body:typeof value==='string'?value:JSON.stringify(value)}));
   await test('browser/refresh-products','Возврат в Т‑Счёт и займ обновляет ставки без потери параметров',async p=>{
     await p.evaluate(async()=>{await window.productRatesReady;window.refreshSentinel=123;});
-    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:6');
+    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:1');
     await p.locator('#taccAmount').fill('777000');await p.locator('#taccDepositRate').fill('12.8');
     await show(p,'funds');
-    const cfg=await json('rates.json');cfg.tAccount.rates.months['6']=16.75;
+    const cfg=await json('rates.json');cfg.tAccount.rates.months['1']=16.75;
     await replace(p,'rates.json',cfg);await show(p,'taccount');
     await p.waitForFunction(()=>document.querySelector('#taccRate').value==='16.75');
-    assert(await p.locator('#taccTerm').inputValue()==='months:6','Selected term lost');
+    assert(await p.locator('#taccTerm').inputValue()==='months:1','Selected term lost');
     assert((await p.locator('#taccAmount').inputValue()).replace(/\s/g,'')==='777000','Amount reset');
     assert(await p.locator('#taccDepositRate').inputValue()==='12.8','Deposit assumption reset');
     assert(await p.evaluate(()=>window.refreshSentinel)===123,'Document reloaded');
@@ -78,12 +78,12 @@ export async function refreshChecks(test) {
     await p.waitForFunction(()=>document.querySelector('#smart-strategyPage').textContent.includes('88,8'));
   });
   await test('browser/refresh-failure','Ошибка источника сохраняет прежние ставки; повторный вход восстанавливает обновление',async p=>{
-    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:6');
+    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:1');
     const old=await p.locator('#taccRate').inputValue();await show(p,'funds');
     await replace(p,'rates.json',{tAccount:{rates:null}});await show(p,'taccount');
     await p.locator('.page-data-status').filter({hasText:'не удалось'}).waitFor();
     assert(await p.locator('#taccRate').inputValue()===old,'Malformed data overwrote last valid rate');
-    const cfg=await json('rates.json');cfg.tAccount.rates.months['6']=17.8;
+    const cfg=await json('rates.json');cfg.tAccount.rates.months['1']=17.8;
     await replace(p,'rates.json',cfg);await show(p,'funds');await show(p,'taccount');
     await p.waitForFunction(()=>document.querySelector('#taccRate').value==='17.8');
   });
@@ -111,10 +111,10 @@ export async function refreshChecks(test) {
   });
   await test('browser/refresh-race','Запоздавшая ставка от прошлого перехода не заменяет свежую',async p=>{
     await p.evaluate(async()=>await window.productRatesReady);
-    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:6');await show(p,'spk');
+    await show(p,'taccount');await p.locator('#taccTerm').selectOption('months:1');await show(p,'spk');
     let release,started,count=0;
     const gate=new Promise(r=>{release=r;}),first=new Promise(r=>{started=r;});
-    const old=await json('rates.json'),fresh=structuredClone(old);old.tAccount.rates.months['6']=16.5;fresh.tAccount.rates.months['6']=17.6;
+    const old=await json('rates.json'),fresh=structuredClone(old);old.tAccount.rates.months['1']=16.5;fresh.tAccount.rates.months['1']=17.6;
     await p.route('**/rates.json?refresh=*',async route=>{const previous=++count===1;if(previous){started();await gate;}await route.fulfill({json:previous?old:fresh});});
     try {
       await show(p,'taccount');await first;await show(p,'spk');await show(p,'taccount');
