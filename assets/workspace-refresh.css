@@ -231,6 +231,8 @@
   color: #167052;
   font-size: clamp(36px, 4vw, 48px);
   line-height: 1.12;
+  letter-spacing: .01em;
+  word-spacing: .06em;
 }
 :root[data-theme=dark] #depositPage .deposit-compact .deposit-live > #depositProfit { color: #6edcb2; }
 #depositPage .deposit-yield-separator {
