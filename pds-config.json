@@ -1,5 +1,6 @@
 {
   "schemaVersion": 1,
+  "termsVersion": 1,
   "checkedAt": "2026-11-13",
   "support": {"minimumAnnual": 2000, "annualCap": 36000, "years": 10, "divisors": {"low": 1, "middle": 2, "high": 4}},
   "tax": {"scenarioRate": 0.13, "annualContributionLimit": 400000},

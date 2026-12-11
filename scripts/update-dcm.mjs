@@ -1,3 +1,4 @@
+import { writeDataBatch } from './data-schema.mjs';
 import fs from 'node:fs/promises';
 import dns from 'node:dns';
 import { execFile } from 'node:child_process';
@@ -101,9 +102,8 @@ async function main(){
   const previous=JSON.parse(await fs.readFile(FILE,'utf8').catch(()=>'{"placements":[]}'));
   const fresh=await collect();
   const placements=reconcile(previous,fresh);
-  const payload={updatedAt:new Date().toISOString(),source:SOURCE,placements};
-  await fs.writeFile(new URL('../dcm.json.tmp',import.meta.url),JSON.stringify(payload,null,2)+'\n');
-  await fs.rename(new URL('../dcm.json.tmp',import.meta.url),FILE);
+  const payload={schemaVersion:1,updatedAt:new Date().toISOString(),source:SOURCE,placements};
+  await writeDataBatch([{file:'dcm.json',target:FILE,data:payload}]);
   console.log(`DCM: получено ${fresh.length} размещений, сохранено ${placements.length}`);
  }catch(e){console.error(`DCM: старый dcm.json сохранён: ${e.message}`);await fs.writeFile('dcm-debug-error.txt',diagnostics.join('\n')+'\n\n'+String(e.stack||e));process.exitCode=1;}
 }

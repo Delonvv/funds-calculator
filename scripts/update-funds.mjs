@@ -1,3 +1,4 @@
+import { writeDataBatch } from './data-schema.mjs';
 import fs from 'node:fs/promises';
 
 const FILE = new URL('../funds.json', import.meta.url);
@@ -5,6 +6,7 @@ const data = JSON.parse(await fs.readFile(FILE, 'utf8'));
 const removedTickers = ['TSEC','TIRA'];
 const tickers = (Array.isArray(data.tickers) ? data.tickers : []).filter(t=>!removedTickers.includes(t));
 data.tickers=tickers;for(const key of ['market','nav','history'])if(data[key])for(const ticker of removedTickers)delete data[key][ticker];
+let observations = 0;
 const skippedHistory = new Set(['TPAY', 'TGLD']);
 
 const iso = d => d.toISOString().slice(0, 10);
@@ -40,10 +42,12 @@ async function updateTicker(ticker) {
   const row = marketJson.marketdata?.data?.find(r => r[1] != null || r[2] != null);
   const price = row ? Number(row[1] ?? row[2]) : NaN;
   if (Number.isFinite(price) && price > 0) {
+    observations++;
+    const observedAt = row[3];
     data.market[ticker] = {
       price,
       currency: 'RUB',
-      asOf: row[3] || new Date().toISOString(),
+      asOf: /^\d{2}:\d{2}:\d{2}$/.test(observedAt) ? iso(now) + ' ' + observedAt : observedAt || new Date().toISOString(),
       source: 'https://www.moex.com/'
     };
   }
@@ -62,6 +66,7 @@ async function updateTicker(ticker) {
     const base = nearestOnOrBefore(candles, targetDate(months));
     returns[key] = base ? Number((((latest.close / base.close) - 1) * 100).toFixed(2)) : null;
   }
+  observations++;
   data.history[ticker] = {
     source: `https://www.moex.com/ru/issue.aspx?code=${encodeURIComponent(ticker)}`,
     asOf: latest.date,
@@ -80,9 +85,15 @@ for (const ticker of tickers) {
   }
 }
 
+if (observations === 0) {
+  throw new Error('funds.json: no fresh market or history observations; previous data preserved' +
+    (failures.length ? '\n' + failures.join('\n') : ''));
+}
+data.schemaVersion ??= 1;
 data.updatedAt = iso(now);
 data.lastRun = new Date().toISOString();
 data.failedTickers = failures;
-await fs.writeFile(FILE, JSON.stringify(data, null, 2) + '\n');
+const fundsEntry = { file: 'funds.json', target: FILE, data };
+await writeDataBatch([fundsEntry]);
 console.log(`Updated ${tickers.length - failures.length}/${tickers.length}; failures: ${failures.length}`);
 if (failures.length) console.log(failures.join('\n'));

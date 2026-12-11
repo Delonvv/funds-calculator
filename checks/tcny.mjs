@@ -12,6 +12,7 @@ export async function tcnyUpdaterChecks(check){
       try{
         await fs.mkdir(path.join(dir,'scripts'));
         await fs.writeFile(path.join(dir,'scripts',name),await read('scripts/'+name));
+    await fs.writeFile(path.join(dir,'scripts','data-schema.mjs'),await read('scripts/data-schema.mjs'));
         await fs.writeFile(path.join(dir,'funds.json'),JSON.stringify({tickers:['TCNY'],market:{},nav:{},history:{TCNY:{asOf:'2021-01-01',returns:{m1:99}}}}));
         await fs.writeFile(path.join(dir,'market-rates.json'),'{}');
         await fs.writeFile(path.join(dir,'mock.mjs'),`globalThis.fetch=async value=>{
@@ -28,6 +29,16 @@ export async function tcnyUpdaterChecks(check){
         assert(actual.market.TCNY.price===13.14&&actual.market.TCNY.currency==='RUB','Wrong TCNY quote currency');
         assert(!actual.history.TCNY,'Synthetic pre-launch history survived');
         assert(actual.failedTickers.length===0,'Unexpected updater warning');
+        if (name === 'update-data.mjs') {
+          const files = ['funds.json', 'market-rates.json'].map(file => path.join(dir, file));
+          const before = await Promise.all(files.map(file => fs.readFile(file, 'utf8')));
+          const mock = path.join(dir, 'mock.mjs');
+          await fs.writeFile(mock, (await fs.readFile(mock, 'utf8')).replace('2026-11-12', '2026-02-31'));
+          const invalid = spawnSync(process.execPath, ['--import', mock, path.join(dir, 'scripts', name)], { encoding: 'utf8', timeout: 10000 });
+          assert(invalid.status === 1 && invalid.stderr.includes('market-rates.json.rusfar.valueDate'), invalid.stderr || 'Invalid RUSFAR date accepted');
+          const after = await Promise.all(files.map(file => fs.readFile(file, 'utf8')));
+          assert(before.every((body, index) => body === after[index]), 'One of the data files was overwritten');
+        }
       }finally{await fs.rm(dir,{recursive:true,force:true});}
     }
   });

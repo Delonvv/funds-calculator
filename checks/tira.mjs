@@ -11,6 +11,7 @@ export async function tiraUpdaterChecks(check){
    const dir=await fs.mkdtemp(path.join(os.tmpdir(),'removed-tira-'));
    try{
     await fs.mkdir(path.join(dir,'scripts'));await fs.writeFile(path.join(dir,'scripts',name),await read('scripts/'+name));
+    await fs.writeFile(path.join(dir,'scripts','data-schema.mjs'),await read('scripts/data-schema.mjs'));
     await fs.writeFile(path.join(dir,'funds.json'),JSON.stringify({tickers:['TIRA','TCNY'],market:{TIRA:{price:10}},nav:{TIRA:{value:100}},history:{TIRA:{asOf:'2025-11-23',returns:{y1:50}}}}));
     await fs.writeFile(path.join(dir,'market-rates.json'),'{}');
     await fs.writeFile(path.join(dir,'mock.mjs'),`globalThis.fetch=async value=>{const u=new URL(value);if(u.href.includes('TIRA'))throw Error('Removed ticker requested');let body;if(u.pathname.includes('/index/'))body={marketdata:{data:[['RUSFAR',14,null,'2026-12-10','2026-12-10 12:00:00']]}};else{if(!u.pathname.includes('/boards/TQBR/'))throw Error('Wrong TCNY board');body=u.pathname.endsWith('/candles.json')?{candles:{data:[[13,'2026-11-12'],[14,'2026-12-10']]}}:{marketdata:{data:[['TCNY',14,null,'2026-12-10 12:00:00']]}};}return{ok:true,json:async()=>body};};`);

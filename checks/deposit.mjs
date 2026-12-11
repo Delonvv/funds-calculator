@@ -47,6 +47,25 @@ export async function depositBrowserChecks(test){
   await p.locator('#depositAmount').fill('100000');await p.locator('#depositTopupEnabled').uncheck();await p.locator('[data-deposit-months="1"]').click();await p.locator('.deposit-extra>summary').first().click();await p.locator('#depositCalendar').check();await p.locator('#depositStartDate').fill('2024-02-01');close(await read('Profit'),951,1);assert((await p.locator('#depositEnd').innerText()).includes('01.03.2024'),'Calendar end missing');
   await p.reload({waitUntil:'networkidle'});assert(await p.locator('#depositPage').isVisible(),'Direct deposit route not restored');
  });
+ await test('browser/deposit-mobile-calculation', 'Вклад: расчёт и капитализация на мобильных ширинах', async page => {
+  for (const width of [360, 390, 768]) {
+   await page.setViewportSize({ width, height: 900 });
+   await page.goto(new URL('#deposit', page.url()).href);
+   await page.locator('#depositForm').waitFor();
+   await page.locator('#depositAmount').fill('100000');
+   await page.locator('#depositTerm').fill('2');
+   await page.locator('#depositAnnualRate').fill('12');
+   await page.locator('#depositCapitalization').uncheck();
+   await page.locator('#depositForm [type="submit"]').click();
+   const profit = async () => Number((await page.locator('#depositProfit').innerText()).replace(/[^0-9,-]/g, '').replace(',', '.'));
+   close(await profit(), 2000, 1);
+   await page.locator('#depositCapitalization').check();
+   await page.locator('#depositCap').selectOption('monthly');
+   await page.locator('#depositForm [type="submit"]').click();
+   close(await profit(), 2010, 1);
+   assert(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `Deposit page overflows at ${width}px`);
+  }
+ });
  await test('browser/deposit-open-calendar','Вклад: разряды при вводе, курсор и полный календарь по раскрытию',async p=>{
   await p.evaluate(()=>showProductPage('deposit'));
   assert(await p.locator('#depositSchedule tr').count()===12,'Initial 12 months not shown');

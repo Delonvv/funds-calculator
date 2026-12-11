@@ -1,3 +1,5 @@
+import fundScenario from '../scripts/fund-scenario.js';
+import { validateData } from '../scripts/data-schema.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -30,17 +32,11 @@ export async function staticChecks(check) {
       else if (value && typeof value === 'object') Object.values(value).forEach(numbers);
     }
     for (const name of (await fs.readdir(root)).filter(x => x.endsWith('.json'))) numbers(await json(name));
-    const funds = await json('funds.json');
-    assert(Array.isArray(funds.tickers) && funds.tickers.length > 0, 'funds.tickers missing');
-    assert(new Set(funds.tickers).size === funds.tickers.length, 'Duplicate tickers');
-    for (const key of ['market', 'nav', 'history']) assert(funds[key] && typeof funds[key] === 'object', `funds.${key} missing`);
-    for (const [ticker, quote] of Object.entries(funds.market)) {
-      assert(Number.isFinite(quote.price) && quote.price > 0 && quote.currency && quote.asOf, `Invalid quote: ${ticker}`);
+    for (const name of ['funds.json', 'market-rates.json', 'dcm.json']) {
+      validateData(name, await json(name), { allowLegacy: true });
     }
-    const placements = (await json('dcm.json')).placements;
-    assert(Array.isArray(placements), 'dcm.placements missing');
-    assert(new Set(placements.map(x => x.sourceId || x.id)).size === placements.length, 'Duplicate placements');
-    assert(placements.every(x => x.id && x.issuer && x.currency), 'Incomplete placement');
+    const { termsVersion } = await json('pds-config.json');
+    assert(Number.isSafeInteger(termsVersion) && termsVersion > 0, 'pds-config.termsVersion invalid');
     const rates = await json('rates.json');
     for (const name of ['tAccount', 'investLoan']) assert(Object.keys(rates[name].rates.months).length > 0, `${name}: empty terms`);
   });
@@ -63,12 +59,8 @@ export async function staticChecks(check) {
 
 export async function financialChecks(check) {
   await check('finance/fund-model', 'Фонды: независимые числовые примеры сценарной модели', async () => {
-    const html = await read('index.html');
-    const start = html.indexOf('function incomeTax('), end = html.indexOf('const metricsSnapshot', start);
-    assert(start >= 0 && end > start, 'Production calculation functions not found');
-    const context = vm.createContext({});
-    vm.runInContext(html.slice(start, end), context, { timeout: 1000 });
-    const calc = overrides => context.calculateScenario({ initial: 1_000_000, term: 12, unit: 'months', rate: 10, depositRate: 12, ...overrides });
+    const { calculateScenario, incomeTax } = fundScenario;
+    const calc = overrides => calculateScenario({ initial: 1_000_000, term: 12, unit: 'months', rate: 10, depositRate: 12, ...overrides });
     let result = calc({});
     close(result.beforeTax, 1_100_000); close(result.tax, 13_000); close(result.afterTax, 1_087_000);
     close(result.depositProfit, 120_000); close(result.depositTaxMax, 15_600);
@@ -76,11 +68,13 @@ export async function financialChecks(check) {
     result = calc({ rate: -10 }); close(result.afterTax, 900_000); close(result.tax, 0);
     result = calc({ initial: 0 }); close(result.afterTax, 0); close(result.tax, 0);
     result = calc({ initial: 10_000_000, rate: 30 }); close(result.tax, 402_000);
-    close(context.incomeTax(2_400_000), 312_000); close(context.incomeTax(2_400_100), 312_015);
+    close(incomeTax(2_400_000), 312_000); close(incomeTax(2_400_100), 312_015);
     result = calc({ unit: 'days', term: 365 }); close(result.beforeTax, 1_100_000);
     result = calc({ term: 6 }); close(result.beforeTax, 1_050_000);
     result = calc({ fee: 1, fundFeeEnabled: true }); close(result.beforeTax, 1_090_000);
     result = calc({ fee: 1, fundFeeEnabled: false }); close(result.beforeTax, 1_100_000);
+    result = calc({ depositCap: 'monthly', term: 2 }); close(result.depositProfit, 20_100);
+    result = calc({ depositCap: 'daily', unit: 'days', term: 2 }); close(result.depositProfit, 657.64);
     result = calc({ depositTaxEnabled: false }); close(result.depositTaxMax, 0); close(result.tax, 13_000);
   });
 }
