@@ -42,7 +42,7 @@
 
 <link rel="stylesheet" href="assets/graphite-theme.css?v=20261208">
 <script src="scripts/lazy-symbols.js?v=20261208" defer></script>
-<link rel="stylesheet" href="assets/fund-views.css?v=7">
+<link rel="stylesheet" href="assets/fund-views.css?v=8">
 </head>
 <body>
   <noscript><p class="script-notice">Калькулятор и фильтры работают в браузере с JavaScript. Если это предпросмотр файла, скачайте HTML и откройте его в Chrome или Edge.</p></noscript>
@@ -153,7 +153,7 @@ const originalFundLogos = {"TCNY":"assets/fund-tcny.svg","TMON": "assets/fund-tm
 function fundIconHtml(ticker, size) {
   var src = originalFundLogos[ticker] || comparisonFundIcons[ticker];
   if (!src) return '';
-  var px = size === 'card' ? 46 : 22;
+  var px = size === 'card' ? 42 : 22;
   return '<img class="fund-icon restored-fund-logo" src="' + src + '" width="' + px + '" height="' + px + '" alt="Логотип фонда ' + iconEscape(ticker) + '" style="width:' + px + 'px;height:' + px + 'px;object-fit:contain;flex-shrink:0;vertical-align:middle" loading="lazy" decoding="async">';
 }
 
@@ -323,7 +323,7 @@ function fundCardHtml(x) {
       <p class="desc">${x.d}</p>
       <div class="fund-yield"><span>Ориентир доходности*</span><b class="yield"><strong>${x.e}</strong><small>${x.b}</small></b></div>
       <div class="fund-hours"><span class="fund-hours-title">◷ Время операций</span>${tradingScheduleHtml(x)}</div>
-      <div class="facts"><div class="row"><span>Тип фонда</span><b>${((window.fundReference||{})[x.t]||{}).type||'Тип уточняется'}</b></div><div class="row"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row"><span>Расходы фонда</span><b>${x.feeText||(x.f===null?'Уточнить в ПДУ':x.f.toLocaleString('ru-RU')+'% в год')}</b></div><div class="row"><span>Доступность</span><b class="access ${x.k==='Только квал'?'qual':'all'}">${x.k}</b></div></div>
+      <div class="facts"><div class="row"><span>Тип фонда</span><b>${((window.fundReference||{})[x.t]||{}).type||'Тип уточняется'}</b></div><div class="row"><span>Доступность</span><b class="access ${x.k==='Только квал'?'qual':'all'}">${x.k}</b></div><div class="row"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row"><span>Расходы фонда</span><b>${x.feeText||(x.f===null?'Уточнить в ПДУ':x.f.toLocaleString('ru-RU')+'% в год')}</b></div></div>
       <details class="fund-conditions"><summary>СЧА, риски и другие условия</summary><div class="facts"><div class="row"><span>Получение денег</span><b>${exitBucket(x)}</b></div><div class="row"><span>Риск</span><b>${x.r}</b></div><div class="row"><span title="Стоимость чистых активов">СЧА</span><b>${navHtml(x.t)}</b></div></div>${exitFeeHtml(x)}</details>
       <div class="actions"><a class="calc" href="#modalBg" onclick="openCalc('${x.t}');return false">Рассчитать доход</a><button class="compare" aria-expanded="false" onclick="toggleComparison('${x.t}')">${x.p.length?'Сравнить · '+x.p.length:'Особенности'}</button></div><div class="peers" id="peers-${x.t}"></div></article>`;
 }

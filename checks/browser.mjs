@@ -175,7 +175,12 @@ export async function browserChecks(check, directory) {
           const yieldBox=card.querySelector('.fund-yield').getBoundingClientRect();
           const hoursBox=card.querySelector('.fund-hours').getBoundingClientRect();
           const factsBox=card.querySelector(':scope > .facts').getBoundingClientRect();
-          return hoursBox.top >= yieldBox.bottom - 1 && hoursBox.right <= factsBox.left && Math.abs(hoursBox.top - factsBox.top) < 1;
+          const facts = card.querySelector(':scope > .facts');
+          const cells = [...facts.children].map(cell => cell.getBoundingClientRect());
+          const sideBySide = hoursBox.right <= factsBox.left && Math.abs(hoursBox.top - factsBox.top) < 1;
+          const stacked = factsBox.top >= hoursBox.bottom - 1 && Math.abs(hoursBox.left - factsBox.left) < 1;
+          return hoursBox.top >= yieldBox.bottom - 1 && (sideBySide || stacked)
+            && cells[0].top === cells[1].top && cells[2].top === cells[3].top && cells[2].top > cells[0].top;
         }), 'Operations and expenses misplaced at '+width);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Catalogue overflows at '+width);
       }
