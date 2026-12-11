@@ -622,10 +622,10 @@ html body #fundsPage>#grid,html body #fundsPage>.ct-carousel,html body #fundsPag
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  #fundsPage .card, #fundsPage .ct-placement, #premiumPage .bcard {
+  #fundsPage .ct-placement, #premiumPage .bcard {
     transition: box-shadow 180ms ease;
   }
-  #fundsPage .card:hover, #fundsPage .ct-placement:hover, #premiumPage .bcard:hover {
+  #fundsPage .ct-placement:hover, #premiumPage .bcard:hover {
     box-shadow: 0 8px 24px rgba(0,0,0,.09);
   }
 }

@@ -147,58 +147,36 @@ export async function browserChecks(check, directory) {
       assert(await cards.count() > 0 && await cards.count() < total, 'Access filter ineffective');
       assert((await cards.locator('.access').allTextContents()).every(x => x === 'Только квал'), 'Wrong access in filtered results');
     });
-    await test('browser/catalog-views', 'Виды каталога сохраняют фильтры и доступ к расчёту', async page => {
-      await page.setViewportSize({width:1440,height:1000});
-      await page.locator('.fund-category-row').getByRole('button',{name:'Ликвидность',exact:true}).click();
+    await test('browser/catalog-views', 'Карточки каталога: фильтры, раскрытие и адаптация', async page => {
+      await page.setViewportSize({width:1920,height:1000});
+      await page.evaluate(() => localStorage.setItem('fund-view', 'list'));
+      await page.reload({waitUntil:'networkidle'});
       const cards = page.locator('#grid>.card');
-      const count = await cards.count();
-      assert(count > 0 && count < 22, 'Category filter did not narrow results');
-      await page.locator('button[data-view=list]').click();
-      assert(await page.locator('.fund-list-heading').isVisible(), 'List headings are missing');
-      for (const width of [1920, 1440, 1024, 390]) {
-        await page.setViewportSize({width,height:1000});
-        assert(await page.locator('#grid').evaluate(grid => {
-          const bounds = grid.getBoundingClientRect();
-          let previousBottom = -Infinity;
-          return [...grid.children].every(card => {
-            const row = card.getBoundingClientRect();
-            const fits = Math.abs(row.width - bounds.width) <= 1 && row.top >= previousBottom - 1;
-            previousBottom = row.bottom;
-            return fits;
-          });
-        }), 'List funds must occupy separate full-width rows at '+width);
-      }
-      await page.setViewportSize({width:1440,height:1000});
       const first = cards.first();
-      assert(await first.evaluate(card => card.offsetHeight < 150), 'Closed list row is too tall');
-      assert(!(await first.locator('.fund-list-extra').first().isVisible()), 'Secondary data visible in closed row');
+      assert(await page.locator('.fund-view-switch, .fund-list-heading').count() === 0, 'Legacy list view controls are still present');
+      assert(await page.locator('#grid').evaluate(grid=>getComputedStyle(grid).gridTemplateColumns.split(' ').length===3), 'Wide catalogue should show three cards per row');
+      await page.locator('.fund-category-row').getByRole('button',{name:'Ликвидность',exact:true}).click();
+      assert(await cards.count() > 0 && await cards.count() < 22, 'Category filter did not narrow results');
       await first.locator('.fund-conditions > summary').click();
-      assert(await first.locator('.fund-list-extra').first().isVisible(), 'Price missing from expanded details');
+      assert(await first.locator('.fund-conditions .navValue').isVisible(), 'NAV missing from expanded details');
       await first.locator('.fund-conditions > summary').click();
       await first.locator('.compare').click();
       assert(await first.locator('.peers').isVisible(), 'Comparison did not open');
       assert(await first.locator('.peers').evaluate(panel => getComputedStyle(panel).transitionDuration === '0s'), 'Comparison still animates its height');
       await first.locator('.compare').click();
-      assert(await cards.count() === count, 'Switching view reset filters');
-      await cards.first().locator('.calc').click();
-      assert(await page.locator('#modalBg').isVisible(), 'Calculation unavailable in list');
+      await first.locator('.calc').click();
+      assert(await page.locator('#modalBg').isVisible(), 'Calculation unavailable');
       await page.keyboard.press('Escape');
       await page.locator('.fund-active-filters button').first().click();
       assert(await cards.count() === 22, 'Removing a filter did not restore results');
-      await page.reload({waitUntil:'networkidle'});
-      assert(await page.locator('button[data-view=list]').getAttribute('aria-pressed') === 'true', 'List preference not retained');
-      await page.locator('button[data-view=cards]').click();
-      assert(!(await page.locator('.fund-list-heading').isVisible()), 'List headings visible in cards');
-      await page.setViewportSize({width:1920,height:1000});
-      assert(await page.locator('#grid').evaluate(grid=>getComputedStyle(grid).gridTemplateColumns.split(' ').length===3), 'Wide catalogue should show three full cards per row');
-      assert(await cards.first().evaluate(card=>{
-        const yieldBox=card.querySelector('.fund-yield').getBoundingClientRect();
-        const hoursBox=card.querySelector('.fund-hours').getBoundingClientRect();
-        return hoursBox.top >= yieldBox.bottom - 1;
-      }), 'Trading hours should appear below yield in full cards');
-
       for (const width of [1440,768,390,360]) {
         await page.setViewportSize({width,height:900});
+        assert(await first.evaluate(card=>{
+          const yieldBox=card.querySelector('.fund-yield').getBoundingClientRect();
+          const hoursBox=card.querySelector('.fund-hours').getBoundingClientRect();
+          const factsBox=card.querySelector(':scope > .facts').getBoundingClientRect();
+          return hoursBox.top >= yieldBox.bottom - 1 && hoursBox.right <= factsBox.left && Math.abs(hoursBox.top - factsBox.top) < 1;
+        }), 'Operations and expenses misplaced at '+width);
         assert(await page.evaluate(()=>document.documentElement.scrollWidth <= innerWidth+1), 'Catalogue overflows at '+width);
       }
     });
@@ -229,6 +207,8 @@ export async function browserChecks(check, directory) {
       await button.click(); await button.click();
       assert(await page.evaluate(() => document.querySelector('#peers-TMON .historyRow') === window.auditHistory), 'Reopening rebuilt comparison');
       await page.locator('#peers-TMON button').filter({ hasText: '1 месяц' }).click();
+      assert(await page.evaluate(() => document.querySelector('#peers-TMON .historyRow') === window.auditHistory), 'Period change rebuilt comparison rows');
+      assert(await page.locator('#peers-TMON button[aria-pressed="true"]').evaluate(x=>document.activeElement===x), 'Period change lost keyboard focus');
       await page.locator('#search').fill('TOFZ'); await page.locator('#search').fill('');
       assert(await page.locator('#peers-TMON').evaluate(x => x.classList.contains('open')), 'Search lost expanded comparison');
       assert(await page.locator('#peers-TMON button[aria-pressed="true"]').textContent() === '1 месяц', 'Search lost comparison period');

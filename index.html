@@ -17,7 +17,7 @@
   // Replay an early activation once the visible controls have their handlers.
   (function(){var pending=null,ready=false;document.addEventListener('click',function(event){if(!event.isTrusted)return;if(ready){pending=null;return;}var target=event.target.closest('button,a[onclick]');if(!target)return;event.preventDefault();event.stopImmediatePropagation();pending=target;},true);document.addEventListener('DOMContentLoaded',function(){ready=true;setTimeout(function(){document.documentElement.removeAttribute('data-entry-route');if(pending&&pending.isConnected)pending.click();pending=null;},0);},{once:true});})();
   </script>
-  <link rel="stylesheet" href="assets/site.css?v=20261111-placement-pairs">
+  <link rel="stylesheet" href="assets/site.css?v=20261211">
   <link rel="stylesheet" href="assets/workspace-refresh.css?v=20261210-deposit-spacing-2">
   <link id="pdsStyles" rel="stylesheet" href="assets/pds.css?v=20261208-compact-panels" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="assets/page-data-refresh.css?v=20261113">
@@ -42,7 +42,7 @@
 
 <link rel="stylesheet" href="assets/graphite-theme.css?v=20261208">
 <script src="scripts/lazy-symbols.js?v=20261208" defer></script>
-<link rel="stylesheet" href="assets/fund-views.css?v=5">
+<link rel="stylesheet" href="assets/fund-views.css?v=7">
 </head>
 <body>
   <noscript><p class="script-notice">Калькулятор и фильтры работают в браузере с JavaScript. Если это предпросмотр файла, скачайте HTML и откройте его в Chrome или Edge.</p></noscript>
@@ -168,8 +168,14 @@ function comparisonHtml(x) {
 function setComparisonPeriod(t, period) {
     comparisonPeriods[t] = period;
     const panel = document.getElementById('peers-' + t);
-    panel.innerHTML = comparisonHtml(data.find(function(x){return x.t === t;}));
-    applyQuotes(panel);
+    for (const button of panel.querySelectorAll('[data-history-period]')) {
+        const selected = button.dataset.historyPeriod === period;
+        button.setAttribute('aria-pressed', String(selected));
+        button.classList.toggle('active', selected);
+    }
+    for (const cell of panel.querySelectorAll('[data-history-ticker]')) {
+        cell.innerHTML = historyReturnHtml(cell.dataset.historyTicker, period);
+    }
 }
 function toggleComparison(t) {
     var panel = document.getElementById('peers-' + t);
@@ -177,14 +183,25 @@ function toggleComparison(t) {
         panel.innerHTML = comparisonHtml(data.find(function(x){return x.t === t;}));
         panel.dataset.loaded = 'true';
         applyQuotes(panel);
+        applyQuotes(panel);
     }
     var open = panel.classList.toggle('open');
     panel.closest('.card').querySelector('.compare').setAttribute('aria-expanded', String(open));
 }
+function historyReturnHtml(ticker, period) {
+    const history = metricsSnapshot.history[ticker];
+    const value = history?.returns[period];
+    const missing = ticker === 'TPAY' ? 'Нужны данные о выплатах' : value == null ? 'Нет истории за срок' : null;
+    if (missing) return '<b>—</b><small>' + missing + '</small>';
+    return '<a href="' + history.source + '" target="_blank" rel="noreferrer"><b class="' + (value < 0 ? 'negative' : 'positive') + '">' + (value > 0 ? '+' : '') + pct(value) + '</b><small>' + history.currency + ' · ' + dateLabel(history.asOf) + '</small></a>';
+}
 function historyHtml(x) {
     var period = comparisonPeriods[x.t] || 'y1', rows = [[x.t, 'Управляющая компания', x.f]].concat(x.p);
-    var out = '<div class="historyComparison"><div class="historyToolbar"><b>Историческая доходность</b><div>' + Object.keys(periodNames).map(function (p) { return '<button type="button" aria-pressed="' + (period === p) + '" class="' + (period === p ? 'active' : '') + '" onclick="setComparisonPeriod(\'' + x.t + '\',\'' + p + '\')">' + periodNames[p] + '</button>'; }).join('') + '</div></div><div class="historyHeader"><span>Фонд / УК</span><span>Расходы / год</span><span>Изменение за срок</span></div>';
-    out += rows.map(function (row) { var h = metricsSnapshot.history[row[0]], value = h && h.returns[period], missing = row[0] === 'TPAY' ? 'Нужны данные о выплатах' : value == null ? 'Нет истории за срок' : null, source = h ? h.source : 'https://www.tbank.ru/invest/etfs/' + row[0] + '/'; return '<div class="historyRow"><div><a href="' + source + '" target="_blank" rel="noreferrer" class="fund-identity">' + fundIconHtml(row[0], 'small') + '<b>' + row[0] + '</b></a><small>' + row[1] + '</small><small>Цена: <span data-q="' + row[0] + '">—</span></small></div><b>' + (row[2] === null ? '—' : pct(row[2])) + '</b><div>' + (missing ? '<b>—</b><small>' + missing + '</small>' : '<a href="' + h.source + '" target="_blank" rel="noreferrer"><b class="' + (value < 0 ? 'negative' : 'positive') + '">' + (value > 0 ? '+' : '') + pct(value) + '</b><small>' + h.currency + ' · ' + dateLabel(h.asOf) + '</small></a>') + '</div></div>'; }).join('');
+    var out = '<div class="historyComparison"><div class="historyToolbar"><b>Историческая доходность</b><div>' + Object.keys(periodNames).map(function (p) { return '<button type="button" data-history-period="' + p + '" aria-pressed="' + (period === p) + '" class="' + (period === p ? 'active' : '') + '" onclick="setComparisonPeriod(\'' + x.t + '\',\'' + p + '\')">' + periodNames[p] + '</button>'; }).join('') + '</div></div><div class="historyHeader"><span>Фонд / УК</span><span>Расходы / год</span><span>Изменение за срок</span></div>';
+    out += rows.map(function ([ticker, manager, fee]) {
+        const source = metricsSnapshot.history[ticker]?.source || 'https://www.tbank.ru/invest/etfs/' + ticker + '/';
+        return '<div class="historyRow"><div><a href="' + source + '" target="_blank" rel="noreferrer" class="fund-identity">' + fundIconHtml(ticker, 'small') + '<b>' + ticker + '</b></a><small>' + manager + '</small><small>Цена: <span data-q="' + ticker + '">—</span></small></div><b>' + (fee === null ? '—' : pct(fee)) + '</b><div data-history-ticker="' + ticker + '">' + historyReturnHtml(ticker, period) + '</div></div>';
+    }).join('');
     return out + '<p class="verdict">Изменение биржевой цены (MOEX) или расчётной стоимости пая (Investfunds) за выбранный срок, до НДФЛ. Выплаты пайщикам отдельно не добавлены. Расходы фонда уже отражены в стоимости пая. Источник — по ссылке у показателя. Даты и валюты указаны в строках: при их различии прямое ранжирование некорректно. Прочерк — нет полной истории. Сверка снимка: ' + dateLabel(metricsSnapshot.checkedAt) + '.</p></div>';
 }
 function updateThemeButton(){var theme=document.documentElement.dataset.theme;var toggle=document.getElementById('themeToggle');if(toggle){toggle.setAttribute('aria-checked',String(theme==='dark'));toggle.title=theme==='dark'?'Включить фирменную тему':'Включить тёмную тему';}document.querySelectorAll('[data-theme-choice]').forEach(function(button){button.setAttribute('aria-pressed',String(button.dataset.themeChoice===theme));});var select=document.getElementById('themeSelect');if(select)select.value=theme;}
@@ -307,7 +324,7 @@ function fundCardHtml(x) {
       <div class="fund-yield"><span>Ориентир доходности*</span><b class="yield"><strong>${x.e}</strong><small>${x.b}</small></b></div>
       <div class="fund-hours"><span class="fund-hours-title">◷ Время операций</span>${tradingScheduleHtml(x)}</div>
       <div class="facts"><div class="row"><span>Тип фонда</span><b>${((window.fundReference||{})[x.t]||{}).type||'Тип уточняется'}</b></div><div class="row"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row"><span>Расходы фонда</span><b>${x.feeText||(x.f===null?'Уточнить в ПДУ':x.f.toLocaleString('ru-RU')+'% в год')}</b></div><div class="row"><span>Доступность</span><b class="access ${x.k==='Только квал'?'qual':'all'}">${x.k}</b></div></div>
-      <details class="fund-conditions"><summary>СЧА, риски и другие условия</summary><div class="facts"><div class="row fund-list-extra"><span>Цена</span><b data-q="${qt}">—</b></div><div class="row fund-list-extra"><span>Доступность</span><b>${x.k}</b></div><div class="row"><span>Получение денег</span><b>${exitBucket(x)}</b></div><div class="row"><span>Риск</span><b>${x.r}</b></div><div class="row"><span title="Стоимость чистых активов">СЧА</span><b>${navHtml(x.t)}</b></div></div>${exitFeeHtml(x)}</details>
+      <details class="fund-conditions"><summary>СЧА, риски и другие условия</summary><div class="facts"><div class="row"><span>Получение денег</span><b>${exitBucket(x)}</b></div><div class="row"><span>Риск</span><b>${x.r}</b></div><div class="row"><span title="Стоимость чистых активов">СЧА</span><b>${navHtml(x.t)}</b></div></div>${exitFeeHtml(x)}</details>
       <div class="actions"><a class="calc" href="#modalBg" onclick="openCalc('${x.t}');return false">Рассчитать доход</a><button class="compare" aria-expanded="false" onclick="toggleComparison('${x.t}')">${x.p.length?'Сравнить · '+x.p.length:'Особенности'}</button></div><div class="peers" id="peers-${x.t}"></div></article>`;
 }
 
@@ -383,6 +400,14 @@ function applyQuotes(root = document) { root.querySelectorAll('[data-q]').forEac
     var text = v.toLocaleString('ru-RU', { maximumFractionDigits: 3 }) + ' ₽';
     if (el.textContent !== text) el.textContent = text;
 } }); }
+let quoteFrame = null;
+function scheduleQuoteUpdate() {
+    if (quoteFrame !== null) return;
+    quoteFrame = requestAnimationFrame(() => {
+        quoteFrame = null;
+        applyQuotes();
+    });
+}
 let quotesInFlight=false;
 function snapshotStatus(){
  const value=refreshedFundSnapshot?.updatedAt,date=value?new Date(value):null;
@@ -397,7 +422,7 @@ async function load(){
    while(next<tickers.length){const t=tickers[next++];
     try{const u='https://iss.moex.com/iss/engines/stock/markets/shares'+(t==='TCNY'?'/boards/TQBR':'')+'/securities/'+t+'.json?iss.meta=off&iss.only=marketdata&marketdata.columns=SECID,LAST,MARKETPRICE';
      const response=await fetch(u,{signal:AbortSignal.timeout(8000)});if(!response.ok)continue;const j=await response.json(),r=j.marketdata?.data?.[0],value=Number(r&&(r[1]||r[2]));
-     if(Number.isFinite(value)&&value>0){quotes[t]=value;received++;applyQuotes();}
+     if(Number.isFinite(value)&&value>0){quotes[t]=value;received++;scheduleQuoteUpdate();}
     }catch{ /* Keep the last published value when this quote is unavailable. */ }
    }
   }));
@@ -717,7 +742,7 @@ window.setLoanPayoutMode=function(mode){if(!['monthly','maturity'].includes(mode
  window.addEventListener('hashchange',function(){var name=location.hash.slice(1);if(name==='mission')return window.showProductPage('funds');if(['funds','taccount','spk','investloan','deposit','model','premium','premium-sber'].includes(name)||name.indexOf('smart-')===0)window.showProductPage(name)});
 })();
 </script>
-<script src="scripts/nszh.js?v=20261113-page-refresh"></script><script src="scripts/nszh-rentier.js?v=20261113-page-refresh"></script><script src="scripts/catalog-tools.js?v=20261210-taccount"></script><script src="scripts/fund-views.js?v=1"></script><script src="scripts/investloan-payout.js?v=20261020-release-3"></script>
+<script src="scripts/nszh.js?v=20261113-page-refresh"></script><script src="scripts/nszh-rentier.js?v=20261113-page-refresh"></script><script src="scripts/catalog-tools.js?v=20261210-taccount"></script><script src="scripts/fund-views.js?v=7"></script><script src="scripts/investloan-payout.js?v=20261020-release-3"></script>
 
 <script type="module" src="scripts/pds.mjs?v=20261208-compact-panels"></script>
 <script type="module" src="scripts/deposit-comparisons.mjs?v=20261208"></script>

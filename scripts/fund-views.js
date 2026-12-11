@@ -4,20 +4,7 @@
   const workspace = document.createElement('div');
   workspace.className = 'fund-workspace';
   grid.before(workspace);
-  const heading = document.createElement('div');
-  heading.className = 'fund-list-heading';
-  heading.innerHTML = '<span>Фонд</span><span>Ориентир доходности</span><span>Время операций, МСК</span><span>Тип и расходы</span><span>Расчёт</span>';
-  const listings = document.createElement('div');
-  listings.className = 'fund-listings';
-  listings.append(heading, grid);
-  workspace.append(listings);
-
-  const switcher = document.createElement('div');
-  switcher.className = 'fund-view-switch';
-  switcher.setAttribute('role', 'group');
-  switcher.setAttribute('aria-label', 'Вид каталога');
-  switcher.innerHTML = '<button type="button" data-view="cards">▦ Карточки</button><button type="button" data-view="list">☰ Список</button>';
-  toolbar.append(switcher);
+  workspace.append(grid);
 
   const categories = document.createElement('div');
   categories.className = 'fund-category-row';
@@ -68,23 +55,10 @@
     }
   }
 
-  let view = 'cards';
-  try { if (localStorage.getItem('fund-view') === 'list') view = 'list'; } catch {}
-  function setView(next) {
-    workspace.dataset.view = next;
-    for (const button of switcher.children) button.setAttribute('aria-pressed', String(button.dataset.view === next));
-    try { localStorage.setItem('fund-view', next); } catch {}
-  }
-  switcher.addEventListener('click', event => {
-    const button = event.target.closest('[data-view]');
-    if (button) setView(button.dataset.view);
-  });
   const afterRender = window.catalogAfterRender;
   window.catalogAfterRender = () => {
     afterRender();
     updateFilters();
-    heading.hidden = !grid.children.length;
   };
   updateFilters();
-  setView(view);
 })();

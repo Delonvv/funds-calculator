@@ -1,113 +1,89 @@
-#fundsPage .fund-view-switch{display:inline-flex;border:1px solid var(--muted);border-radius:11px;background:var(--panel);padding:3px;gap:3px}
-#fundsPage .fund-view-switch button{min-height:36px;font-weight:700}
-#fundsPage .fund-view-switch button[aria-pressed=true]{background:var(--white);color:var(--bg);border-color:var(--white)}
 #fundsPage #ctFilterToggle{border:1px solid #ae803c;background:color-mix(in srgb,var(--panel) 85%,var(--y));font-weight:700}
-.fund-workspace[data-view=list]{display:block}
-.fund-listings{min-width:0}
-#fundsPage .fund-workspace[data-view=list] #grid>.card{padding:16px;min-width:0}
-#fundsPage .fund-workspace[data-view=list] #grid .top,#fundsPage .fund-workspace[data-view=list] #grid .desc,#fundsPage .fund-workspace[data-view=list] #grid .fund-hours{min-height:0}
-#fundsPage .fund-workspace[data-view=list] #grid .fund-hours{padding:8px}
-#fundsPage .fund-workspace[data-view=list] #grid .facts>.row{padding-block:5px}
-#fundsPage .fund-workspace[data-view=list] #grid .actions{display:flex;flex-wrap:wrap;gap:8px}
-/* The shared catalogue grid forces responsive columns. List rows use their own flow. */
-#fundsPage .fund-workspace[data-view=list] #grid{display:flex;flex-direction:column;align-items:stretch;gap:0}
-#fundsPage .fund-workspace[data-view=list] #grid>.card{width:100%;margin-inline:0}
-@media(min-width:1000px){
-  .fund-workspace[data-view=list] .fund-list-heading,#fundsPage .fund-workspace[data-view=list] #grid>.card{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,.75fr);gap:8px 14px;align-items:start}
-  .fund-list-heading{padding:10px 16px;background:var(--soft);border-radius:10px;font-weight:700}
-  #fundsPage .fund-workspace[data-view=list] #grid>.card{border-radius:0;border-width:0 0 1px}
-  .fund-workspace[data-view=list] .card>.desc{display:none}
-  .fund-workspace[data-view=list] .card>.ct-star{position:static;grid-column:1;grid-row:2;justify-self:start}
-  .fund-workspace[data-view=list] .card>.top{grid-column:1;grid-row:1;flex-wrap:wrap}
-  .fund-workspace[data-view=list] .card>.fund-yield{grid-column:2;grid-row:1;margin:0}
-  .fund-workspace[data-view=list] .card>.fund-hours{grid-column:3;grid-row:1;margin:0}
-  .fund-workspace[data-view=list] .card>.facts{grid-column:4;grid-row:1;margin:0}
-  .fund-workspace[data-view=list] .card>.actions{grid-column:5;grid-row:1;margin:0}
-  .fund-workspace[data-view=list] .card>.fund-conditions{grid-column:2/-1;grid-row:2;margin:0}
-  .fund-workspace[data-view=list] .card>.peers{grid-column:1/-1;margin:0}
-}
+.fund-workspace{min-width:0}
 #fundsPage .fund-category-row,#fundsPage .fund-active-filters{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}
 #fundsPage .fund-active-filters:empty{display:none}
 #fundsPage .fund-category-row button,#fundsPage .fund-active-filters button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);cursor:pointer;padding:5px 10px}
 #fundsPage .fund-category-row button[aria-pressed=true],#fundsPage .fund-active-filters button{background:color-mix(in srgb,var(--panel) 76%,var(--y));border-color:#ae803c}
-#fundsPage .fund-view-switch button:focus-visible,#fundsPage .fund-category-row button:focus-visible{outline:2px solid #ae803c;outline-offset:2px}
+#fundsPage .fund-category-row button:focus-visible{outline:2px solid #ae803c;outline-offset:2px}
 
-#fundsPage .fund-view-switch button{border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--white);cursor:pointer;padding:7px 12px}
-.fund-workspace:not([data-view=list]) .fund-list-heading{display:none}
-@media(max-width:999px){.fund-list-heading{display:none}}
-/* Restore the original stacked card layout and override the shared auto-fit grid. */
-#fundsPage .fund-workspace[data-view=cards] #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+#fundsPage .fund-workspace #grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:1050px){
-  #fundsPage .fund-workspace[data-view=cards] #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #fundsPage .fund-workspace #grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 @media(max-width:650px){
-  #fundsPage .fund-workspace[data-view=cards] #grid{grid-template-columns:minmax(0,1fr)!important}
-}
-
-#fundsPage .fund-list-extra{display:none}
-#fundsPage .fund-workspace[data-view=list] .fund-list-extra{display:flex}
-#fundsPage .fund-workspace[data-view=list] #grid>.card{padding:10px 16px}
-#fundsPage .fund-workspace[data-view=list] #grid .card>.desc,
-#fundsPage .fund-workspace[data-view=list] .card>.facts>.row:nth-child(even),
-#fundsPage .fund-workspace[data-view=list] .fund-yield>span,
-#fundsPage .fund-workspace[data-view=list] .fund-hours-title{display:none}
-#fundsPage .fund-workspace[data-view=list] #grid .card>.top{min-height:0;margin:0;padding-right:24px;grid-template-columns:32px minmax(0,1fr)}
-#fundsPage .fund-workspace[data-view=list] .top .ticker{grid-column:2;justify-self:start;padding:1px 5px}
-#fundsPage .fund-workspace[data-view=list] .top .fund-icon-link,
-#fundsPage .fund-workspace[data-view=list] .top .fund-icon{width:32px!important;height:32px!important}
-#fundsPage .fund-workspace[data-view=list] .card h2{font-size:16px}
-#fundsPage .fund-workspace[data-view=list] .card>.fund-yield{min-height:0;padding:0;border:0}
-#fundsPage .fund-workspace[data-view=list] .fund-yield strong{font-size:21px}
-#fundsPage .fund-workspace[data-view=list] #grid .fund-hours{min-height:0;padding:0;border:0;background:transparent}
-#fundsPage .fund-workspace[data-view=list] .card>.facts>.row{padding-block:3px}
-#fundsPage .fund-workspace[data-view=list] .fund-conditions>summary{padding:4px 0}
-#fundsPage .fund-workspace[data-view=list] #grid .card>.actions{margin:0;gap:4px}
-#fundsPage .fund-workspace[data-view=list] .actions a,
-#fundsPage .fund-workspace[data-view=list] .actions button{min-height:30px;padding:4px 7px}
-#fundsPage .fund-workspace[data-view=list] .card>.peers,
-#fundsPage .fund-workspace[data-view=list] details::details-content{
-  transition:none;animation:none;interpolate-size:numeric-only;
-}
-#fundsPage .fund-workspace[data-view=list] .card>.peers.open{height:auto;opacity:1}
-@media(min-width:1000px){
-  #fundsPage .fund-workspace[data-view=list] .card>.ct-star{position:absolute;grid-area:auto;top:8px;right:auto;left:8px}
-  #fundsPage .fund-workspace[data-view=list] #grid .card>.top{padding:0 0 0 30px;row-gap:3px}
-  #fundsPage .fund-workspace[data-view=list] .card>.fund-conditions{grid-column:1/-1}
-  #fundsPage .fund-workspace[data-view=list] .card>.fund-conditions>summary{width:max-content;max-width:100%}
-  #fundsPage .fund-workspace[data-view=list] #grid .card>.peers{margin:0}
+  #fundsPage .fund-workspace #grid{grid-template-columns:minmax(0,1fr)!important}
 }
 
 header .product-nav .product-tab:focus-visible,
 header .product-nav .smart-sales-trigger:focus-visible{
   background:color-mix(in srgb,var(--panel) 76%,var(--y));
 }
-@media(hover:hover) and (pointer:fine){
-  header .product-nav .product-tab:hover,
-  header .product-nav .smart-sales-trigger:hover{
-    background:color-mix(in srgb,var(--panel) 76%,var(--y));
-    color:var(--white);border-radius:8px;
-  }
-  #fundsPage .fund-workspace[data-view=cards] #grid>.card:hover{
-    border-color:color-mix(in srgb,var(--line) 45%,var(--y));
-    background-color:color-mix(in srgb,var(--panel) 96%,var(--y));
-  }
-}
-@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
-  #fundsPage .fund-workspace[data-view=cards] #grid>.card:hover::after{
-    content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-    background:linear-gradient(112deg,transparent 37%,color-mix(in srgb,var(--y) 15%,transparent) 50%,transparent 63%) 100% 0 / 220% 100% no-repeat;
-    animation:fund-card-glint 600ms ease-out both;
-  }
-  @keyframes fund-card-glint{
-    from{background-position:100% 0;opacity:.65}
-    to{background-position:0 0;opacity:0}
-  }
-}
-
-#fundsPage .fund-workspace[data-view=cards] .card > .desc{
+#fundsPage .fund-workspace .card > .desc{
   min-height:2lh;
   margin-bottom:8px;
 }
 @media(max-width:650px){
-  #fundsPage .fund-workspace[data-view=cards] .card > .desc{min-height:0}
+  #fundsPage .fund-workspace .card > .desc{min-height:0}
+}
+
+
+#fundsPage #grid .card > .peers,
+#fundsPage #grid .fund-conditions::details-content,
+#fundsPage #grid .exit-fees::details-content {
+  interpolate-size: numeric-only;
+  transition: none;
+  animation: none;
+}
+#fundsPage #grid .card > .peers.open {
+  height: auto;
+  opacity: 1;
+}
+
+#fundsPage .fund-workspace #grid > .card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  column-gap: 12px;
+}
+#fundsPage .fund-workspace #grid > .card > :not(.fund-hours, .facts) {
+  grid-column: 1 / -1;
+}
+#fundsPage .fund-workspace #grid .fund-hours {
+  min-height: 0;
+  align-self: start;
+  margin: 0;
+  padding: 9px;
+  overflow-wrap: anywhere;
+}
+#fundsPage .fund-workspace #grid .fund-hours-title {
+  font-size: 14px;
+}
+#fundsPage .fund-workspace #grid .fund-hours .trading-schedule {
+  font-size: 13px;
+}
+#fundsPage .fund-workspace #grid .fund-hours .trading-schedule small {
+  font-size: 12px;
+}
+#fundsPage .fund-workspace #grid .card > .facts {
+  align-self: start;
+  margin: 0;
+}
+#fundsPage .fund-workspace #grid .card > .facts > .row {
+  display: block;
+  font-size: 13px;
+  padding: 4px 0;
+  overflow-wrap: anywhere;
+}
+#fundsPage .fund-workspace #grid .card > .facts > .row > b {
+  display: block;
+  font-size: 13px;
+  max-width: none;
+  width: fit-content;
+  margin-top: 2px;
+  text-align: left;
+}
+#fundsPage .fund-workspace #grid .card > .facts .access {
+  font-size: 12px;
+}
+#fundsPage .fund-workspace #grid .card > .fund-yield {
+  min-height: 78px;
 }
