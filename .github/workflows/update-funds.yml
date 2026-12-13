@@ -3,7 +3,7 @@ name: Daily funds, RUSFAR and placements update
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 9,13,18 * * *"
+    - cron: "0 7,9,13,18 * * *"
       timezone: "Europe/Moscow"
     
 permissions:
