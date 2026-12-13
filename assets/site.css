@@ -779,3 +779,33 @@ html body #fundsPage>#grid,html body #fundsPage>.ct-carousel,html body #fundsPag
 
 /* Keep scenario returns readable without changing other result values. */
 #spkPage #spkEffective,#spkPage #spkDepositEffective{font-size:15px;line-height:1.3}
+
+/* Product backdrops. Keep the relief near the edges regardless of form height. */
+#nszhPage { --left-y: 170px; --right-y: 530px; --pearl: 95% 120px; --glow: #ffd5c099; }
+#taccountPage { --left-y: 520px; --right-y: 110px; --pearl: 4% 300px; --glow: #ffe59999; }
+#investloanPage { --left-y: 310px; --right-y: 640px; --pearl: 93% 215px; --glow: #efc79180; }
+#pdsPage { --left-y: 650px; --right-y: 320px; --pearl: 6% 145px; --glow: #cedfd599; }
+
+:root:root :is(#nszhPage, #taccountPage, #investloanPage, #pdsPage)::before {
+  --rim: #fffdf6;
+  --shade: #d7bfa766;
+  --light: #fffdf8e6;
+  --relief: var(--light), var(--shade) 98%, var(--rim) 99%, transparent 100%;
+  background:
+    linear-gradient(var(--bg), transparent 105px, transparent 70%, var(--bg)),
+    radial-gradient(circle clamp(36px, 5vw, 88px) at var(--pearl), var(--relief)),
+    radial-gradient(circle min(16vw, 285px) at -4% var(--left-y), var(--relief)),
+    radial-gradient(circle min(20vw, 315px) at 107% var(--right-y), var(--relief)),
+    radial-gradient(ellipse 42% 370px at 100% var(--right-y), var(--glow), transparent),
+    radial-gradient(ellipse 36% 320px at 0 var(--left-y), var(--glow), transparent),
+    linear-gradient(var(--veil), var(--veil)),
+    url('products-calm-background-20261014.webp') center top / cover no-repeat;
+  --veil: #fffaf577;
+}
+:root[data-theme=dark] :is(#nszhPage, #taccountPage, #investloanPage, #pdsPage)::before {
+  --veil: #16191feb;
+  --rim: #ffffff20;
+  --light: #ffffff0d;
+  --shade: #0002;
+  --glow: #c1a17a22;
+}
