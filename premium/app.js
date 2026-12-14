@@ -45,7 +45,7 @@
       <b>${summary}</b>
       ${labels.length ? `<small class="premium-periods">${labels.join(' · ')}</small>` : ''}
       ${detail ? `<small>${shared ? 'Общий лимит указан под названием пакета.' : detail}</small>` : ''}
-      ${row === 8 && source?.url ? `<a class="proof-link" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">Источник Fast Track</a>` : ''}
+      ${row === 8 && source?.url ? `<a class="proof-link" href="${safe(source.url)}" target="_blank" rel="noopener noreferrer">${source.status === 'unverified' || source.basis === 'uploaded-report' ? 'Страница банка' : 'Источник Fast Track'}</a>` : ''}
     </td>`;
   }
 
