@@ -493,7 +493,7 @@ export async function browserChecks(check, directory) {
       }
       await fillAmount(page, '#nszhAmount', '500000');
       await page.locator('#nszhExitTerm').selectOption('5');
-      close(await number(page, '#nszhMaturity'), 987500, 0);
+      close(await number(page, '#nszhMaturity'), 1_000_000, 0);
       const config = await json('nszh-config.json');
       assert(config.surrenderSource.asOf === '2026-11-03' && config.surrenderSource.page === 2, 'Missing PDF source');
     });

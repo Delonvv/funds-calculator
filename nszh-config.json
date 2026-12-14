@@ -1,67 +1,67 @@
 {
-  "asOf": "2026-10-01",
+  "asOf": "2026-12-14",
   "terms": [
     {
       "months": 2,
-      "annualRate": 13.2
+      "annualRate": 13.4
     },
     {
       "months": 3,
-      "annualRate": 13.2
+      "annualRate": 13.4
     },
     {
       "months": 6,
-      "annualRate": 12.8
+      "annualRate": 13.3
     },
     {
       "months": 12,
       "annualRate": 14.5,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 24,
       "annualRate": 16,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 36,
       "annualRate": 16.9,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 48,
       "annualRate": 15.2,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 60,
-      "annualRate": 19.5,
-      "asOf": "2026-11-03"
+      "annualRate": 20,
+      "asOf": "2026-12-14"
     },
     {
       "months": 72,
       "annualRate": 20.5,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 84,
-      "annualRate": 20.5,
-      "asOf": "2026-11-03"
+      "annualRate": 21,
+      "asOf": "2026-12-14"
     },
     {
       "months": 96,
       "annualRate": 22,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 108,
       "annualRate": 23.5,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     },
     {
       "months": 120,
       "annualRate": 25,
-      "asOf": "2026-11-03"
+      "asOf": "2026-12-14"
     }
   ],
   "surrender": {
@@ -141,7 +141,7 @@
       257
     ]
   },
-  "annualRatesSource": "Таблица ставок НСЖ, предоставленная владельцем сайта 03.11.2026",
+  "annualRatesSource": "Таблица ставок НСЖ, предоставленная владельцем сайта 14.12.2026",
   "surrenderSource": {
     "fileName": "нсж13.pdf",
     "page": 2,
