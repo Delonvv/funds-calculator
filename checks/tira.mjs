@@ -34,12 +34,13 @@ export async function tiraBrowserChecks(test){
   await p.locator('[data-catalog-mode="favorites"]').click();assert(await p.locator('[data-fund-ticker="TMON"]').isVisible(),'Unrelated favorite removed');assert(await p.locator('#ctFavoriteCount').innerText()==='2','Phantom favorite counted');
   assert(JSON.stringify(await p.evaluate(()=>JSON.parse(localStorage.getItem('funds-favorites-v1'))))===JSON.stringify(['fund:TMON','product:taccount']),'Favorite migration removed unrelated entries');
  });
- await test('browser/taccount-one-month','Т-Счёт: только 1 месяц, 13,3%, перенос из подбора и верный доход',async p=>{
+ await test('browser/taccount-terms','Т-Счёт: 2 и 3 месяца, 13,3%, перенос из подбора и верный доход',async p=>{
   await p.evaluate(()=>showProductPage('taccount'));await p.evaluate(()=>productRatesReady);
-  assert(await p.locator('#taccTerm option').count()===1,'Obsolete terms remain');assert(await p.locator('#taccTerm').inputValue()==='months:1','Wrong default term');close(Number(await p.locator('#taccRate').inputValue()),13.3);
-  await p.locator('#taccAmount').fill('1000000');const before=Number((await p.locator('#taccProductBefore').innerText()).replace(/[^\d,.-]/g,'').replace(',','.'));close(before,1011083.3333333334,1);
-  close(Number(await p.locator('#taccDepositRate').inputValue()),12);
+  assert(await p.locator('#taccTerm option').count()===2,'Obsolete terms remain');assert(await p.locator('#taccTerm').inputValue()==='months:2','Wrong default term');close(Number(await p.locator('#taccRate').inputValue()),13.3);
+  await p.locator('#taccAmount').fill('1000000');const before=Number((await p.locator('#taccProductBefore').innerText()).replace(/[^\d,.-]/g,'').replace(',','.'));close(before,1022166.6666666666,1);
+  close(Number(await p.locator('#taccDepositRate').inputValue()),12.3);
+  await p.locator('#taccTerm').selectOption('months:3');close(Number(await p.locator('#taccRate').inputValue()),13.3);close(Number((await p.locator('#taccProductBefore').innerText()).replace(/[^0-9,.-]/g,'').replace(',','.')),1033250,1);
   await p.evaluate(()=>showProductPage('funds'));await p.locator('#ctPayoutToggle').click();await p.locator('#ctType').selectOption('products');await p.locator('#ctFrequency').selectOption('maturity');await p.locator('#ctApply').click();
-  const card=p.locator('#ctRail .ct-product').filter({hasText:'Т‑Счёт'});assert(await card.locator('option').count()===1,'Obsolete selection offers remain');assert((await card.innerText()).includes('13,3'),'Wrong selection rate');await card.locator('.ct-open-product').click();assert(await p.locator('#taccTerm').inputValue()==='months:1','Selection transfer changed term');close(Number(await p.locator('#taccRate').inputValue()),13.3);
+  const card=p.locator('#ctRail .ct-product').filter({hasText:'Т‑Счёт'});assert(await card.locator('option').count()===2,'Obsolete selection offers remain');assert((await card.innerText()).includes('13,3'),'Wrong selection rate');await card.locator('.ct-open-product').click();assert(await p.locator('#taccTerm').inputValue()==='months:2','Selection transfer changed term');close(Number(await p.locator('#taccRate').inputValue()),13.3);
  });
 }
