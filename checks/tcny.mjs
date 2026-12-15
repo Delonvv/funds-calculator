@@ -69,6 +69,7 @@ export async function tcnyBrowserChecks(test){
     await card.locator('.calc').click();
     assert((await page.locator('#rateNote').textContent()).includes('CNY/RUB'),'No currency explanation');
     assert(await page.locator('#rate').inputValue()==='0','Invented expected rate');
+    await page.locator('[data-calc-months="1"]').click();
     await page.locator('#rate').fill('10');await page.locator('#initial').fill('120000');
     const profit=await page.locator('#calcTableBody tr').nth(2).locator('td').first().textContent();assert(Number(profit.replace(/[^0-9]/g,''))===870,'Wrong ruble scenario result');
     await page.keyboard.press('Escape');
