@@ -33,7 +33,7 @@ export async function depositBrowserChecks(test){
   assert(await p.locator('[data-page="pds"]').evaluate(e=>e.nextElementSibling?.dataset.page==='deposit'),'Deposit is not immediately after PDS');
   await p.locator('[data-page="deposit"]').click();assert(await p.locator('#depositPage').isVisible(),'Deposit page not opened');
   const read=async id=>Number((await p.locator('#deposit'+id).textContent()).replace(/[^\d,.-]/g,'').replace(',','.'));
-  assert(await p.locator('#depositAnnualRate').inputValue()==='11.5','Default tariff not applied');await p.locator('#depositAnnualRate').fill('14');
+  assert(await p.locator('#depositAnnualRate').inputValue()==='13.5','Default tariff not applied');await p.locator('#depositAnnualRate').fill('14');
   close(await read('Profit'),149342,1);
   await p.locator('#depositScheduleTitle').click();close(await read('Total'),1149342,1);
   assert(!(await p.locator('#depositTopupHeading').isVisible()),'Topup column shown when disabled');
