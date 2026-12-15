@@ -1,5 +1,5 @@
 import {projectDeposit} from './deposit-model.mjs?v=20261208';
-import {depositTariff} from './deposit-rates.mjs?v=20261208';
+import {depositTariff} from './deposit-rates.mjs?v=20261215';
 import {subscribeDepositTariffs} from './deposit-tariff-store.mjs?v=20261208';
 const nav=document.querySelector('.product-nav'),tab=document.createElement('button');
 tab.type='button';tab.className='product-tab';tab.dataset.page='deposit';tab.textContent='Вклад';
@@ -73,7 +73,7 @@ function applyTariff(){
  const date=tariffConfig?.receivedAt?.split('-').reverse().join('.');
  const origin=date?'Таблица ставок · '+date+'. ':'';
  if(manualRate){rateNote.textContent='Ставка введена вручную.'+(match.rate!==null?' По таблице — '+match.rate.toLocaleString('ru-RU')+'% годовых.':'');return;}
- if(match.rate!==null){q('AnnualRate').value=match.rate;rateNote.textContent=origin+'Ставку можно изменить вручную.';return;}
+ if(match.rate!==null){q('AnnualRate').value=match.rate;rateNote.textContent=origin+(match.monthlyPayout?'Ставка для ежемесячной выплаты процентов. ':'')+'Ставку можно изменить вручную.';return;}
  q('AnnualRate').value='';
  const messages={missing:tariffLoading?'Загружаем таблицу ставок…':'Таблицу ставок загрузить не удалось. Укажите ставку вручную.',days:'Для срока в днях ставка в таблице не указана. Укажите её вручную.',term:'В таблице есть сроки от 1 до 24 месяцев. Для другого срока укажите ставку вручную.',unavailable:'Для пополняемого вклада на 1 месяц ставка не указана. Выберите другой срок или задайте ставку вручную для своего сценария.'};
  rateNote.textContent=messages[match.reason];

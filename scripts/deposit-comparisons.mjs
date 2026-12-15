@@ -1,4 +1,4 @@
-import {depositTariff} from './deposit-rates.mjs?v=20261208';
+import {depositTariff} from './deposit-rates.mjs?v=20261215';
 import {subscribeDepositTariffs} from './deposit-tariff-store.mjs?v=20261208';
 const entries=new Map();let config=null,loading=true,refreshing=false;
 for(const id of ['depositRate','taccDepositRate','loanDepositRate','spkDepositRate']){
@@ -15,7 +15,7 @@ window.depositBankRates={
   const key=unit+':'+term;if(entry.key!==null&&key!==entry.key)entry.manual=false;entry.key=key;
   const match=depositTariff(config,{term,unit});
   if(entry.manual){entry.note.textContent='Ставка введена вручную.';return;}
-  if(match.rate!==null){entry.field.value=match.rate;entry.note.textContent='По таблице · '+config.receivedAt.split('-').reverse().join('.')+' · без пополнения. Можно изменить.';return;}
+  if(match.rate!==null){entry.field.value=match.rate;entry.note.textContent='По таблице · '+config.receivedAt.split('-').reverse().join('.')+' · без пополнения'+(match.monthlyPayout?', проценты ежемесячно':'')+'. Можно изменить.';return;}
   // Preserve the existing editable scenario outside confirmed tariff terms.
   // Never label that scenario as a bank offer or convert days into tariff months.
   const reason=loading?'Таблица ставок загружается.':unit==='days'?'Для срока в днях тарифа нет.':config?'В таблице есть сроки от 1 до 24 месяцев.':'Таблица ставок недоступна.';

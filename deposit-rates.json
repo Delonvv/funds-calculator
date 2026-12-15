@@ -3,15 +3,19 @@
   "currency": "RUB",
   "basis": "nominal-annual-percent",
   "provenance": "user-provided-tariff-table",
-  "receivedAt": "2026-12-08",
+  "receivedAt": "2026-12-15",
   "effectiveFrom": null,
+  "monthlyPayoutNonReplenishableFromMonths": 4,
   "referenceUrl": "https://www.tbank.ru/savings/deposit/kalkulyator-vkladov/",
   "rows": [
     {"fromMonths": 1, "toMonths": 1, "nonReplenishable": 12, "replenishable": null},
     {"fromMonths": 2, "toMonths": 3, "nonReplenishable": 12.3, "replenishable": 9},
-    {"fromMonths": 4, "toMonths": 4, "nonReplenishable": 12, "replenishable": 9},
-    {"fromMonths": 5, "toMonths": 6, "nonReplenishable": 12, "replenishable": 9},
-    {"fromMonths": 7, "toMonths": 12, "nonReplenishable": 11.5, "replenishable": 8},
-    {"fromMonths": 13, "toMonths": 24, "nonReplenishable": 11.5, "replenishable": 7}
+    {"fromMonths": 4, "toMonths": 5, "nonReplenishable": 12.5, "replenishable": 9},
+    {"fromMonths": 6, "toMonths": 6, "nonReplenishable": 12.8, "replenishable": 9},
+    {"fromMonths": 7, "toMonths": 11, "nonReplenishable": 12.8, "replenishable": 8},
+    {"fromMonths": 12, "toMonths": 12, "nonReplenishable": 13.5, "replenishable": 8},
+    {"fromMonths": 13, "toMonths": 17, "nonReplenishable": 13.5, "replenishable": 7},
+    {"fromMonths": 18, "toMonths": 23, "nonReplenishable": 14, "replenishable": 7},
+    {"fromMonths": 24, "toMonths": 24, "nonReplenishable": 14.3, "replenishable": 7}
   ]
 }

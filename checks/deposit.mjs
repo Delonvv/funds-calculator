@@ -33,7 +33,7 @@ export async function depositBrowserChecks(test){
   assert(await p.locator('[data-page="pds"]').evaluate(e=>e.nextElementSibling?.dataset.page==='deposit'),'Deposit is not immediately after PDS');
   await p.locator('[data-page="deposit"]').click();assert(await p.locator('#depositPage').isVisible(),'Deposit page not opened');
   const read=async id=>Number((await p.locator('#deposit'+id).textContent()).replace(/[^\d,.-]/g,'').replace(',','.'));
-  assert(await p.locator('#depositAnnualRate').inputValue()==='11.5','Default tariff not applied');await p.locator('#depositAnnualRate').fill('14');
+  assert(await p.locator('#depositAnnualRate').inputValue()==='13.5','Default tariff not applied');await p.locator('#depositAnnualRate').fill('14');
   close(await read('Profit'),149342,1);
   await p.locator('#depositScheduleTitle').click();close(await read('Total'),1149342,1);
   assert(!(await p.locator('#depositTopupHeading').isVisible()),'Topup column shown when disabled');
@@ -87,6 +87,6 @@ export async function depositBrowserChecks(test){
   const card=p.locator('[data-fund-ticker="TMON"]');assert(await card.locator('.fund-hours').isVisible(),'Trading hours hidden');
   assert((await card.locator(':scope>.facts').innerText()).includes('Тип фонда'),'Fund type missing');assert(!(await card.locator(':scope>.facts').innerText()).includes('Получение денег'),'Settlement still in main summary');
   await card.locator('.fund-conditions>summary').click();await card.locator('.fund-conditions').getByText('Продажа · Т+1',{exact:true}).waitFor();assert(await card.locator('.navValue').isVisible(),'NAV lost');
-  await card.locator('.calc').click();await p.locator('[data-calc-months="6"]').click();assert(await p.locator('#term').inputValue()==='6','Quick term not applied');await p.selectOption('#calcFundSelect','TCNY');assert(await p.locator('#term').inputValue()==='6','Fund switch reset term');assert(await p.locator('#rate').inputValue()==='0','Invented TCNY rate');await p.selectOption('#calcDepositCap','monthly');const net=Number((await p.locator('#calcSummaryDeposit').innerText()).replace(/[^\d,.-]/g,'').replace(',','.'));close(net,500000*(Math.pow(1.01,6)-1)*.87,1);await p.keyboard.press('Escape');
+  await card.locator('.calc').click();await p.locator('[data-calc-months="6"]').click();assert(await p.locator('#term').inputValue()==='6','Quick term not applied');await p.selectOption('#calcFundSelect','TCNY');assert(await p.locator('#term').inputValue()==='6','Fund switch reset term');assert(await p.locator('#rate').inputValue()==='0','Invented TCNY rate');await p.selectOption('#calcDepositCap','monthly');const net=Number((await p.locator('#calcSummaryDeposit').innerText()).replace(/[^\d,.-]/g,'').replace(',','.'));close(net,500000*(Math.pow(1+0.128/12,6)-1)*.87,1);await p.keyboard.press('Escape');
  });
 }

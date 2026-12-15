@@ -16,5 +16,5 @@ export function depositTariff(config,{term,unit='months',replenishable=false}){
  if(!Number.isInteger(term)||term<1||term>24)return {rate:null,reason:'term'};
  const row=config.rows.find(row=>term>=row.fromMonths&&term<=row.toMonths);
  const rate=row[replenishable?'replenishable':'nonReplenishable'];
- return {rate,reason:rate===null?'unavailable':null};
+ return {rate,reason:rate===null?'unavailable':null,monthlyPayout:!replenishable&&term>=config.monthlyPayoutNonReplenishableFromMonths};
 }
