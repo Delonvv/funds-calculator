@@ -1,19 +1,21 @@
 {
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-16",
   "deposit": {
     "defaultRate": 12
   },
   "tAccount": {
-    "defaultRate": 13.3,
+    "defaultRate": 14,
     "rates": {
-      "days": {},
+      "days": {
+        "21": 14
+      },
       "months": {
-        "2": 13.3,
-        "3": 13.3
+        "3": 14,
+        "5": 14.5
       }
     },
-    "source": "Т-Счёт на 2 и 3 месяца — 13,3% годовых по данным владельца от 14.12.2026",
-    "updatedAt": "2026-12-14"
+    "source": "Т-Счёт по данным владельца от 16.12.2026",
+    "updatedAt": "2026-12-16"
   },
   "investLoan": {
     "defaultRate": 14.9,
