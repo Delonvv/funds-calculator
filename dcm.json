@@ -1,8 +1,28 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-15T15:16:29.006Z",
+  "updatedAt": "2026-12-16T00:08:24.083Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
+    {
+      "id": "primary-2b3c2202-cbbd-4b10-9a40-33c4907d5297",
+      "sourceId": "2b3c2202-cbbd-4b10-9a40-33c4907d5297",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 1 месяц",
+      "title": "Смарт-Процент на 1 месяц",
+      "issueName": "До 15 января",
+      "coupon": "Фиксированная доходность 13,3% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 16 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
     {
       "id": "primary-51aec41b-bb02-4eeb-9bc8-1b5685b0763d",
       "sourceId": "51aec41b-bb02-4eeb-9bc8-1b5685b0763d",
@@ -24,8 +44,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-298dbc11-aab5-4642-ac5f-f4a2a6bbe4fa",
-      "sourceId": "298dbc11-aab5-4642-ac5f-f4a2a6bbe4fa",
+      "id": "primary-d1f6289d-e486-43f4-8351-6eadb6b8b888",
+      "sourceId": "d1f6289d-e486-43f4-8351-6eadb6b8b888",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -33,13 +53,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 24 месяца",
-      "title": "Смарт-Процент на 24 месяца",
-      "issueName": "До 15 декабря",
-      "coupon": "Фиксированная ставка 17,5% от Т-Банка",
+      "issuer": "Европлан",
+      "title": "Облигации Европлан",
+      "issueName": "Европлан 001Р-12",
+      "coupon": "Фиксированный купон до 15,4%",
       "currency": "RUB",
-      "deadline": "До 16 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "deadline": "До 21 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A100DG5x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -104,8 +124,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-2b3c2202-cbbd-4b10-9a40-33c4907d5297",
-      "sourceId": "2b3c2202-cbbd-4b10-9a40-33c4907d5297",
+      "id": "primary-298dbc11-aab5-4642-ac5f-f4a2a6bbe4fa",
+      "sourceId": "298dbc11-aab5-4642-ac5f-f4a2a6bbe4fa",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -113,33 +133,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 1 месяц",
-      "title": "Смарт-Процент на 1 месяц",
-      "issueName": "До 15 января",
-      "coupon": "Фиксированная доходность 13,3% от Т-Банка",
+      "issuer": "Смарт-Процент на 24 месяца",
+      "title": "Смарт-Процент на 24 месяца",
+      "issueName": "До 15 декабря",
+      "coupon": "Фиксированная ставка 17,5% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 16 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-d1f6289d-e486-43f4-8351-6eadb6b8b888",
-      "sourceId": "d1f6289d-e486-43f4-8351-6eadb6b8b888",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Европлан",
-      "title": "Облигации Европлан",
-      "issueName": "Европлан 001Р-12",
-      "coupon": "Фиксированный купон до 15,4%",
-      "currency": "RUB",
-      "deadline": "До 21 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A100DG5x160.png",
       "isQual": false,
       "missingChecks": 0
     }
