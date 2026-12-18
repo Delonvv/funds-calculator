@@ -34,18 +34,18 @@ export async function tiraBrowserChecks(test){
   await p.locator('[data-catalog-mode="favorites"]').click();assert(await p.locator('[data-fund-ticker="TMON"]').isVisible(),'Unrelated favorite removed');assert(await p.locator('#ctFavoriteCount').innerText()==='2','Phantom favorite counted');
   assert(JSON.stringify(await p.evaluate(()=>JSON.parse(localStorage.getItem('funds-favorites-v1'))))===JSON.stringify(['fund:TMON','product:taccount']),'Favorite migration removed unrelated entries');
  });
- await test('browser/taccount-terms','Т-Счёт: 3 и 6 месяцев, перенос из подбора и верный доход',async p=>{
+ await test('browser/taccount-terms','Т-Счёт: шесть сроков, перенос из подбора и верный доход',async p=>{
   await p.evaluate(()=>showProductPage('taccount'));await p.evaluate(()=>productRatesReady);
-  assert(await p.locator('#taccTerm option').count()===2,'Unexpected terms');
-  assert(await p.locator('#taccTerm').inputValue()==='months:3','Wrong default term');
+  assert(await p.locator('#taccTerm option').count()===6,'Unexpected terms');
+  assert(await p.locator('#taccTerm').inputValue()==='months:2','Wrong default term');
   await p.locator('#taccAmount').fill('1000000');
-  for(const [term,rate,years] of [['months:3',14,3/12],['months:6',14.5,6/12]]){
+  for(const [term,rate,years] of [['months:2',13.8,2/12],['months:3',14,3/12],['months:6',15,6/12],['months:9',15.5,9/12],['months:12',16,1],['months:18',17,1.5]]){
     await p.locator('#taccTerm').selectOption(term);
     close(Number(await p.locator('#taccRate').inputValue()),rate);
     const before=Number((await p.locator('#taccProductBefore').innerText()).replace(/[^0-9,.-]/g,'').replace(',','.'));
     close(before,1000000*(1+rate/100*years),1);
   }
   await p.evaluate(()=>showProductPage('funds'));await p.locator('#ctPayoutToggle').click();await p.locator('#ctType').selectOption('products');await p.locator('#ctFrequency').selectOption('maturity');await p.locator('#ctApply').click();
-  const card=p.locator('#ctRail .ct-product').filter({hasText:'Т‑Счёт'});assert(await card.locator('option').count()===2,'Obsolete selection offers remain');assert((await card.innerText()).includes('14,5'),'Wrong selection rate');await card.locator('.ct-open-product').click();assert(await p.locator('#taccTerm').inputValue()==='months:3','Selection transfer changed term');close(Number(await p.locator('#taccRate').inputValue()),14);
+  const card=p.locator('#ctRail .ct-product').filter({hasText:'Т‑Счёт'});assert(await card.locator('option').count()===6,'Obsolete selection offers remain');assert((await card.innerText()).includes('13,8'),'Wrong selection rate');await card.locator('.ct-open-product').click();assert(await p.locator('#taccTerm').inputValue()==='months:2','Selection transfer changed term');close(Number(await p.locator('#taccRate').inputValue()),13.8);
  });
 }
