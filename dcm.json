@@ -1,28 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-20T10:01:19.729Z",
+  "updatedAt": "2026-12-20T15:39:21.253Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
-    {
-      "id": "primary-1e3fb910-1ece-4b21-8bc5-116f33bbfb0b",
-      "sourceId": "1e3fb910-1ece-4b21-8bc5-116f33bbfb0b",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 12 месяцев",
-      "title": "Смарт-Процент на 12 месяцев",
-      "issueName": "До 21 декабря",
-      "coupon": "Фиксированная ставка 15,5% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 21 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
     {
       "id": "primary-e5cf6482-c7aa-4595-ab51-03fb2cc323ef",
       "sourceId": "e5cf6482-c7aa-4595-ab51-03fb2cc323ef",
@@ -37,6 +17,26 @@
       "title": "Смарт-Процент на 18 месяцев",
       "issueName": "До 20 июня",
       "coupon": "Фиксированная ставка 16,5% от Т-Банка",
+      "currency": "RUB",
+      "deadline": "До 21 декабря",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "isQual": false,
+      "missingChecks": 0
+    },
+    {
+      "id": "primary-1e3fb910-1ece-4b21-8bc5-116f33bbfb0b",
+      "sourceId": "1e3fb910-1ece-4b21-8bc5-116f33bbfb0b",
+      "section": "primary",
+      "sourceSections": [
+        "primary"
+      ],
+      "sourceShelves": [
+        "Первичные размещения от Т-Банка"
+      ],
+      "issuer": "Смарт-Процент на 12 месяцев",
+      "title": "Смарт-Процент на 12 месяцев",
+      "issueName": "До 21 декабря",
+      "coupon": "Фиксированная ставка 15,5% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 21 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
@@ -64,8 +64,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-d1f6289d-e486-43f4-8351-6eadb6b8b888",
-      "sourceId": "d1f6289d-e486-43f4-8351-6eadb6b8b888",
+      "id": "primary-b8048355-5cb4-4c7e-8295-215cceaa10b4",
+      "sourceId": "b8048355-5cb4-4c7e-8295-215cceaa10b4",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -73,13 +73,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Европлан",
-      "title": "Облигации Европлан",
-      "issueName": "Европлан 001Р-12",
-      "coupon": "Фиксированный купон до 15,4%",
+      "issuer": "Смарт-Процент на 7 дней",
+      "title": "Смарт-Процент на 7 дней",
+      "issueName": "До 28 декабря",
+      "coupon": "Фиксированная доходность 13% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 21 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A100DG5x160.png",
+      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
     },
@@ -104,8 +104,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-b8048355-5cb4-4c7e-8295-215cceaa10b4",
-      "sourceId": "b8048355-5cb4-4c7e-8295-215cceaa10b4",
+      "id": "primary-d1f6289d-e486-43f4-8351-6eadb6b8b888",
+      "sourceId": "d1f6289d-e486-43f4-8351-6eadb6b8b888",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -113,13 +113,13 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 28 декабря",
-      "coupon": "Фиксированная доходность 13% от Т-Банка",
+      "issuer": "Европлан",
+      "title": "Облигации Европлан",
+      "issueName": "Европлан 001Р-12",
+      "coupon": "Фиксированный купон до 15,4%",
       "currency": "RUB",
       "deadline": "До 21 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
+      "image": "https://invest-brands.cdn-tinkoff.ru/RU000A100DG5x160.png",
       "isQual": false,
       "missingChecks": 0
     }
