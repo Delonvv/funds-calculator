@@ -107,6 +107,16 @@ export async function refreshChecks(test) {
     await replace(p,'index.html',html.replace('</head>','<script src="scripts/future-release.js"></script></head>'));
     await p.evaluate(()=>window.refreshSentinel='still-open');await show(p,'taccount');
     await p.locator('.page-data-status button').filter({hasText:'Обновить интерфейс'}).waitFor();
+    for(const [width,route] of [[360,'funds'],[390,'pds'],[768,'spk'],[1440,'taccount']]){
+      await p.setViewportSize({width,height:700});
+      await show(p,route);
+      const notice=p.locator('header > .page-data-status');
+      await notice.locator('button').waitFor();
+      await p.evaluate(()=>window.scrollTo({top:500,behavior:'instant'}));
+      const box=await notice.boundingBox(),bar=await p.locator('header .bar').boundingBox();
+      assert(box && Math.abs(box.y)<1 && box.x>=0 && box.x+box.width<=width+1 &&
+        box.y+box.height<=bar.y+1,'Update notice clipped or overlapping navigation at '+width);
+    }
     assert(await p.evaluate(()=>window.refreshSentinel)==='still-open','Forced document reload');
   });
   await test('browser/refresh-race','Запоздавшая ставка от прошлого перехода не заменяет свежую',async p=>{
