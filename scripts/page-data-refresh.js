@@ -60,7 +60,7 @@
       } catch { return false; }
     }
     const banner = document.createElement('div');banner.className='page-data-status';banner.hidden=true;banner.setAttribute('role','status');banner.setAttribute('aria-live','polite');
-    document.querySelector('main').prepend(banner);
+    document.querySelector('header').prepend(banner);
     window.showProductPage = function(name) {
       const result = previous(name), token = ++visit;
       banner.hidden = true;
@@ -71,9 +71,9 @@
         const [state,newRelease] = await Promise.all([api.refresh(current),releaseChanged()]);
         if (token !== visit) return;
         if (state.failed || state.changed || newRelease) {
-          banner.textContent = state.failed ? 'Часть данных не удалось обновить. Для недоступных источников сохранены предыдущие значения; повторите переход позже.' : 'Данные раздела обновлены. Проверьте актуальные ставки в расчёте.';
+          banner.textContent = state.failed ? 'Часть данных не удалось обновить. Для недоступных источников сохранены предыдущие значения.' : 'Данные раздела обновлены. Проверьте актуальные ставки в расчёте.';
           if (newRelease) {
-            if (!state.failed && !state.changed) banner.textContent='Опубликована новая версия интерфейса. Данные раздела проверены; обновить интерфейс можно в удобный момент. ';
+            if (!state.failed && !state.changed) banner.textContent='Доступна новая версия сайта.';
             const button=document.createElement('button');button.type='button';button.textContent='Обновить интерфейс';button.onclick=()=>location.reload();banner.append(' ',button);
           }
           banner.hidden = false;
