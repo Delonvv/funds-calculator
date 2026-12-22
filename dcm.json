@@ -1,51 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T13:49:20.960Z",
+  "updatedAt": "2026-12-22T20:50:16.968Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-d73e664d-eaad-475d-af1b-babebf1e334f",
-      "sourceId": "d73e664d-eaad-475d-af1b-babebf1e334f",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 1 день",
-      "title": "Смарт-Процент на 1 день",
-      "issueName": "До 23 декабря",
-      "coupon": "Фиксированная доходность 11,5%",
-      "currency": "RUB",
-      "deadline": "До 22 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-b06427ba-9246-4eaf-adf6-2f3b923e43d2",
-      "sourceId": "b06427ba-9246-4eaf-adf6-2f3b923e43d2",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 7 дней",
-      "title": "Смарт-Процент на 7 дней",
-      "issueName": "До 29 декабря",
-      "coupon": "Фиксированная доходность 13% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 22 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
-    {
-      "id": "primary-e5eab772-8b38-4723-985d-90afe85e9c70",
-      "sourceId": "e5eab772-8b38-4723-985d-90afe85e9c70",
+      "id": "primary-4180b6f0-f6d2-486b-9e5d-857e625b6d03",
+      "sourceId": "4180b6f0-f6d2-486b-9e5d-857e625b6d03",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -55,10 +15,10 @@
       ],
       "issuer": "Смарт-Процент на 1 месяц",
       "title": "Смарт-Процент на 1 месяц",
-      "issueName": "До 21 января",
+      "issueName": "До 22 января",
       "coupon": "Фиксированная доходность 13,3% от Т-Банка",
       "currency": "RUB",
-      "deadline": "До 22 декабря",
+      "deadline": "До 23 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
       "isQual": false,
       "missingChecks": 0
