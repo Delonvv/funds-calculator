@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-22T11:13:06.820Z",
+  "updatedAt": "2026-12-22T13:49:20.960Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
     {
-      "id": "primary-e5eab772-8b38-4723-985d-90afe85e9c70",
-      "sourceId": "e5eab772-8b38-4723-985d-90afe85e9c70",
+      "id": "primary-d73e664d-eaad-475d-af1b-babebf1e334f",
+      "sourceId": "d73e664d-eaad-475d-af1b-babebf1e334f",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -13,10 +13,10 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 1 месяц",
-      "title": "Смарт-Процент на 1 месяц",
-      "issueName": "До 21 января",
-      "coupon": "Фиксированная доходность 13,3% от Т-Банка",
+      "issuer": "Смарт-Процент на 1 день",
+      "title": "Смарт-Процент на 1 день",
+      "issueName": "До 23 декабря",
+      "coupon": "Фиксированная доходность 11,5%",
       "currency": "RUB",
       "deadline": "До 22 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
@@ -44,8 +44,8 @@
       "missingChecks": 0
     },
     {
-      "id": "primary-d73e664d-eaad-475d-af1b-babebf1e334f",
-      "sourceId": "d73e664d-eaad-475d-af1b-babebf1e334f",
+      "id": "primary-e5eab772-8b38-4723-985d-90afe85e9c70",
+      "sourceId": "e5eab772-8b38-4723-985d-90afe85e9c70",
       "section": "primary",
       "sourceSections": [
         "primary"
@@ -53,10 +53,10 @@
       "sourceShelves": [
         "Первичные размещения от Т-Банка"
       ],
-      "issuer": "Смарт-Процент на 1 день",
-      "title": "Смарт-Процент на 1 день",
-      "issueName": "До 23 декабря",
-      "coupon": "Фиксированная доходность 11,5%",
+      "issuer": "Смарт-Процент на 1 месяц",
+      "title": "Смарт-Процент на 1 месяц",
+      "issueName": "До 21 января",
+      "coupon": "Фиксированная доходность 13,3% от Т-Банка",
       "currency": "RUB",
       "deadline": "До 22 декабря",
       "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
