@@ -1,28 +1,8 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T12:16:29.693Z",
+  "updatedAt": "2026-12-23T20:31:49.427Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
   "placements": [
-    {
-      "id": "primary-4180b6f0-f6d2-486b-9e5d-857e625b6d03",
-      "sourceId": "4180b6f0-f6d2-486b-9e5d-857e625b6d03",
-      "section": "primary",
-      "sourceSections": [
-        "primary"
-      ],
-      "sourceShelves": [
-        "Первичные размещения от Т-Банка"
-      ],
-      "issuer": "Смарт-Процент на 1 месяц",
-      "title": "Смарт-Процент на 1 месяц",
-      "issueName": "До 22 января",
-      "coupon": "Фиксированная доходность 13,3% от Т-Банка",
-      "currency": "RUB",
-      "deadline": "До 23 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/tcs2x160.png",
-      "isQual": false,
-      "missingChecks": 0
-    },
     {
       "id": "current-b232b32b-973c-4daa-b3a6-8bf6d9684cca",
       "sourceId": "b232b32b-973c-4daa-b3a6-8bf6d9684cca",
