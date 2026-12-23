@@ -1,5 +1,17 @@
 import { assert } from './core.mjs';
 
+async function loadScrollablePlacements(page, live) {
+    // Scrolling coverage must not depend on how many real issues are open today.
+    const placements = Array.from({length:4}, (_, i) => ({
+      ...live.placements[0],
+      id:`test-placement-${i}`, sourceId:`test-source-${i}`,
+      issuer:`Тестовый эмитент ${i + 1}`, title:`Облигации тестового эмитента ${i + 1}`,
+      issueName:`Тестовый выпуск ${i + 1}`, section:'primary', deadline:'Открыт сбор', currency:'RUB', coupon:'Купон 15% годовых'
+    }));
+    await page.route('**/dcm.json?*', r => r.fulfill({contentType:'application/json', body:JSON.stringify({...live, placements})}));
+    await page.reload({waitUntil:'networkidle'});
+}
+
 export async function catalogBannerChecks(test) {
   await test('browser/catalog-closed-placement','Завершённое предложение не попадает в актуальную ленту',async page=>{
     await page.clock.setFixedTime(new Date('2026-11-24T09:00:00Z'));
@@ -18,15 +30,7 @@ export async function catalogBannerChecks(test) {
     if (live.placements.length <= 2) {
       assert(await page.locator('[data-strip-next]').isDisabled(), 'No extra placements: next arrow should be disabled');
     }
-    // Scrolling coverage must not depend on how many real issues are open today.
-    const placements = Array.from({length:4}, (_, i) => ({
-      ...live.placements[0],
-      id:`test-placement-${i}`, sourceId:`test-source-${i}`,
-      issuer:`Тестовый эмитент ${i + 1}`, title:`Облигации тестового эмитента ${i + 1}`,
-      issueName:`Тестовый выпуск ${i + 1}`, currency:'RUB', coupon:'Купон 15% годовых'
-    }));
-    await page.route('**/dcm.json?*', r => r.fulfill({contentType:'application/json', body:JSON.stringify({...live, placements})}));
-    await page.reload({waitUntil:'networkidle'});
+    await loadScrollablePlacements(page, live);
     await rail.locator('.ct-strip-card').nth(3).waitFor();
     const titles=await rail.locator('.ct-strip-copy b').allTextContents();
     const size=await rail.evaluate(x=>({width:x.clientWidth,card:x.querySelector('.ct-strip-card').getBoundingClientRect().width}));
@@ -156,6 +160,7 @@ export async function catalogBannerChecks(test) {
 
   await test('browser/catalog-banner-mobile', 'Мобильный свайп и окна в пределах экрана в обеих темах', async page => {
     await page.setViewportSize({ width: 390, height: 844 });
+    await loadScrollablePlacements(page, await page.evaluate(async () => (await fetch('./dcm.json')).json()));
     const cdp = await page.context().newCDPSession(page);
     await cdp.send('Emulation.setTouchEmulationEnabled', { enabled: true });
     await page.locator('.ct-strip-card').first().waitFor();
