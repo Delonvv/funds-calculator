@@ -1,27 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T11:26:09.770Z",
+  "updatedAt": "2026-12-25T20:28:15.143Z",
   "source": "https://www.tbank.ru/invest/recommendations/",
-  "placements": [
-    {
-      "id": "current-b232b32b-973c-4daa-b3a6-8bf6d9684cca",
-      "sourceId": "b232b32b-973c-4daa-b3a6-8bf6d9684cca",
-      "section": "current",
-      "sourceSections": [
-        "current"
-      ],
-      "sourceShelves": [
-        "Сейчас размещаются"
-      ],
-      "issuer": "Долговые ЦФА Рольф",
-      "title": "Долговые ЦФА Рольф",
-      "issueName": "РОЛЬФ",
-      "coupon": "Процентная ставка 20%",
-      "currency": "RUB",
-      "deadline": "До 25 декабря",
-      "image": "https://invest-brands.cdn-tinkoff.ru/rolfx160.png",
-      "isQual": false,
-      "missingChecks": 0
-    }
-  ]
+  "placements": []
 }
