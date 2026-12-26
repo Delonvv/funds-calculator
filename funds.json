@@ -4,21 +4,21 @@
   "source": "MOEX ISS; Investfunds dated NAV and manual unit-return snapshots; historical UK corroboration",
   "market": {
     "AKGD": {
-      "price": 213.25,
+      "price": 213.09,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:52:24",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "AKME": {
-      "price": 172.6,
+      "price": 172.68,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:52:31",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "AKMM": {
-      "price": 184.46,
+      "price": 184.47,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:52:29",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "BOND": {
@@ -42,7 +42,7 @@
     "LQDT": {
       "price": 2.1684,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:52:37",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "OBLG": {
@@ -64,39 +64,39 @@
       "source": "https://www.moex.com/"
     },
     "SBGB": {
-      "price": 15.457,
+      "price": 15.441,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:52:01",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "SBGD": {
-      "price": 28.07,
+      "price": 27.965,
       "currency": "RUB",
-      "asOf": "2026-12-25 19:35:22",
+      "asOf": "2026-12-26 06:43:14",
       "source": "https://www.moex.com/"
     },
     "SBMM": {
-      "price": 20.1705,
+      "price": 20.171,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:38",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "SBMX": {
-      "price": 16.209,
+      "price": 16.22,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:37",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "SBRB": {
-      "price": 18.958,
+      "price": 18.957,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:32",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "TBRU": {
-      "price": 8.33,
+      "price": 8.3,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:19",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "TDIV": {
@@ -130,21 +130,21 @@
       "source": "https://www.moex.com/"
     },
     "TMOS": {
-      "price": 5.66,
+      "price": 5.68,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:01",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "TOFZ": {
-      "price": 13.9,
+      "price": 13.89,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:43:01",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "TPAY": {
       "price": 100.02,
       "currency": "RUB",
-      "asOf": "2026-12-26 13:53:54",
+      "asOf": "2026-12-26 19:15:18",
       "source": "https://www.moex.com/"
     },
     "TRND": {
@@ -471,7 +471,7 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": 1.18,
+        "m1": 1.19,
         "m6": 7.18,
         "y1": 15.26
       },
@@ -482,9 +482,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": -2.91,
-        "m6": 1.59,
-        "y1": 8.75
+        "m1": -3.26,
+        "m6": 1.22,
+        "y1": 8.36
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -538,9 +538,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": -3.41,
-        "m6": 2.35,
-        "y1": -12.38
+        "m1": -3.07,
+        "m6": 2.71,
+        "y1": -12.07
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -549,9 +549,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": 0,
-        "m6": 1.91,
-        "y1": 3.04
+        "m1": -0.07,
+        "m6": 1.83,
+        "y1": 2.97
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -593,9 +593,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": 0.9,
-        "m6": -5.68,
-        "y1": -14.38
+        "m1": 1.04,
+        "m6": -5.55,
+        "y1": -14.26
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -604,9 +604,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": -3.01,
-        "m6": 6.04,
-        "y1": -11.58
+        "m1": -2.98,
+        "m6": 6.08,
+        "y1": -11.55
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -648,9 +648,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": 0.18,
-        "m6": 2.55,
-        "y1": 4.21
+        "m1": 0.06,
+        "m6": 2.42,
+        "y1": 4.08
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -659,9 +659,9 @@
       "asOf": "2026-12-25",
       "currency": "RUB",
       "returns": {
-        "m1": 3.39,
-        "m6": -3.47,
-        "y1": -14.04
+        "m1": 1.5,
+        "m6": -7.01,
+        "y1": -14.41
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -670,9 +670,9 @@
       "asOf": "2026-12-26",
       "currency": "RUB",
       "returns": {
-        "m1": -3.29,
-        "m6": 3.16,
-        "y1": -12.06
+        "m1": -3.22,
+        "m6": 3.23,
+        "y1": -11.99
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
     },
@@ -682,7 +682,7 @@
       "currency": "RUB",
       "returns": {
         "m1": -1.52,
-        "m6": 1.34,
+        "m6": 1.35,
         "y1": 8.84
       },
       "basis": "Изменение биржевой цены; выплаты не добавлены"
@@ -878,11 +878,8 @@
     "TVEN",
     "XSECUR"
   ],
-  "lastRun": "2026-12-26T10:53:58.901Z",
-  "failedTickers": [
-    "SBGD: fetch failed",
-    "TLCN: fetch failed"
-  ],
+  "lastRun": "2026-12-26T19:20:05.140Z",
+  "failedTickers": [],
   "manualReview": {
     "checkedAt": "2026-12-14",
     "automaticRun": "https://github.com/Delonvv/funds-calculator/actions/runs/47094442374",
