@@ -18,7 +18,12 @@ export async function strategyChecks(test, origin) {
         if(i===2)for(const j of [1,2,0])await p.locator('[data-idea="'+j+'"]').click();
       }
     }
-    await p.locator('[data-profile="0"]').click();
+    for (const j of [2,1,0]) {
+      await p.locator('[data-profile="'+j+'"]').click();
+      const weights = await p.locator('.s27row b').evaluateAll(nodes=>nodes.map(el=>parseFloat(el.textContent.replace(',','.'))));
+      assert(Math.abs(weights.reduce((a,b)=>a+b,0)-100)<0.001,'Invalid portfolio total');
+      assert(!/альтернатив|Как в стратегии|Как в калькуляторе/i.test(await p.locator('.s27grid.wide').innerText()),'Old allocation controls');
+    }
     await p.locator('.strategy-model').click();
     assert(await p.locator('#modelProfile').inputValue()==='conservative','Profile mismatch');
     await p.evaluate(()=>showProductPage('smart-strategy'));

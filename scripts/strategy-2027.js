@@ -15,7 +15,7 @@
   if (footer) footer.before(page); else main.append(page);
   const tabs=['Обзор','Сценарии','Идеи','Портфели'];
   const colors=['#f5ba40','#91a17d','#ab7756','#e39163','#bbaaa3','#ffdf85','#575049'];
-  let data,loading=false,tab=0,idea=0,profile=1,basis=0;
+  let data,loading=false,tab=0,idea=0,profile=1;
   const action=(title,i)=>`<button type="button" class="s27action" data-view="${i}">${esc(title)} →</button>`;
   const choices=(labels,key,index)=>`<div class="s27choices">${labels.map((x,i)=>`<button type="button" data-${key}="${i}" aria-pressed="${i===index}">${esc(x)}</button>`).join('')}</div>`;
   const details=([title,lead,more])=>`<details><summary><b>${esc(title)}</b><span>${esc(lead)}</span></summary><p>${esc(more)}</p></details>`;
@@ -39,16 +39,16 @@
   }
   function portfolios(){
     const profiles=window.getStrategyProfiles(),p=profiles[profile];
-    const rows=Object.entries(basis?p.assets:{...p.sourceAssets,'Альтернативные инвестиции':5}).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
+    const rows=Object.entries(p.assets).filter(r=>r[1]>0).sort((a,b)=>b[1]-a[1]);
     const sum=rows.reduce((n,r)=>n+r[1],0);
     let pos=0;
     const stops=rows.map(([,v],i)=>`${colors[i]} ${pos}% ${pos+=100*v/sum}%`).join(',');
-    return choices(['Консервативный','Сбалансированный','Портфель роста'],'profile',profile)+`<div class="s27grid wide"><article>${choices(['Как в стратегии','Как в калькуляторе'],'basis',basis)}<div class="s27chart">
-    <div class="s27pie" aria-hidden="true" style="background:conic-gradient(${stops})"><b>${(basis?p.assets:p.sourceAssets)['Российские акции'].toLocaleString('ru-RU')}%<br>акций</b></div>
+    return choices(['Консервативный','Сбалансированный','Портфель роста'],'profile',profile)+`<div class="s27grid wide"><article><div class="s27chart">
+    <div class="s27pie" aria-hidden="true" style="background:conic-gradient(${stops})"><b>${p.assets['Российские акции'].toLocaleString('ru-RU')}%<br>акций</b></div>
     <div>${rows.map(([k,v],i)=>`<div class="s27row"><i style="background:${colors[i]}"></i>${esc(k.replace('Рублевые','Рублёвые'))}<b>${v.toLocaleString('ru-RU')}%</b></div>`).join('')}</div></div>
-    <small>${basis?'Расчёт на сайте · 100%':'Доли из PDF, стр. 8. Возможна погрешность округления.'}</small></article>
-    <article><h2>Логика стратегии</h2><p>Больше ликвидности в двух защитных профилях. Акции добавляют по мере роста готовности к риску.</p><p><b>В калькуляторе</b><br>${esc(p.basis)}</p>
-    <small>${esc(window.getPortfolioNote())}</small><br><button type="button" class="s27action strategy-model">Модельный портфель →</button></article></div>`;
+    <small>Итого · 100%</small></article>
+    <article><h2>Логика стратегии</h2><p>Больше ликвидности в двух защитных профилях. Акции добавляют по мере роста готовности к риску.</p><p>${esc(p.basis)}</p>
+    <button type="button" class="s27action strategy-model">Модельный портфель →</button></article></div>`;
   }
   function render(){
     page.innerHTML=`<small>Умные продажи　/　Стратегия 2027</small><div class="s27head"><h1 id="strategyTitle">Стратегия 2027</h1>${choices(tabs,'view',tab)}</div>
@@ -86,7 +86,6 @@
     if(key==='view')tab=i;
     else if(key==='idea')idea=i;
     else if(key==='profile')profile=i;
-    else if(key==='basis')basis=i;
     else return;
     render();
     page.querySelector(`[data-${key}="${i}"]`).focus();
