@@ -298,11 +298,13 @@ export async function browserChecks(check, directory) {
         }
       }
       assert(!(await page.locator('#modelLegend').innerText()).includes('Альтернативные инвестиции'), 'Excluded class visible');
-      assert(await page.locator('#modelSource').getAttribute('href') === null, 'Image incorrectly attributed to an unrelated publication');
+      assert(await page.locator('#modelSource').getAttribute('href') === null, 'PDF incorrectly attributed to an unrelated publication');
+      assert((await page.locator('#modelSource').innerText()).includes('2027'), 'Missing strategy year');
       await page.route('**/model-portfolios.json*', route => route.abort());
       await page.reload({ waitUntil: 'networkidle' });
       await show(page, 'model');
       assert(await page.locator('#modelProfile option').count() === 5, 'Fallback profiles stale');
+      assert((await page.locator('#modelSource').innerText()).includes('2027'), 'Stale fallback source');
       await page.locator('#modelProfile').selectOption('balanced');
       assert((await page.locator('#modelLegend').innerText()).includes('30%'), 'Fallback has old asset shares');
     });

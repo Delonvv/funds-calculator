@@ -2,7 +2,7 @@ import {assert,json} from './core.mjs';
 export async function startupChecks(test){
  for(const theme of ['brand','dark'])await test('browser/early-paint-'+theme,'Первый экран виден до вспомогательных CSS и скриптов: '+theme,async page=>{
   await page.evaluate(value=>localStorage.setItem('funds-theme-v2',value),theme);
-  const paths=new Set(['/assets/pds.css','/assets/strategy-2026.css','/premium/styles.css','/scripts/page-data-refresh.js','/scripts/fund-reference-20261014.js']);
+  const paths=new Set(['/assets/pds.css','/assets/strategy-2027.css','/premium/styles.css','/scripts/page-data-refresh.js','/scripts/fund-reference-20261014.js']);
   let release;const gate=new Promise(resolve=>{release=resolve;});
   await page.route('**/*',async route=>{if(paths.has(new URL(route.request().url()).pathname)){await gate;await route.continue();}else await route.fallback();});
   try{
@@ -17,7 +17,7 @@ export async function startupChecks(test){
    await page.waitForFunction(()=>['pdsStyles','strategyStyles','premiumStyles'].every(id=>document.getElementById(id).media==='all'));
   }finally{release();}
  });
- for(const [route,id,file,selector] of [['pds','pdsStyles','assets/pds.css','#pdsPage'],['smart-strategy','strategyStyles','assets/strategy-2026.css','#smart-strategyPage'],['premium','premiumStyles','premium/styles.css','#premiumPage']])await test('browser/critical-style-'+route,'Прямая ссылка загружает стили своего раздела до его отображения: '+route,async page=>{
+ for(const [route,id,file,selector] of [['pds','pdsStyles','assets/pds.css','#pdsPage'],['smart-strategy','strategyStyles','assets/strategy-2027.css','#smart-strategyPage'],['premium','premiumStyles','premium/styles.css','#premiumPage']])await test('browser/critical-style-'+route,'Прямая ссылка загружает стили своего раздела до его отображения: '+route,async page=>{
   let release;const gate=new Promise(resolve=>{release=resolve;});await page.route('**/'+file+'?*',async request=>{await gate;await request.continue();});
   try{
    const url=new URL(page.url());url.hash=route;url.searchParams.set('criticalStyle',route);await page.goto(url.href,{waitUntil:'commit'});

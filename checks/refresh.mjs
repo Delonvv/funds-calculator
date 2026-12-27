@@ -72,9 +72,9 @@ export async function refreshChecks(test) {
     const model=await json('model-portfolios.json');model.profiles[0].basis='Обновлённое основание теста';
     await replace(p,'model-portfolios.json',model);await show(p,'model');
     await p.waitForFunction(()=>document.querySelector('#modelDemoNote').textContent.includes('Обновлённое основание'));
-    await show(p,'smart-strategy');await p.locator('.strategy-idea-panel').waitFor();await show(p,'funds');
-    const strategy=await json('strategy-2026.json');strategy.macro[0].value2026=88.8;
-    await replace(p,'strategy-2026.json',strategy);await show(p,'smart-strategy');
+    await show(p,'smart-strategy');await p.locator('.s27metrics').waitFor();await show(p,'funds');
+    const strategy=await json('strategy-2027.json');strategy.macro[0][2]='88,8%';
+    await replace(p,'strategy-2027.json',strategy);await show(p,'smart-strategy');
     await p.waitForFunction(()=>document.querySelector('#smart-strategyPage').textContent.includes('88,8'));
   });
   await test('browser/refresh-failure','Ошибка источника сохраняет прежние ставки; повторный вход восстанавливает обновление',async p=>{
