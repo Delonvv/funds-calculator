@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "source": "MOEX ISS; Investfunds dated NAV and manual unit-return snapshots; historical UK corroboration",
   "market": {
     "AKGD": {
@@ -878,7 +878,7 @@
     "TVEN",
     "XSECUR"
   ],
-  "lastRun": "2026-12-31T12:00:54.669Z",
+  "lastRun": "2027-01-01T21:38:45.421Z",
   "failedTickers": [],
   "manualReview": {
     "checkedAt": "2026-12-14",
